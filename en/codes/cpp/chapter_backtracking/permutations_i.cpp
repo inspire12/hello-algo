@@ -6,31 +6,31 @@
 
 #include "../utils/common.hpp"
 
-/* Backtracking algorithm: Permutation I */
+/* Backtracking: permutations I */
 void backtrack(vector<int> &state, const vector<int> &choices, vector<bool> &selected, vector<vector<int>> &res) {
-    // When the state length equals the number of elements, record the solution
+    // Record a solution when the state contains all the elements
     if (state.size() == choices.size()) {
         res.push_back(state);
         return;
     }
-    // Traverse all choices
+    // Try each choice
     for (int i = 0; i < choices.size(); i++) {
         int choice = choices[i];
-        // Pruning: do not allow repeated selection of elements
+        // Prune: skip elements already in use
         if (!selected[i]) {
-            // Attempt: make a choice, update the state
+            // Make a choice and update the state
             selected[i] = true;
             state.push_back(choice);
-            // Proceed to the next round of selection
+            // Make the next choice
             backtrack(state, choices, selected, res);
-            // Retract: undo the choice, restore to the previous state
+            // Backtrack: undo the choice to restore the previous state
             selected[i] = false;
             state.pop_back();
         }
     }
 }
 
-/* Permutation I */
+/* Permutations I */
 vector<vector<int>> permutationsI(vector<int> nums) {
     vector<int> state;
     vector<bool> selected(nums.size(), false);
@@ -39,7 +39,7 @@ vector<vector<int>> permutationsI(vector<int> nums) {
     return res;
 }
 
-/* Driver Code */
+/* Driver code */
 int main() {
     vector<int> nums = {1, 2, 3};
 

@@ -15,123 +15,123 @@ class MaxHeap:
     """Max-heap"""
 
     def __init__(self, nums: list[int]):
-        """Constructor, build heap based on input list"""
-        # Add all list elements into the heap
+        """Constructor: build a heap from the input list"""
+        # Copy the list elements into the heap in their original order
         self.max_heap = nums
-        # Heapify all nodes except leaves
+        # Heapify all non-leaf nodes
         for i in range(self.parent(self.size() - 1), -1, -1):
             self.sift_down(i)
 
     def left(self, i: int) -> int:
-        """Get index of left child node"""
+        """Get the left child index"""
         return 2 * i + 1
 
     def right(self, i: int) -> int:
-        """Get index of right child node"""
+        """Get the right child index"""
         return 2 * i + 2
 
     def parent(self, i: int) -> int:
-        """Get index of parent node"""
-        return (i - 1) // 2  # Integer division down
+        """Get the parent index"""
+        return (i - 1) // 2  # Floor division
 
     def swap(self, i: int, j: int):
         """Swap elements"""
         self.max_heap[i], self.max_heap[j] = self.max_heap[j], self.max_heap[i]
 
     def size(self) -> int:
-        """Get heap size"""
+        """Get the heap size"""
         return len(self.max_heap)
 
     def is_empty(self) -> bool:
-        """Determine if heap is empty"""
+        """Check whether the heap is empty"""
         return self.size() == 0
 
     def peek(self) -> int:
-        """Access heap top element"""
+        """Peek at the root"""
         return self.max_heap[0]
 
     def push(self, val: int):
-        """Push the element into heap"""
-        # Add node
+        """Push an element onto the heap"""
+        # Add a node
         self.max_heap.append(val)
-        # Heapify from bottom to top
+        # Sift up
         self.sift_up(self.size() - 1)
 
     def sift_up(self, i: int):
-        """Start heapifying node i, from bottom to top"""
+        """Sift up from node i"""
         while True:
-            # Get parent node of node i
+            # Get the parent of node i
             p = self.parent(i)
-            # When "crossing the root node" or "node does not need repair", end heapification
+            # Stop sifting at the root or when the node already satisfies the heap property
             if p < 0 or self.max_heap[i] <= self.max_heap[p]:
                 break
-            # Swap two nodes
+            # Swap the two nodes
             self.swap(i, p)
-            # Loop upwards heapification
+            # Continue sifting up
             i = p
 
     def pop(self) -> int:
-        """Element exits heap"""
-        # Empty handling
+        """Pop an element from the heap"""
+        # Handle an empty heap
         if self.is_empty():
             raise IndexError("Heap is empty")
-        # Swap the root node with the rightmost leaf node (swap the first element with the last element)
+        # Swap the root and the rightmost leaf (the first and last elements)
         self.swap(0, self.size() - 1)
-        # Remove node
+        # Remove the node
         val = self.max_heap.pop()
-        # Heapify from top to bottom
+        # Sift down
         self.sift_down(0)
-        # Return heap top element
+        # Return the root element
         return val
 
     def sift_down(self, i: int):
-        """Start heapifying node i, from top to bottom"""
+        """Sift down from node i"""
         while True:
-            # Determine the largest node among i, l, r, noted as ma
+            # Store the index of the largest of nodes i, l, and r in ma
             l, r, ma = self.left(i), self.right(i), i
             if l < self.size() and self.max_heap[l] > self.max_heap[ma]:
                 ma = l
             if r < self.size() and self.max_heap[r] > self.max_heap[ma]:
                 ma = r
-            # If node i is the largest or indices l, r are out of bounds, no further heapification needed, break
+            # Stop if i is already largest or both child indices l and r are out of bounds
             if ma == i:
                 break
-            # Swap two nodes
+            # Swap the two nodes
             self.swap(i, ma)
-            # Loop downwards heapification
+            # Continue sifting down
             i = ma
 
     def print(self):
-        """Print heap (binary tree)"""
+        """Print the heap as a binary tree"""
         print_heap(self.max_heap)
 
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize max-heap
+    # Initialize a max-heap
     max_heap = MaxHeap([9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2])
-    print("\nEnter list and build heap")
+    print("\nHeap built from the input list:")
     max_heap.print()
 
-    # Access heap top element
+    # Get the root element
     peek = max_heap.peek()
-    print(f"\nHeap top element is {peek}")
+    print(f"\nRoot element: {peek}")
 
-    # Push the element into heap
+    # Push an element onto the heap
     val = 7
     max_heap.push(val)
-    print(f"\nElement {val} after pushed into heap")
+    print(f"\nHeap after pushing {val}:")
     max_heap.print()
 
-    # Pop the element at the heap top
+    # Pop the root
     peek = max_heap.pop()
-    print(f"\nHeap top element {peek} after exiting heap")
+    print(f"\nHeap after popping the root ({peek}):")
     max_heap.print()
 
-    # Get heap size
+    # Get the heap size
     size = max_heap.size()
-    print(f"\nNumber of heap elements is {size}")
+    print(f"\nNumber of elements in the heap: {size}")
 
-    # Determine if heap is empty
+    # Check whether the heap is empty
     is_empty = max_heap.is_empty()
-    print(f"\nIs the heap empty {is_empty}")
+    print(f"\nIs the heap empty? {is_empty}")

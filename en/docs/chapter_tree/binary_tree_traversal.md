@@ -1,20 +1,20 @@
 # Binary tree traversal
 
-From a physical structure perspective, a tree is a data structure based on linked lists. Hence, its traversal method involves accessing nodes one by one through pointers. However, a tree is a non-linear data structure, which makes traversing a tree more complex than traversing a linked list, requiring the assistance of search algorithms.
+In its linked representation, a tree is built from nodes connected by pointers, much like a linked list. We follow those pointers to visit the nodes one by one. A tree is nonlinear, however, so traversing it is more involved than following a list and calls for a search algorithm.
 
-The common traversal methods for binary trees include level-order traversal, pre-order traversal, in-order traversal, and post-order traversal.
+Common ways to traverse a binary tree include level-order, preorder, inorder, and postorder traversal.
 
 ## Level-order traversal
 
-As shown in the figure below, <u>level-order traversal</u> traverses the binary tree from top to bottom, layer by layer. Within each level, it visits nodes from left to right.
+As shown below, <u>level-order traversal</u> visits a binary tree one level at a time from top to bottom, moving from left to right within each level.
 
-Level-order traversal is essentially a type of  <u>breadth-first traversal</u>, also known as <u>breadth-first search (BFS)</u>, which embodies a "circumferentially outward expanding" layer-by-layer traversal method.
+Level-order traversal is a <u>breadth-first traversal</u>, also called <u>breadth-first search (BFS)</u>. It expands outward one level at a time.
 
-![Level-order traversal of a binary tree](binary_tree_traversal.assets/binary_tree_bfs.png)
+![Level-order traversal of a binary tree](binary_tree_traversal.assets/binary_tree_bfs.svg)
 
-### Code implementation
+### Implementation
 
-Breadth-first traversal is usually implemented with the help of a "queue". The queue follows the "first in, first out" rule, while breadth-first traversal follows the "layer-by-layer progression" rule, the underlying ideas of the two are consistent. The implementation code is as follows:
+Breadth-first traversal usually uses a queue. Its first-in, first-out rule fits the level-by-level progression of the traversal. Here is an implementation:
 
 ```src
 [file]{binary_tree_bfs}-[class]{}-[func]{level_order}
@@ -22,20 +22,20 @@ Breadth-first traversal is usually implemented with the help of a "queue". The q
 
 ### Complexity analysis
 
-- **Time complexity is $O(n)$**: All nodes are visited once, taking $O(n)$ time, where $n$ is the number of nodes.
-- **Space complexity is $O(n)$**: In the worst case, i.e., a full binary tree, before traversing to the bottom level, the queue can contain at most $(n + 1) / 2$ nodes simultaneously, occupying $O(n)$ space.
+- **Time complexity: $O(n)$**. Each node is visited once, taking $O(n)$ time, where $n$ is the number of nodes.
+- **Space complexity: $O(n)$**. In the worst case, a perfect binary tree, the queue holds up to $(n + 1) / 2$ nodes at once just before the bottom level is visited, using $O(n)$ space.
 
-## Preorder, in-order, and post-order traversal
+## Preorder, inorder, and postorder traversal
 
-Correspondingly, pre-order, in-order, and post-order traversal all belong to <u>depth-first traversal</u>, also known as <u>depth-first search (DFS)</u>, which embodies a "proceed to the end first, then backtrack and continue" traversal method.
+Preorder, inorder, and postorder are all forms of <u>depth-first traversal</u>, also called <u>depth-first search (DFS)</u>. Each follows a branch to its end before backtracking to continue.
 
-The figure below shows the working principle of performing a depth-first traversal on a binary tree. **Depth-first traversal is like "walking" around the entire binary tree**, encountering three positions at each node, corresponding to pre-order, in-order, and post-order traversal.
+The figure below illustrates depth-first traversal of a binary tree. **Imagine walking around the entire outline of the tree**. You pass each node at three points, corresponding to preorder, inorder, and postorder.
 
-![Preorder, in-order, and post-order traversal of a binary search tree](binary_tree_traversal.assets/binary_tree_dfs.png)
+![Preorder, inorder, and postorder traversal of a binary search tree](binary_tree_traversal.assets/binary_tree_dfs.svg)
 
-### Code implementation
+### Implementation
 
-Depth-first search is usually implemented based on recursion:
+Depth-first search is usually implemented recursively:
 
 ```src
 [file]{binary_tree_dfs}-[class]{}-[func]{post_order}
@@ -43,47 +43,47 @@ Depth-first search is usually implemented based on recursion:
 
 !!! tip
 
-    Depth-first search can also be implemented based on iteration, interested readers can study this on their own.
+    Depth-first search can also be implemented iteratively. You may wish to explore that approach on your own.
 
-The figure below shows the recursive process of pre-order traversal of a binary tree, which can be divided into two opposite parts: "recursion" and "return".
+The figure below traces recursive preorder traversal of a binary tree. It shows two movements in opposite directions: making calls and returning from them.
 
-1. "Recursion" means starting a new method, the program accesses the next node in this process.
-2. "Return" means the function returns, indicating the current node has been fully accessed.
+1. A call starts a new invocation of the method, taking the program to the next node.
+2. A return ends the function call, indicating that processing of the current node is complete.
 
 === "<1>"
-    ![The recursive process of pre-order traversal](binary_tree_traversal.assets/preorder_step1.png)
+    ![Recursion in preorder traversal](binary_tree_traversal.assets/preorder_step1.svg)
 
 === "<2>"
-    ![preorder_step2](binary_tree_traversal.assets/preorder_step2.png)
+    ![preorder_step2](binary_tree_traversal.assets/preorder_step2.svg)
 
 === "<3>"
-    ![preorder_step3](binary_tree_traversal.assets/preorder_step3.png)
+    ![preorder_step3](binary_tree_traversal.assets/preorder_step3.svg)
 
 === "<4>"
-    ![preorder_step4](binary_tree_traversal.assets/preorder_step4.png)
+    ![preorder_step4](binary_tree_traversal.assets/preorder_step4.svg)
 
 === "<5>"
-    ![preorder_step5](binary_tree_traversal.assets/preorder_step5.png)
+    ![preorder_step5](binary_tree_traversal.assets/preorder_step5.svg)
 
 === "<6>"
-    ![preorder_step6](binary_tree_traversal.assets/preorder_step6.png)
+    ![preorder_step6](binary_tree_traversal.assets/preorder_step6.svg)
 
 === "<7>"
-    ![preorder_step7](binary_tree_traversal.assets/preorder_step7.png)
+    ![preorder_step7](binary_tree_traversal.assets/preorder_step7.svg)
 
 === "<8>"
-    ![preorder_step8](binary_tree_traversal.assets/preorder_step8.png)
+    ![preorder_step8](binary_tree_traversal.assets/preorder_step8.svg)
 
 === "<9>"
-    ![preorder_step9](binary_tree_traversal.assets/preorder_step9.png)
+    ![preorder_step9](binary_tree_traversal.assets/preorder_step9.svg)
 
 === "<10>"
-    ![preorder_step10](binary_tree_traversal.assets/preorder_step10.png)
+    ![preorder_step10](binary_tree_traversal.assets/preorder_step10.svg)
 
 === "<11>"
-    ![preorder_step11](binary_tree_traversal.assets/preorder_step11.png)
+    ![preorder_step11](binary_tree_traversal.assets/preorder_step11.svg)
 
 ### Complexity analysis
 
-- **Time complexity is $O(n)$**: All nodes are visited once, using $O(n)$ time.
-- **Space complexity is $O(n)$**: In the worst case, i.e., the tree degenerates into a linked list, the recursion depth reaches $n$, the system occupies $O(n)$ stack frame space.
+- **Time complexity: $O(n)$**. Each node is visited once, taking $O(n)$ time.
+- **Space complexity: $O(n)$**. In the worst case, the tree degenerates into a linked list. Recursion reaches depth $n$, and the system uses $O(n)$ space for stack frames.

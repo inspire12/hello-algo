@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Complexity analysis is like a space-time navigator in the vast universe of algorithms.
-
-    It guides us in exploring deeper within the dimensions of time and space, seeking more elegant solutions.
+    Complexity analysis is our guide to time and space in the vast universe of algorithms.
+    
+    It helps us explore both dimensions in search of more elegant solutions.

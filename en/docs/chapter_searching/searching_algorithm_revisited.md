@@ -1,84 +1,84 @@
 # Search algorithms revisited
 
-<u>Searching algorithms (search algorithms)</u> are used to retrieve one or more elements that meet specific criteria within data structures such as arrays, linked lists, trees, or graphs.
+A <u>search algorithm</u> finds one or more elements that meet a given condition in a data structure such as an array, linked list, tree, or graph.
 
-Searching algorithms can be divided into the following two categories based on their approach.
+We can group search algorithms into two categories based on how they work.
 
-- **Locating the target element by traversing the data structure**, such as traversals of arrays, linked lists, trees, and graphs, etc.
-- **Using the organizational structure of the data or existing data to achieve efficient element searches**, such as binary search, hash search, binary search tree search, etc.
+- **Traverse the data structure to locate the target element**. Examples include array, linked list, tree, and graph traversals.
+- **Use the organization of the data or prior knowledge about it to find elements efficiently**. Examples include binary search, hash lookup, and binary search tree lookup.
 
-These topics were introduced in previous chapters, so they are not unfamiliar to us. In this section, we will revisit searching algorithms from a more systematic perspective.
+We have already encountered these ideas in earlier chapters. Let’s bring them together and take a more systematic look at search algorithms.
 
 ## Brute-force search
 
-A Brute-force search locates the target element by traversing every element of the data structure.
+Brute-force search locates a target by visiting the elements of a data structure one by one.
 
-- "Linear search" is suitable for linear data structures such as arrays and linked lists. It starts from one end of the data structure and accesses each element one by one until the target element is found or the other end is reached without finding the target element.
-- "Breadth-first search" and "Depth-first search" are two traversal strategies for graphs and trees. Breadth-first search starts from the initial node and searches layer by layer (left to right), accessing nodes from near to far. Depth-first search starts from the initial node, follows a path until the end (top to bottom), then backtracks and tries other paths until the entire data structure is traversed.
+- Linear search works on linear data structures such as arrays and linked lists. Start at one end and visit each element in turn until you find the target or reach the other end without a match.
+- Breadth-first search and depth-first search are two ways to traverse graphs and trees. Breadth-first search starts at an initial node and visits nodes layer by layer, from nearest to farthest. Depth-first search starts at an initial node, follows one path as far as it can, then backtracks to explore other paths until it has traversed the entire structure.
 
-The advantage of brute-force search is its simplicity and versatility, **no need for data preprocessing or the help of additional data structures**.
+Brute-force search is simple and widely applicable. **It requires no preprocessing of the data or additional data structure**.
 
-However, **the time complexity of this type of algorithm is $O(n)$**, where $n$ is the number of elements, so the performance is poor with large data sets.
+However, **these algorithms take $O(n)$ time**, where $n$ is the number of elements. This makes them slow on large inputs.
 
 ## Adaptive search
 
-An Adaptive search uses the unique properties of data (such as order) to optimize the search process, thereby locating the target element more efficiently.
+Adaptive search exploits a property of the data, such as its sorted order, to locate the target more efficiently.
 
-- "Binary search" uses the orderliness of data to achieve efficient searching, only suitable for arrays.
-- "Hash search" uses a hash table to establish a key-value mapping between search data and target data, thus implementing the query operation.
-- "Tree search" in a specific tree structure (such as a binary search tree), quickly eliminates nodes based on node value comparisons, thus locating the target element.
+- Binary search uses the sorted order of the data for efficient lookup and applies only to arrays.
+- Hash lookup uses a hash table to map search keys to the associated data, so a query can retrieve a value by its key.
+- Tree search compares node values in a structure such as a binary search tree, quickly ruling out nodes to locate the target.
 
-The advantage of these algorithms is high efficiency, **with time complexities reaching $O(\log n)$ or even $O(1)$**.
+These algorithms are efficient: **their time complexity can be as low as $O(\log n)$ or even $O(1)$**.
 
-However, **using these algorithms often requires data preprocessing**. For example, binary search requires sorting the array in advance, and hash search and tree search both require the help of additional data structures. Maintaining these structures also requires more overhead in terms of time and space.
+However, **these algorithms often require preprocessing**. For example, binary search needs a sorted array. Hash lookup and tree search require extra data structures, which take additional time and space to maintain.
 
 !!! tip
 
-    Adaptive search algorithms are often referred to as search algorithms, **mainly used for quickly retrieving target elements in specific data structures**.
+    Adaptive search algorithms are often called lookup algorithms. **Their main purpose is to retrieve a target element quickly from a particular data structure**.
 
 ## Choosing a search method
 
-Given a set of data of size $n$, we can use a linear search, binary search, tree search, hash search, or other methods to retrieve the target element. The working principles of these methods are shown in the figure below.
+To find a target in a dataset of size $n$, we can use linear search, binary search, tree search, or hash lookup. The figure below illustrates how each method works.
 
-![Various search strategies](searching_algorithm_revisited.assets/searching_algorithms.png)
+![Search strategies](searching_algorithm_revisited.assets/searching_algorithms.svg)
 
-The characteristics and operational efficiency of the aforementioned methods are shown in the following table.
+The table below compares the cost of common operations and the properties of each method.
 
-<p align="center"> Table <id> &nbsp; Comparison of search algorithm efficiency </p>
+<p align="center"> Table <id> &nbsp; Comparing the efficiency of search algorithms </p>
 
-|                    | Linear search | Binary search         | Tree search                 | Hash search                |
-| ------------------ | ------------- | --------------------- | --------------------------- | -------------------------- |
-| Search element     | $O(n)$        | $O(\log n)$           | $O(\log n)$                 | $O(1)$                     |
-| Insert element     | $O(1)$        | $O(n)$                | $O(\log n)$                 | $O(1)$                     |
-| Delete element     | $O(n)$        | $O(n)$                | $O(\log n)$                 | $O(1)$                     |
-| Extra space        | $O(1)$        | $O(1)$                | $O(n)$                      | $O(n)$                     |
-| Data preprocessing | /             | Sorting $O(n \log n)$ | Building tree $O(n \log n)$ | Building hash table $O(n)$ |
-| Data orderliness   | Unordered     | Ordered               | Ordered                     | Unordered                  |
+|              | Linear search | Binary search           | Tree search             | Hash lookup        |
+| ------------ | -------- | ------------------ | ------------------ | --------------- |
+| Find an element     | $O(n)$   | $O(\log n)$        | $O(\log n)$        | $O(1)$          |
+| Insert an element     | $O(1)$   | $O(n)$             | $O(\log n)$        | $O(1)$          |
+| Delete an element     | $O(n)$   | $O(n)$             | $O(\log n)$        | $O(1)$          |
+| Extra space     | $O(1)$   | $O(1)$             | $O(n)$             | $O(n)$          |
+| Data preprocessing   | /        | Sort $O(n \log n)$ | Build the tree $O(n \log n)$ | Build the hash table $O(n)$ |
+| Data order | Unsorted     | Sorted               | Sorted               | Unsorted            |
 
-The choice of search algorithm also depends on the volume of data, search performance requirements, frequency of data queries and updates, etc.
+The choice also depends on the size of the dataset, the required search performance, and how often you query or update the data.
 
 **Linear search**
 
-- Good versatility, no need for any data preprocessing operations. If we only need to query the data once, then the time for data preprocessing in the other three methods would be longer than the time for a linear search.
-- Suitable for small volumes of data, where time complexity has a smaller impact on efficiency.
-- Suitable for scenarios with very frequent data updates, because this method does not require any additional maintenance of the data.
+- It works in many settings and needs no preprocessing. For a single query, the other three methods take longer to preprocess the data than a linear search takes to scan it.
+- It suits small datasets, where time complexity has less impact on performance.
+- It also suits frequently updated data because it requires no extra maintenance.
 
 **Binary search**
 
-- Suitable for larger data volumes, with stable performance and a worst-case time complexity of $O(\log n)$.
-- However, the data volume cannot be too large, because storing arrays requires contiguous memory space.
-- Not suitable for scenarios with frequent additions and deletions, because maintaining an ordered array incurs a lot of overhead.
+- It performs consistently on large datasets, with a worst-case search time of $O(\log n)$.
+- The dataset must still fit in a contiguous block of memory because it is stored in an array.
+- It is a poor fit for frequent insertions and deletions because maintaining a sorted array is expensive.
 
-**Hash search**
+**Hash lookup**
 
-- Suitable for scenarios where fast query performance is essential, with an average time complexity of $O(1)$.
-- Not suitable for scenarios needing ordered data or range searches, because hash tables cannot maintain data orderliness.
-- High dependency on hash functions and hash collision handling strategies, with significant performance degradation risks.
-- Not suitable for overly large data volumes, because hash tables need extra space to minimize collisions and provide good query performance.
+- With an average lookup time of $O(1)$, it suits applications that need very fast queries.
+- It is a poor fit for ordered data or range queries because hash tables do not maintain the data in sorted order.
+- Performance depends heavily on the hash function and the collision resolution strategy, so it can degrade substantially.
+- It is a poor fit for very large datasets because the hash table needs extra space to minimize collisions and keep lookups fast.
 
 **Tree search**
 
-- Suitable for massive data, because tree nodes are stored scattered in memory.
-- Suitable for maintaining ordered data or range searches.
-- With the continuous addition and deletion of nodes, the binary search tree may become skewed, degrading the time complexity to $O(n)$.
-- If using AVL trees or red-black trees, operations can run stably at $O(\log n)$ efficiency, but the operation to maintain tree balance adds extra overhead.
+- It can handle very large datasets because tree nodes can occupy scattered locations in memory.
+- It suits applications that need to keep data sorted or support range queries.
+- Repeated insertions and deletions can skew a binary search tree, degrading its time complexity to $O(n)$.
+- An AVL tree or a red-black tree keeps operations at $O(\log n)$ time, though maintaining balance adds overhead.

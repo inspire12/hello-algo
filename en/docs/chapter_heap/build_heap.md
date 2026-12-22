@@ -1,27 +1,27 @@
-# Heap construction operation
+# Building a heap
 
-In some cases, we want to build a heap using all elements of a list, and this process is known as "heap construction operation."
+Sometimes we want to construct a heap from all the elements in a list. This process is called building a heap.
 
-## Implementing with heap insertion operation
+## Building a heap by insertion
 
-First, we create an empty heap and then iterate through the list, performing the "heap insertion operation" on each element in turn. This means adding the element to the end of the heap and then "heapifying" it from bottom to top.
+First create an empty heap. Traverse the list and push each element in turn: append the element to the end of the heap, then sift it up.
 
-Each time an element is added to the heap, the length of the heap increases by one. Since nodes are added to the binary tree from top to bottom, the heap is constructed "from top to bottom."
+Each insertion increases the heap size by one. Because nodes are added to the binary tree in order from top to bottom, this method builds the heap from the top down.
 
-Let the number of elements be $n$, and each element's insertion operation takes $O(\log{n})$ time, thus the time complexity of this heap construction method is $O(n \log n)$.
+For $n$ elements, each insertion takes $O(\log{n})$ time, so building a heap this way takes $O(n \log n)$ time.
 
-## Implementing by heapifying through traversal
+## Building a heap by sifting down
 
-In fact, we can implement a more efficient method of heap construction in two steps.
+We can build the heap more efficiently in two steps.
 
-1. Add all elements of the list as they are into the heap, at this point the properties of the heap are not yet satisfied.
-2. Traverse the heap in reverse order (reverse of level-order traversal), and perform "top to bottom heapify" on each non-leaf node.
+1. Place all elements in the heap in their original order. The heap property may not yet hold.
+2. Traverse the heap in reverse level order, sifting down from each non-leaf node in turn.
 
-**After heapifying a node, the subtree with that node as the root becomes a valid sub-heap**. Since the traversal is in reverse order, the heap is built "from bottom to top."
+**After a node is sifted down, the subtree rooted at its original position is a valid heap**. Because we traverse in reverse order, the heap is built from the bottom up.
 
-The reason for choosing reverse traversal is that it ensures the subtree below the current node is already a valid sub-heap, making the heapification of the current node effective.
+Reverse traversal ensures that the subtrees below the current node are already valid heaps. This is what makes sifting down from the current node effective.
 
-It's worth mentioning that **since leaf nodes have no children, they naturally form valid sub-heaps and do not need to be heapified**. As shown in the following code, the last non-leaf node is the parent of the last node; we start from it and traverse in reverse order to perform heapification:
+**Leaves have no children, so they are already valid heaps and need no sifting**. As the code below shows, the last non-leaf node is the parent of the last node. Start there and work backward, sifting down at each position.
 
 ```src
 [file]{my_heap}-[class]{max_heap}-[func]{__init__}
@@ -29,39 +29,39 @@ It's worth mentioning that **since leaf nodes have no children, they naturally f
 
 ## Complexity analysis
 
-Next, let's attempt to calculate the time complexity of this second method of heap construction.
+Let us derive the time complexity of the second method.
 
-- Assuming the number of nodes in the complete binary tree is $n$, then the number of leaf nodes is $(n + 1) / 2$, where $/$ is integer division. Therefore, the number of nodes that need to be heapified is $(n - 1) / 2$.
-- In the process of "top to bottom heapification," each node is heapified to the leaf nodes at most, so the maximum number of iterations is the height of the binary tree $\log n$.
+- A complete binary tree with $n$ nodes has $(n + 1) / 2$ leaves, where $/$ denotes floor division. The number of nodes that need sifting is therefore $n / 2$.
+- A node can sift down no farther than a leaf, so the maximum number of iterations is the tree height $\log n$.
 
-Multiplying the two, we get the time complexity of the heap construction process as $O(n \log n)$. **But this estimate is not accurate, because it does not take into account the nature of the binary tree having far more nodes at the lower levels than at the top.**
+Multiplying these quantities gives a time bound of $O(n \log n)$ for building the heap. **This estimate is loose because it overlooks the fact that many more nodes are near the bottom of the tree than near the top**.
 
-Let's perform a more accurate calculation. To simplify the calculation, assume a "perfect binary tree" with $n$ nodes and height $h$; this assumption does not affect the correctness of the result.
+For a closer count, suppose we have a perfect binary tree with $n$ nodes and height $h$. This assumption simplifies the calculation without changing the resulting complexity.
 
-![Node counts at each level of a perfect binary tree](build_heap.assets/heapify_operations_count.png)
+![Number of nodes at each level of a perfect binary tree](build_heap.assets/heapify_operations_count.svg)
 
-As shown in the figure above, the maximum number of iterations for a node "to be heapified from top to bottom" is equal to the distance from that node to the leaf nodes, which is precisely "node height." Therefore, we can sum the "number of nodes $\times$ node height" at each level, **to get the total number of heapification iterations for all nodes**.
+As the figure shows, the maximum number of sift-down iterations for a node equals the distance from that node to a leaf, which is the node's height in this tree. Summing “number of nodes $\times$ node height” over all levels gives **the total number of heapify iterations in the worst case**.
 
 $$
 T(h) = 2^0h + 2^1(h-1) + 2^2(h-2) + \dots + 2^{(h-1)}\times1
 $$
 
-To simplify the above equation, we need to use knowledge of sequences from high school, first multiply $T(h)$ by $2$, to get:
+We can simplify the expression using a familiar series calculation. First multiply $T(h)$ by $2$ to get
 
 $$
 \begin{aligned}
 T(h) & = 2^0h + 2^1(h-1) + 2^2(h-2) + \dots + 2^{h-1}\times1 \newline
-2T(h) & = 2^1h + 2^2(h-1) + 2^3(h-2) + \dots + 2^h\times1 \newline
+2 T(h) & = 2^1h + 2^2(h-1) + 2^3(h-2) + \dots + 2^{h}\times1 \newline
 \end{aligned}
 $$
 
-By subtracting $T(h)$ from $2T(h)$ using the method of displacement, we get:
+Shift and subtract: subtract the expression above, $T(h)$, from the following expression, $2 T(h)$, to obtain
 
 $$
 2T(h) - T(h) = T(h) = -2^0h + 2^1 + 2^2 + \dots + 2^{h-1} + 2^h
 $$
 
-Observing the equation, $T(h)$ is an geometric series, which can be directly calculated using the sum formula, resulting in a time complexity of:
+The term $T(h)$ is a geometric series. Applying the sum formula gives the following time complexity:
 
 $$
 \begin{aligned}
@@ -71,4 +71,4 @@ T(h) & = 2 \frac{1 - 2^h}{1 - 2} - h \newline
 \end{aligned}
 $$
 
-Further, a perfect binary tree with height $h$ has $n = 2^{h+1} - 1$ nodes, thus the complexity is $O(2^h) = O(n)$. This calculation shows that **the time complexity of inputting a list and constructing a heap is $O(n)$, which is very efficient**.
+A perfect binary tree of height $h$ has $n = 2^{h+1} - 1$ nodes, so the complexity is $O(2^h) = O(n)$. Thus, **building a heap from an input list takes only $O(n)$ time**.

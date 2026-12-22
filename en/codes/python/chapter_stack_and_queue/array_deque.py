@@ -6,87 +6,87 @@ Author: krahets (krahets@163.com)
 
 
 class ArrayDeque:
-    """Double-ended queue class based on circular array"""
+    """Deque backed by a circular array."""
 
     def __init__(self, capacity: int):
-        """Constructor"""
+        """Initialize the deque."""
         self._nums: list[int] = [0] * capacity
         self._front: int = 0
         self._size: int = 0
 
     def capacity(self) -> int:
-        """Get the capacity of the double-ended queue"""
+        """Get the deque capacity."""
         return len(self._nums)
 
     def size(self) -> int:
-        """Get the length of the double-ended queue"""
+        """Get the deque size."""
         return self._size
 
     def is_empty(self) -> bool:
-        """Determine if the double-ended queue is empty"""
+        """Check whether the deque is empty."""
         return self._size == 0
 
     def index(self, i: int) -> int:
-        """Calculate circular array index"""
-        # Implement circular array by modulo operation
-        # When i exceeds the tail of the array, return to the head
-        # When i exceeds the head of the array, return to the tail
+        """Compute the circular array index."""
+        # Use the remainder to wrap indices around the array
+        # When i goes past the end, wrap it back to the start
+        # When i goes before the start, wrap it around to the end
         return (i + self.capacity()) % self.capacity()
 
     def push_first(self, num: int):
-        """Front enqueue"""
+        """Add an element at the front."""
         if self._size == self.capacity():
-            print("Double-ended queue is full")
+            print("Deque is full")
             return
-        # Move the front pointer one position to the left
-        # Implement front crossing the head of the array to return to the tail by modulo operation
+        # Move the front index one slot to the left
+        # Use the remainder to wrap front to the end if it goes before the start
         self._front = self.index(self._front - 1)
-        # Add num to the front
+        # Add num at the front
         self._nums[self._front] = num
         self._size += 1
 
     def push_last(self, num: int):
-        """Rear enqueue"""
+        """Add an element at the rear."""
         if self._size == self.capacity():
-            print("Double-ended queue is full")
+            print("Deque is full")
             return
-        # Calculate rear pointer, pointing to rear index + 1
+        # Compute the index one slot past the rear element
         rear = self.index(self._front + self._size)
-        # Add num to the rear
+        # Add num at the rear
         self._nums[rear] = num
         self._size += 1
 
     def pop_first(self) -> int:
-        """Front dequeue"""
+        """Remove and return the front element."""
         num = self.peek_first()
-        # Move front pointer one position backward
+        # Advance the front index by one
         self._front = self.index(self._front + 1)
         self._size -= 1
         return num
 
     def pop_last(self) -> int:
-        """Rear dequeue"""
+        """Remove and return the rear element."""
         num = self.peek_last()
         self._size -= 1
         return num
 
     def peek_first(self) -> int:
-        """Access front element"""
+        """Peek at the front element."""
         if self.is_empty():
-            raise IndexError("Double-ended queue is empty")
+            raise IndexError("Deque is empty")
         return self._nums[self._front]
 
     def peek_last(self) -> int:
-        """Access rear element"""
+        """Peek at the rear element."""
         if self.is_empty():
-            raise IndexError("Double-ended queue is empty")
-        # Calculate rear element index
+            raise IndexError("Deque is empty")
+        # Compute the index of the rear element
         last = self.index(self._front + self._size - 1)
         return self._nums[last]
 
     def to_array(self) -> list[int]:
-        """Return array for printing"""
-        # Only convert elements within valid length range
+        """Return a list for printing."""
+        # Copy only the elements currently in the deque
         res = []
         for i in range(self._size):
             res.append(self._nums[self.index(self._front + i)])
@@ -95,35 +95,35 @@ class ArrayDeque:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize double-ended queue
+    # Initialize the deque
     deque = ArrayDeque(10)
     deque.push_last(3)
     deque.push_last(2)
     deque.push_last(5)
-    print("Double-ended queue deque =", deque.to_array())
+    print("deque =", deque.to_array())
 
-    # Access element
+    # Peek at the front and rear elements
     peek_first: int = deque.peek_first()
-    print("Front element peek_first =", peek_first)
+    print("Front element (peek_first) =", peek_first)
     peek_last: int = deque.peek_last()
-    print("Rear element peek_last =", peek_last)
+    print("Rear element (peek_last) =", peek_last)
 
-    # Element enqueue
+    # Add elements to the deque
     deque.push_last(4)
-    print("Element 4 rear enqueued, deque =", deque.to_array())
+    print("After adding 4 at the rear, deque =", deque.to_array())
     deque.push_first(1)
-    print("Element 1 front enqueued, deque =", deque.to_array())
+    print("After adding 1 at the front, deque =", deque.to_array())
 
-    # Element dequeue
+    # Remove elements from both ends
     pop_last: int = deque.pop_last()
-    print("Rear dequeued element =", pop_last, ", deque after rear dequeue =", deque.to_array())
+    print("Removed from the rear =", pop_last, "| deque after removal =", deque.to_array())
     pop_first: int = deque.pop_first()
-    print("Front dequeued element =", pop_first, ", deque after front dequeue =", deque.to_array())
+    print("Removed from the front =", pop_first, "| deque after removal =", deque.to_array())
 
-    # Get the length of the double-ended queue
+    # Get the deque size
     size: int = deque.size()
-    print("Double-ended queue length size =", size)
+    print("Deque size =", size)
 
-    # Determine if the double-ended queue is empty
+    # Check whether the deque is empty
     is_empty: bool = deque.is_empty()
-    print("Is the double-ended queue empty =", is_empty)
+    print("Deque is empty =", is_empty)

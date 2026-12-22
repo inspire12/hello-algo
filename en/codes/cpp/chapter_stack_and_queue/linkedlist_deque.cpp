@@ -6,20 +6,20 @@
 
 #include "../utils/common.hpp"
 
-/* Double-linked list node */
+/* Doubly linked list node */
 struct DoublyListNode {
     int val;              // Node value
-    DoublyListNode *next; // Pointer to successor node
-    DoublyListNode *prev; // Pointer to predecessor node
+    DoublyListNode *next; // Pointer to the next node
+    DoublyListNode *prev; // Pointer to the previous node
     DoublyListNode(int val) : val(val), prev(nullptr), next(nullptr) {
     }
 };
 
-/* Double-ended queue class based on double-linked list */
+/* Deque backed by a doubly linked list */
 class LinkedListDeque {
   private:
-    DoublyListNode *front, *rear; // Front node front, back node rear
-    int queSize = 0;              // Length of the double-ended queue
+    DoublyListNode *front, *rear; // front points to the head node and rear to the tail node
+    int queSize = 0;              // Deque size
 
   public:
     /* Constructor */
@@ -28,7 +28,7 @@ class LinkedListDeque {
 
     /* Destructor */
     ~LinkedListDeque() {
-        // Traverse the linked list, remove nodes, free memory
+        // Walk the list and delete each node to free its memory
         DoublyListNode *pre, *cur = front;
         while (cur != nullptr) {
             pre = cur;
@@ -37,105 +37,108 @@ class LinkedListDeque {
         }
     }
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     int size() {
         return queSize;
     }
 
-    /* Determine if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     bool isEmpty() {
         return size() == 0;
     }
 
-    /* Enqueue operation */
+    /* Add an element at either end */
     void push(int num, bool isFront) {
         DoublyListNode *node = new DoublyListNode(num);
-        // If the list is empty, make front and rear both point to node
+        // If the list is empty, point both front and rear at node
         if (isEmpty())
             front = rear = node;
-        // Front enqueue operation
+        // Add at the front
         else if (isFront) {
-            // Add node to the head of the list
+            // Link node at the head of the list
             front->prev = node;
             node->next = front;
-            front = node; // Update head node
-        // Rear enqueue operation
+            front = node; // Update the head
+        // Add at the rear
         } else {
-            // Add node to the tail of the list
+            // Link node at the tail of the list
             rear->next = node;
             node->prev = rear;
-            rear = node; // Update tail node
+            rear = node; // Update the tail
         }
-        queSize++; // Update queue length
+        queSize++; // Update the deque size
     }
 
-    /* Front enqueue */
+    /* Add an element at the front */
     void pushFirst(int num) {
         push(num, true);
     }
 
-    /* Rear enqueue */
+    /* Add an element at the rear */
     void pushLast(int num) {
         push(num, false);
     }
 
-    /* Dequeue operation */
+    /* Remove an element from either end */
     int pop(bool isFront) {
         if (isEmpty())
             throw out_of_range("Queue is empty");
         int val;
-        // Front dequeue operation
-        if (isFront) {
-            val = front->val; // Temporarily store the head node value
-            // Remove head node
-            DoublyListNode *fNext = front->next;
-            if (fNext != nullptr) {
-                fNext->prev = nullptr;
-                front->next = nullptr;
-            }
-            delete front;
-            front = fNext; // Update head node
-        // Rear dequeue operation
-        } else {
-            val = rear->val; // Temporarily store the tail node value
-            // Remove tail node
-            DoublyListNode *rPrev = rear->prev;
-            if (rPrev != nullptr) {
-                rPrev->next = nullptr;
-                rear->prev = nullptr;
-            }
-            delete rear;
-            rear = rPrev; // Update tail node
+        // When the deque contains one element, the head and tail point to the same node
+        if (queSize == 1) {
+            val = front->val;
+            delete front; // Both point to the same node, so free it only once
+            front = nullptr;
+            rear = nullptr;
         }
-        queSize--; // Update queue length
+        // Remove from the front
+        else if (isFront) {
+            val = front->val; // Save the head node's value
+            // Remove the head node
+            DoublyListNode *fNext = front->next;
+            fNext->prev = nullptr;
+            front->next = nullptr;
+            delete front;
+            front = fNext; // Update the head
+        // Remove from the rear
+        } else {
+            val = rear->val; // Save the tail node's value
+            // Remove the tail node
+            DoublyListNode *rPrev = rear->prev;
+            rPrev->next = nullptr;
+            rear->prev = nullptr;
+            delete rear;
+            rear = rPrev; // Update the tail
+        }
+        queSize--; // Update the deque size
         return val;
     }
 
-    /* Front dequeue */
+    /* Remove and return the front element */
     int popFirst() {
         return pop(true);
     }
 
-    /* Rear dequeue */
+    /* Remove and return the rear element */
     int popLast() {
         return pop(false);
     }
 
-    /* Access front element */
+    /* Peek at the front element */
     int peekFirst() {
         if (isEmpty())
-            throw out_of_range("Double-ended queue is empty");
+            throw out_of_range("Deque is empty");
         return front->val;
     }
 
-    /* Access rear element */
+    /* Peek at the rear element */
     int peekLast() {
         if (isEmpty())
-            throw out_of_range("Double-ended queue is empty");
+            throw out_of_range("Deque is empty");
         return rear->val;
     }
 
-    /* Return array for printing */
+    /* Return a vector for printing */
     vector<int> toVector() {
         DoublyListNode *node = front;
         vector<int> res(size());
@@ -147,47 +150,47 @@ class LinkedListDeque {
     }
 };
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Initialize double-ended queue */
+    /* Initialize the deque */
     LinkedListDeque *deque = new LinkedListDeque();
     deque->pushLast(3);
     deque->pushLast(2);
     deque->pushLast(5);
-    cout << "Double-ended queue deque = ";
+    cout << "deque = ";
     printVector(deque->toVector());
 
-    /* Access element */
+    /* Peek at the front and rear elements */
     int peekFirst = deque->peekFirst();
-    cout << "Front element peekFirst = " << peekFirst << endl;
+    cout << "Front element (peekFirst) = " << peekFirst << endl;
     int peekLast = deque->peekLast();
-    cout << "Back element peekLast = " << peekLast << endl;
+    cout << "Rear element (peekLast) = " << peekLast << endl;
 
-    /* Element enqueue */
+    /* Add elements to the deque */
     deque->pushLast(4);
-    cout << "Element 4 rear enqueued, deque =";
+    cout << "After adding 4 at the rear, deque = ";
     printVector(deque->toVector());
     deque->pushFirst(1);
-    cout << "Element 1 enqueued at the head, deque = ";
+    cout << "After adding 1 at the front, deque = ";
     printVector(deque->toVector());
 
-    /* Element dequeue */
+    /* Remove elements from both ends */
     int popLast = deque->popLast();
-    cout << "Deque tail element = " << popLast << ", after dequeuing from the tail";
+    cout << "Removed from the rear = " << popLast << ", deque after removal = ";
     printVector(deque->toVector());
     int popFirst = deque->popFirst();
-    cout << "Deque front element = " << popFirst << ", after dequeuing from the front";
+    cout << "Removed from the front = " << popFirst << ", deque after removal = ";
     printVector(deque->toVector());
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     int size = deque->size();
-    cout << "Length of the double-ended queue size = " << size << endl;
+    cout << "Deque size = " << size << endl;
 
-    /* Determine if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     bool isEmpty = deque->isEmpty();
-    cout << "Is the double-ended queue empty = " << boolalpha << isEmpty << endl;
+    cout << "Deque is empty = " << boolalpha << isEmpty << endl;
 
-    // Free memory
+    // Free the allocated memory
     delete deque;
 
     return 0;

@@ -1,66 +1,66 @@
 # Summary
 
-### Key review
+### Chapter review
 
-- Data structures can be categorized from two perspectives: logical structure and physical structure. Logical structure describes the logical relationships between data, while physical structure describes how data is stored in memory.
-- Frequently used logical structures include linear structures, trees, and networks. We usually divide data structures into linear (arrays, linked lists, stacks, queues) and non-linear (trees, graphs, heaps) based on their logical structure. The implementation of hash tables may involve both linear and non-linear data structures.
-- When a program is running, data is stored in memory. Each memory space has a corresponding address, and the program accesses data through these addresses.
-- Physical structures can be divided into continuous space storage (arrays) and discrete space storage (linked lists). All data structures are implemented using arrays, linked lists, or a combination of both.
-- The basic data types in computers include integers (`byte`, `short`, `int`, `long`), floating-point numbers (`float`, `double`), characters (`char`), and booleans (`bool`). The value range of a data type depends on its size and representation.
-- Sign-magnitude, 1's complement, 2's complement are three methods of encoding integers in computers, and they can be converted into each other. The most significant bit of the sign-magnitude is the sign bit, and the remaining bits represent the value of the number.
-- Integers are encoded by 2's complement in computers. The benefits of this representation include (i) the computer can unify the addition of positive and negative integers, (ii) no need to design special hardware circuits for subtraction, and (iii) no ambiguity of positive and negative zero.
-- The encoding of floating-point numbers consists of 1 sign bit, 8 exponent bits, and 23 fraction bits. Due to the exponent bit, the range of floating-point numbers is much greater than that of integers, but at the cost of precision.
-- ASCII is the earliest English character set, with 1 byte in length and a total of 127 characters. GBK is a popular Chinese character set, which includes more than 20,000 Chinese characters. Unicode aims to provide a complete character set standard that includes characters from various languages in the world, thus solving the garbled character problem caused by inconsistent character encoding methods.
-- UTF-8 is the most popular and general Unicode encoding method. It is a variable-length encoding method with good scalability and space efficiency. UTF-16 and UTF-32 are fixed-length encoding methods. When encoding Chinese characters, UTF-16 takes up less space than UTF-8. Programming languages like Java and C# use UTF-16 encoding by default.
+- Data structures can be classified by logical or physical structure. Logical structure describes the relationships among data elements. Physical structure describes how the data is stored in computer memory.
+- Common logical structures include sequences, trees, and networks. We usually group them into linear structures (arrays, linked lists, stacks, and queues) and nonlinear structures (trees, graphs, and heaps). A hash table implementation can combine linear and nonlinear structures.
+- While a program runs, its data is stored in memory. Each memory location has an address, which the program uses to access the data there.
+- The two main physical layouts are contiguous storage (arrays) and noncontiguous storage (linked lists). All data structures are implemented with arrays, linked lists, or both.
+- Basic data types include the integer types `byte`, `short`, `int`, and `long`, the floating-point types `float` and `double`, the character type `char`, and the Boolean type `bool`. Their ranges depend on their sizes and representations.
+- Sign and magnitude, ones' complement, and two's complement are three ways of encoding numbers, with rules for converting between them. In the sign-and-magnitude representation of an integer, the highest bit is the sign and the remaining bits give the magnitude.
+- Computers store signed integers in two's complement form. This lets the same circuitry add positive and negative numbers without dedicated subtraction hardware or ambiguity between positive and negative zero.
+- A single-precision floating-point encoding has a 1-bit sign, an 8-bit exponent, and a 23-bit fraction. The exponent gives it a far wider range than an integer of the same size, at the cost of precision.
+- ASCII, the earliest English character set, contains 128 characters stored in 1 byte each. GBK is a common Chinese character set containing over 20,000 Chinese characters. Unicode aims to provide a comprehensive standard covering characters from languages around the world and to resolve garbled text caused by incompatible character encodings.
+- UTF-8 is the most popular Unicode encoding and enjoys broad support. Its variable width makes it flexible and space-efficient. UTF-16 and UTF-32 use fixed-width code units. For Chinese text, UTF-16 can take less space than UTF-8. Languages such as Java and C# use UTF-16 by default.
 
 ### Q & A
 
-**Q**: Why does a hash table contain both linear and non-linear data structures?
+**Q**: Why might a hash table use both linear and nonlinear data structures?
 
-The underlying structure of a hash table is an array. To resolve hash collisions, we may use "chaining" (discussed in a later section, "Hash collision"): each bucket in the array points to a linked list, which may transform into a tree (usually a red-black tree) when its length is larger than a certain threshold.
-From a storage perspective, the underlying structure of a hash table is an array, where each bucket might contain a value, a linked list, or a tree. Therefore, hash tables may contain both linear data structures (arrays, linked lists) and non-linear data structures (trees).
+An array underlies a hash table. To resolve collisions, we can use separate chaining, described later in “Hash collisions.” Each array bucket points to a linked list. If the list grows beyond a threshold, it may be converted to a tree, usually a red-black tree.
 
-**Q**: Is the length of the `char` type 1 byte?
+In terms of storage, each bucket in the underlying array might hold a single value, a linked list, or a tree. Thus a hash table can combine linear data structures (arrays and linked lists) and nonlinear ones (trees).
 
-The length of the `char` type is determined by the encoding method of the programming language. For example, Java, JavaScript, TypeScript, and C# all use UTF-16 encoding (to save Unicode code points), so the length of the `char` type is 2 bytes.
+**Q**: Is a `char` always 1 byte long?
 
-**Q**: Is there any ambiguity when we refer to array-based data structures as "static data structures"? The stack can also perform "dynamic" operations such as popping and pushing.
+The size of `char` depends on the encoding used by the language. Java, JavaScript, TypeScript, and C#, for example, use UTF-16 to represent Unicode code points, with a 2-byte unit for a `char` value.
 
-The stack can implement dynamic data operations, but the data structure is still "static" (the length is fixed). Although array-based data structures can dynamically add or remove elements, their capacity is fixed. If the stack size exceeds the pre-allocated size, then the old array will be copied into a newly created and larger array.
+**Q**: Isn't it ambiguous to call an array-backed structure “static”? A stack supports dynamic operations such as push and pop.
 
-**Q**: When building a stack (queue), its size is not specified, so why are they "static data structures"?
+A stack does support dynamic operations on its data, but the underlying array is static in the sense that its length is fixed. An array-backed structure can add and remove elements dynamically within a fixed capacity. If the data outgrows the allocation, a larger array must be created and the original contents copied into it.
 
-In high-level programming languages, we do not need to manually specify the initial capacity of stacks (queues); this task is automatically completed within the class. For example, the initial capacity of Java's `ArrayList` is usually 10. Furthermore, the expansion operation is also completed automatically. See the subsequent "List" chapter for details.
+**Q**: If I don't specify a size when creating a stack or queue, why is it called a static data structure?
 
-**Q**：The method of converting the sign-magnitude to the 2's complement is "first negate and then add 1", so converting the 2's complement to the sign-magnitude should be its inverse operation "first subtract 1 and then negate".
-However, the 2's complement can also be converted to the sign-magnitude through "first negate and then add 1", why is this?
+In high-level languages, you need not manually specify the initial capacity of a stack or queue. The class handles that internally. For example, Java's `ArrayList` typically starts with capacity 10. Growth is automatic as well, as discussed later in “Lists.”
 
-**A**：This is because the mutual conversion between the sign-magnitude and the 2's complement is equivalent to computing the "complement". We first define the complement: assuming $a + b = c$, then we say that $a$ is the complement of $b$ to $c$, and vice versa, $b$ is the complement of $a$ to $c$.
+**Q**: To convert sign and magnitude to two's complement, we invert bits and add 1. The inverse should be to subtract 1 and then invert. Why can we also convert back by inverting and adding 1 again?
 
-Given a binary number $0010$ with length $n = 4$, if this number is the sign-magnitude (ignoring the sign bit), then its 2's complement can be obtained by "first negating and then adding 1":
+The conversion works in both directions because it calculates a complement. Suppose $a + b = c$. Then $a$ is the complement of $b$ with respect to $c$. Conversely, $b$ is the complement of $a$ with respect to $c$.
+
+Take the $n = 4$-bit binary number $0010$. Treat it as the original magnitude, disregarding the sign bit. To find its two's complement, invert the bits and add 1:
 
 $$
 0010 \rightarrow 1101 \rightarrow 1110
 $$
 
-Observe that the sum of the sign-magnitude and the 2's complement is $0010 + 1110 = 10000$, i.e., the 2's complement $1110$ is the "complement" of the sign-magnitude $0010$ to $10000$. **This means that the above "first negate and then add 1" is equivalent to computing the complement to $10000$**.
+The original number and its two's complement add up as follows: $0010 + 1110 = 10000$. Thus $1110$ is the complement of $0010$ with respect to $10000$. **Inverting and adding 1 therefore computes the complement with respect to $10000$**.
 
-So, what is the "complement" of $1110$ to $10000$? We can still compute it by "negating first and then adding 1":
+What, then, is the complement of $1110$ with respect to $10000$? Again, inverting and adding 1 gives the answer:
 
 $$
 1110 \rightarrow 0001 \rightarrow 0010
 $$
 
-In other words, the sign-magnitude and the 2's complement are each other's "complement" to $10000$, so "sign-magnitude to 2's complement" and "2's complement to sign-magnitude" can be implemented with the same operation (first negate and then add 1).
+In other words, the original number and its two's complement are each other's complements with respect to $10000$. This is why both conversions can use the same operation: invert the bits and add 1.
 
-Of course, we can also use the inverse operation of "first negate and then add 1" to find the sign-magnitude of the 2's complement $1110$, that is, "first subtract 1 and then negate":
+Of course, the inverse operation also recovers the original number from its two's complement $1110$: first subtract 1, then invert the bits.
 
 $$
 1110 \rightarrow 1101 \rightarrow 0010
 $$
 
-To sum up, "first negate and then add 1" and "first subtract 1 and then negate" are both computing the complement to $10000$, and they are equivalent.
+Both procedures, “invert and add 1” and “subtract 1 and invert,” compute the complement with respect to $10000$ and are therefore equivalent.
 
-Essentially, the "negate" operation is actually to find the complement to $1111$ (because `sign-magnitude + 1's complement = 1111` always holds); and the 1's complement plus 1 is equal to the 2's complement to $10000$.
+Inverting the bits by itself gives the complement with respect to $1111$, because `original + ones' complement = 1111` always holds. Adding 1 to this bitwise complement then gives the complement with respect to $10000$.
 
-We take $n = 4$ as an example in the above, and it can be generalized to any binary number with any number of digits.
+The example uses $n = 4$, but the same reasoning applies to binary numbers of any width.

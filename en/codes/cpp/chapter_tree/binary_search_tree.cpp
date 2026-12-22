@@ -14,7 +14,7 @@ class BinarySearchTree {
   public:
     /* Constructor */
     BinarySearchTree() {
-        // Initialize empty tree
+        // Initialize an empty tree
         root = nullptr;
     }
 
@@ -23,52 +23,52 @@ class BinarySearchTree {
         freeMemoryTree(root);
     }
 
-    /* Get binary tree root node */
+    /* Get the root of the binary tree */
     TreeNode *getRoot() {
         return root;
     }
 
-    /* Search node */
+    /* Search for a node */
     TreeNode *search(int num) {
         TreeNode *cur = root;
-        // Loop find, break after passing leaf nodes
+        // Stop the search after passing a leaf
         while (cur != nullptr) {
-            // Target node is in cur's right subtree
+            // The target is in the right subtree of cur
             if (cur->val < num)
                 cur = cur->right;
-            // Target node is in cur's left subtree
+            // The target is in the left subtree of cur
             else if (cur->val > num)
                 cur = cur->left;
-            // Found target node, break loop
+            // The target was found, so exit the loop
             else
                 break;
         }
-        // Return target node
+        // Return the target node
         return cur;
     }
 
-    /* Insert node */
+    /* Insert a node */
     void insert(int num) {
-        // If tree is empty, initialize root node
+        // If the tree is empty, initialize the root
         if (root == nullptr) {
             root = new TreeNode(num);
             return;
         }
         TreeNode *cur = root, *pre = nullptr;
-        // Loop find, break after passing leaf nodes
+        // Stop the search after passing a leaf
         while (cur != nullptr) {
-            // Found duplicate node, thus return
+            // Return if a duplicate is found
             if (cur->val == num)
                 return;
             pre = cur;
-            // Insertion position is in cur's right subtree
+            // The insertion position is in the right subtree of cur
             if (cur->val < num)
                 cur = cur->right;
-            // Insertion position is in cur's left subtree
+            // The insertion position is in the left subtree of cur
             else
                 cur = cur->left;
         }
-        // Insert node
+        // Insert a node
         TreeNode *node = new TreeNode(num);
         if (pre->val < num)
             pre->right = node;
@@ -76,91 +76,91 @@ class BinarySearchTree {
             pre->left = node;
     }
 
-    /* Remove node */
+    /* Delete a node */
     void remove(int num) {
-        // If tree is empty, return
+        // Return immediately if the tree is empty
         if (root == nullptr)
             return;
         TreeNode *cur = root, *pre = nullptr;
-        // Loop find, break after passing leaf nodes
+        // Stop the search after passing a leaf
         while (cur != nullptr) {
-            // Found node to be removed, break loop
+            // The node to delete was found, so exit the loop
             if (cur->val == num)
                 break;
             pre = cur;
-            // Node to be removed is in cur's right subtree
+            // The node to delete is in the right subtree of cur
             if (cur->val < num)
                 cur = cur->right;
-            // Node to be removed is in cur's left subtree
+            // The node to delete is in the left subtree of cur
             else
                 cur = cur->left;
         }
-        // If no node to be removed, return
+        // Return if the node to delete does not exist
         if (cur == nullptr)
             return;
-        // Number of child nodes = 0 or 1
+        // Number of children = 0 or 1
         if (cur->left == nullptr || cur->right == nullptr) {
-            // When the number of child nodes = 0 / 1, child = nullptr / that child node
+            // With no children, child = nullptr. With one child, child is that child.
             TreeNode *child = cur->left != nullptr ? cur->left : cur->right;
-            // Remove node cur
+            // Delete node cur
             if (cur != root) {
                 if (pre->left == cur)
                     pre->left = child;
                 else
                     pre->right = child;
             } else {
-                // If the removed node is the root, reassign the root
+                // If deleting the root, assign a new root
                 root = child;
             }
             // Free memory
             delete cur;
         }
-        // Number of child nodes = 2
+        // Number of children = 2
         else {
-            // Get the next node in in-order traversal of cur
+            // Get the inorder successor of cur
             TreeNode *tmp = cur->right;
             while (tmp->left != nullptr) {
                 tmp = tmp->left;
             }
             int tmpVal = tmp->val;
-            // Recursively remove node tmp
+            // Recursively delete node tmp
             remove(tmp->val);
-            // Replace cur with tmp
+            // Replace the value of cur with that of tmp
             cur->val = tmpVal;
         }
     }
 };
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Initialize binary search tree */
+    /* Initialize the binary search tree */
     BinarySearchTree *bst = new BinarySearchTree();
-    // Note that different insertion orders can result in various tree structures. This particular sequence creates a perfect binary tree
+    // Different insertion orders produce different tree shapes. This sequence produces a perfect binary tree.
     vector<int> nums = {8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
     for (int num : nums) {
         bst->insert(num);
     }
-    cout << endl << "The initialized binary tree is\n" << endl;
+    cout << endl << "Initial binary tree:\n" << endl;
     printTree(bst->getRoot());
 
-    /* Search node */
+    /* Search for a node */
     TreeNode *node = bst->search(7);
-    cout << endl << "The found node object is " << node << ", node value =" << node->val << endl;
+    cout << endl << "Node found: " << node << ", node value = " << node->val << endl;
 
-    /* Insert node */
+    /* Insert a node */
     bst->insert(16);
-    cout << endl << "After inserting node 16, the binary tree is\n" << endl;
+    cout << endl << "Binary tree after inserting node 16:\n" << endl;
     printTree(bst->getRoot());
 
-    /* Remove node */
+    /* Delete a node */
     bst->remove(1);
-    cout << endl << "After removing node 1, the binary tree is\n" << endl;
+    cout << endl << "Binary tree after deleting node 1:\n" << endl;
     printTree(bst->getRoot());
     bst->remove(2);
-    cout << endl << "After removing node 2, the binary tree is\n" << endl;
+    cout << endl << "Binary tree after deleting node 2:\n" << endl;
     printTree(bst->getRoot());
     bst->remove(4);
-    cout << endl << "After removing node 4, the binary tree is\n" << endl;
+    cout << endl << "Binary tree after deleting node 4:\n" << endl;
     printTree(bst->getRoot());
 
     // Free memory

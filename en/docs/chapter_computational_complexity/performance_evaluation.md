@@ -1,49 +1,49 @@
-# Algorithm efficiency assessment
+# Evaluating algorithm efficiency
 
-In algorithm design, we pursue the following two objectives in sequence.
+When designing an algorithm, we pursue two goals in sequence.
 
-1. **Finding a Solution to the Problem**: The algorithm should reliably find the correct solution within the specified range of inputs.
-2. **Seeking the Optimal Solution**: For the same problem, multiple solutions might exist, and we aim to find the most efficient algorithm possible.
+1. **Find a solution**. The algorithm must reliably give the correct answer for inputs throughout the specified range.
+2. **Look for the best solution**. A problem may admit several solutions, and we want an algorithm that is as efficient as possible.
 
-In other words, under the premise of being able to solve the problem, algorithm efficiency has become the main criterion for evaluating an algorithm, which includes the following two dimensions.
+Once an algorithm solves the problem correctly, efficiency becomes a primary measure of its quality. Efficiency has two dimensions.
 
-- **Time efficiency**: The speed at which an algorithm runs.
-- **Space efficiency**: The size of the memory space occupied by an algorithm.
+- **Time efficiency** measures how long the algorithm takes to run.
+- **Space efficiency** measures how much memory the algorithm uses.
 
-In short, **our goal is to design data structures and algorithms that are both fast and memory-efficient**. Effectively assessing algorithm efficiency is crucial because only then can we compare various algorithms and guide the process of algorithm design and optimization.
+In short, **we want data structures and algorithms that are both fast and economical with memory**. We need an effective way to measure efficiency so that we can compare algorithms and use the results to guide design and optimization.
 
-There are mainly two methods of efficiency assessment: actual testing and theoretical estimation.
+There are two main ways to evaluate efficiency: empirical testing and theoretical estimation.
 
-## Actual testing
+## Empirical testing
 
-Suppose we have algorithms `A` and `B`, both capable of solving the same problem, and we need to compare their efficiencies. The most direct method is to use a computer to run these two algorithms, monitor and record their runtime and memory usage. This assessment method reflects the actual situation, but it has significant limitations.
+Suppose algorithms `A` and `B` solve the same problem. The most direct way to compare them is to run both on a computer and record their running times and memory use. This measures real performance, but it has significant limitations.
 
-On one hand, **it's difficult to eliminate interference from the testing environment**. Hardware configurations can affect algorithm performance. For example, an algorithm with a high degree of parallelism is better suited for running on multi-core CPUs, while an algorithm that involves intensive memory operations performs better with high-performance memory. The test results of an algorithm may vary across different machines. This means testing across multiple machines to calculate average efficiency becomes impractical.
+First, **the test environment is hard to control for**. Hardware affects performance. An algorithm that can do much of its work in parallel is better suited to a multicore CPU, while a memory-intensive algorithm benefits from high-performance memory. Results can therefore differ across machines. To average out those effects, we would have to test on many different machines, which is impractical.
 
-On the other hand, **conducting a full test is very resource-intensive**. Algorithm efficiency varies with input data size. For example, with smaller data volumes, algorithm `A` might run faster than `B`, but with larger data volumes, the test results may be the opposite. Therefore, to draw convincing conclusions, we need to test a wide range of input data sizes, which requires excessive computational resources.
+Second, **comprehensive testing takes considerable resources**. Relative performance can change with input size. For example, algorithm `A` may run faster than algorithm `B` on small inputs, yet the order may reverse on large inputs. A convincing comparison would require testing a range of input sizes, at considerable computational cost.
 
 ## Theoretical estimation
 
-Due to the significant limitations of actual testing, we can consider evaluating algorithm efficiency solely through calculations. This estimation method is known as <u>asymptotic complexity analysis</u>, or simply <u>complexity analysis</u>.
+Given these limitations, can we estimate efficiency with a calculation alone? This approach is called <u>asymptotic complexity analysis</u>, or <u>complexity analysis</u> for short.
 
-Complexity analysis reflects the relationship between the time and space resources required for algorithm execution and the size of the input data. **It describes the trend of growth in the time and space required by the algorithm as the size of the input data increases**. This definition might sound complex, but we can break it down into three key points to understand it better.
+Complexity analysis relates the time and space an algorithm needs to the size of its input. **It describes how the algorithm's time and space requirements grow as the input gets larger**. Let's break that definition into three parts.
 
-- "Time and space resources" correspond to <u>time complexity</u> and <u>space complexity</u>, respectively.
-- "As the size of input data increases" means that complexity reflects the relationship between algorithm efficiency and the volume of input data.
-- "The trend of growth in time and space" indicates that complexity analysis focuses not on the specific values of runtime or space occupied, but on the "rate" at which time or space increases.
+- Time and space requirements correspond to <u>time complexity</u> and <u>space complexity</u>, respectively.
+- “As the input gets larger” means that complexity relates an algorithm's efficiency to its input size.
+- “How the requirements grow” refers to the rate at which time or space increases, rather than a specific running time or amount of memory.
 
-**Complexity analysis overcomes the disadvantages of actual testing methods**, reflected in the following aspects:
+**Complexity analysis overcomes limitations of empirical testing** in several ways.
 
-- It does not require actually running the code, making it more environmentally friendly and energy efficient.
-- It is independent of the testing environment and applicable to all operating platforms.
-- It can reflect algorithm efficiency under different data volumes, especially in the performance of algorithms with large data volumes.
+- It requires no code execution, so it saves energy.
+- It is independent of the test environment, so its results apply across platforms.
+- It describes efficiency across input sizes and is especially informative for large inputs.
 
 !!! tip
 
-    If you're still confused about the concept of complexity, don't worry. We will cover it in detail in subsequent chapters.
+    If complexity still feels unfamiliar, don't worry. We'll explore it in detail in the sections ahead.
 
-Complexity analysis provides us with a "ruler" to evaluate the efficiency of an algorithm, enabling us to measure the time and space resources required to execute it and compare the efficiency of different algorithms.
+Complexity analysis gives us a common scale for estimating the time and space an algorithm needs and comparing its efficiency with that of other algorithms.
 
-Complexity is a mathematical concept that might be abstract and challenging for beginners. From this perspective, complexity analysis might not be the most suitable topic to introduce first. However, when discussing the characteristics of a particular data structure or algorithm, it's hard to avoid analyzing its speed and space usage.
+As a mathematical concept, complexity can feel abstract and challenging at first. In that sense, it may seem an unlikely place to start. Yet it is hard to discuss a data structure or algorithm without asking how fast it runs and how much space it uses.
 
-In summary, it is recommended to develop a basic understanding of complexity analysis before diving deep into data structures and algorithms, **so that you can perform complexity analysis on simple algorithms**.
+Before studying data structures and algorithms in depth, **build enough familiarity with complexity analysis to analyze simple algorithms**.

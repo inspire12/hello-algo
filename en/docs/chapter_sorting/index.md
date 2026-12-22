@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Sorting is like a magical key that turns chaos into order, enabling us to understand and handle data more efficiently.
+    Sorting is like a magic key that turns disorder into order, helping us understand and process data more efficiently.
 
-    Whether it's simple ascending order or complex categorical arrangements, sorting reveals the harmonious beauty of data.
+    From a simple ascending sequence to an intricate arrangement by category, sorting reveals patterns and harmony in data.

@@ -1,94 +1,94 @@
 # Greedy algorithms
 
-<u>Greedy algorithm</u> is a common algorithm for solving optimization problems, which fundamentally involves making the seemingly best choice at each decision-making stage of the problem, i.e., greedily making locally optimal decisions in hopes of finding a globally optimal solution. Greedy algorithms are concise and efficient, and are widely used in many practical problems.
+A <u>greedy algorithm</u> is a common way to solve optimization problems. At each decision point, it takes the option that looks best at that moment. The aim is to reach a globally optimal solution through locally optimal choices. Greedy algorithms are simple and efficient and have many practical applications.
 
-Greedy algorithms and dynamic programming are both commonly used to solve optimization problems. They share some similarities, such as relying on the property of optimal substructure, but they operate differently.
+Greedy algorithms and dynamic programming are both common approaches to optimization. They share some features, such as relying on optimal substructure, but they work differently.
 
-- Dynamic programming considers all previous decisions at the current decision stage and uses solutions to past subproblems to construct solutions for the current subproblem.
-- Greedy algorithms do not consider past decisions; instead, they proceed with greedy choices, continually narrowing the scope of the problem until it is solved.
+- Dynamic programming considers the full range of earlier decisions when making a decision at the current stage. It builds the solution to the current subproblem from solutions to earlier subproblems.
+- A greedy algorithm moves forward without reconsidering earlier decisions. Each greedy choice reduces the size of the remaining problem until the problem is solved.
 
-Let's first understand the working principle of the greedy algorithm through the example of "coin change," which has been introduced in the "Complete Knapsack Problem" chapter. I believe you are already familiar with it.
+Let's see how a greedy algorithm works by revisiting coin change, a problem we met in the section on unbounded knapsack.
 
 !!! question
 
-    Given $n$ types of coins, where the denomination of the $i$th type of coin is $coins[i - 1]$, and the target amount is $amt$, with each type of coin available indefinitely, what is the minimum number of coins needed to make up the target amount? If it is not possible to make up the target amount, return $-1$.
+    You are given $n$ coin denominations. Denomination $i$ is worth $coins[i - 1]$, and the target amount is $amt$. You may use each denomination repeatedly. What is the minimum number of coins needed to make the target amount? Return $-1$ if the amount cannot be made.
 
-The greedy strategy adopted in this problem is shown in the figure below. Given the target amount, **we greedily choose the coin that is closest to and not greater than it**, repeatedly following this step until the target amount is met.
+The figure below shows the greedy strategy. Starting with the target amount, **choose the largest coin that does not exceed the remaining amount**. Repeat until the coins add up to the target.
 
-![Greedy strategy for coin change](greedy_algorithm.assets/coin_change_greedy_strategy.png)
+![Greedy strategy for coin change](greedy_algorithm.assets/coin_change_greedy_strategy.svg)
 
-The implementation code is as follows:
+Here is the implementation:
 
 ```src
 [file]{coin_change_greedy}-[class]{}-[func]{coin_change_greedy}
 ```
 
-You might exclaim: So clean! The greedy algorithm solves the coin change problem in about ten lines of code.
+Look how little code that takes! The greedy algorithm handles coin change in about ten lines.
 
-## Advantages and limitations of greedy algorithms
+## Strengths and limitations of greedy algorithms
 
-**Greedy algorithms are not only straightforward and simple to implement, but they are also usually very efficient**. In the code above, if the smallest coin denomination is $\min(coins)$, the greedy choice loops at most $amt / \min(coins)$ times, giving a time complexity of $O(amt / \min(coins))$. This is an order of magnitude smaller than the time complexity of the dynamic programming solution, which is $O(n \times amt)$.
+**Greedy algorithms are straightforward to use, simple to implement, and often very efficient**. In the code above, let $\min(coins)$ be the smallest denomination. The greedy choice repeats at most $amt / \min(coins)$ times, giving a time complexity of $O(amt / \min(coins))$. This is an order of magnitude lower than the $O(n \times amt)$ time complexity of the dynamic programming solution.
 
-However, **for some combinations of coin denominations, greedy algorithms cannot find the optimal solution**. The figure below provides two examples.
+However, **for some sets of denominations, the greedy algorithm fails to find an optimal solution**. The figure below shows two examples.
 
-- **Positive example $coins = [1, 5, 10, 20, 50, 100]$**: In this coin combination, given any $amt$, the greedy algorithm can find the optimal solution.
-- **Negative example $coins = [1, 20, 50]$**: Suppose $amt = 60$, the greedy algorithm can only find the combination $50 + 1 \times 10$, totaling 11 coins, but dynamic programming can find the optimal solution of $20 + 20 + 20$, needing only 3 coins.
-- **Negative example $coins = [1, 49, 50]$**: Suppose $amt = 98$, the greedy algorithm can only find the combination $50 + 1 \times 48$, totaling 49 coins, but dynamic programming can find the optimal solution of $49 + 49$, needing only 2 coins.
+- **Where greedy succeeds: $coins = [1, 5, 10, 20, 50, 100]$**. With these denominations, the greedy algorithm finds an optimal solution for any $amt$.
+- **Counterexample: $coins = [1, 20, 50]$**. Suppose $amt = 60$. The greedy algorithm chooses $50 + 1 \times 10$, using $11$ coins. Dynamic programming finds the optimal combination $20 + 20 + 20$, which takes only $3$ coins.
+- **Counterexample: $coins = [1, 49, 50]$**. Suppose $amt = 98$. The greedy algorithm chooses $50 + 1 \times 48$, using $49$ coins. Dynamic programming finds the optimal combination $49 + 49$, which takes only $2$ coins.
 
-![Examples where greedy algorithms do not find the optimal solution](greedy_algorithm.assets/coin_change_greedy_vs_dp.png)
+![Examples where greedy coin change misses the optimum](greedy_algorithm.assets/coin_change_greedy_vs_dp.svg)
 
-This means that for the coin change problem, greedy algorithms cannot guarantee finding the globally optimal solution, and they might find a very poor solution. They are better suited for dynamic programming.
+For coin change in general, a greedy algorithm cannot guarantee a global optimum and may give a very poor solution. Dynamic programming is a better fit for the general problem.
 
-Generally, the suitability of greedy algorithms falls into two categories.
+Greedy algorithms are generally useful in two situations.
 
-1. **Guaranteed to find the optimal solution**: In these cases, greedy algorithms are often the best choice, as they tend to be more efficient than backtracking or dynamic programming.
-2. **Can find a near-optimal solution**: Greedy algorithms are also applicable here. For many complex problems, finding the global optimal solution is very challenging, and being able to find a high-efficiency suboptimal solution is also very commendable.
+1. **An optimal solution is guaranteed**. A greedy algorithm is often the best choice here because it is usually more efficient than backtracking or dynamic programming.
+2. **A near-optimal solution is possible**. A greedy algorithm can still be useful here. For many complex problems, finding a global optimum is difficult, and an efficient way to get a good suboptimal solution is valuable.
 
-## Characteristics of greedy algorithms
+## Properties of greedy algorithms
 
-So, what kind of problems are suitable for solving with greedy algorithms? Or rather, under what conditions can greedy algorithms guarantee to find the optimal solution?
+What kinds of problems are good candidates for a greedy algorithm? In particular, when can we guarantee that it will find an optimal solution?
 
-Compared to dynamic programming, greedy algorithms have stricter usage conditions, focusing mainly on two properties of the problem.
+Greedy algorithms have stricter requirements than dynamic programming. Two properties of the problem are particularly important.
 
-- **Greedy choice property**: Only when the locally optimal choice can always lead to a globally optimal solution can greedy algorithms guarantee to obtain the optimal solution.
-- **Optimal substructure**: The optimal solution to the original problem contains the optimal solutions to its subproblems.
+- **Greedy-choice property**. A greedy algorithm can guarantee an optimal solution only if a locally optimal choice can always lead to a globally optimal solution.
+- **Optimal substructure**. An optimal solution to the original problem contains optimal solutions to its subproblems.
 
-Optimal substructure has already been introduced in the "Dynamic Programming" chapter, so it is not discussed further here. It's important to note that some problems do not have an obvious optimal substructure, but can still be solved using greedy algorithms.
+We covered optimal substructure in the chapter on dynamic programming. One point worth keeping in mind is that some problems admit a greedy solution even when their optimal substructure is hard to see.
 
-We mainly explore the method for determining the greedy choice property. Although its description seems simple, **in practice, proving the greedy choice property for many problems is not easy**.
+Let's focus on how to recognize the greedy-choice property. The property is simple to state, **but for many problems it is difficult to prove**.
 
-For example, in the coin change problem, although we can easily cite counterexamples to disprove the greedy choice property, proving it is much more challenging. If asked, **what conditions must a coin combination meet to be solvable using a greedy algorithm**? We often have to rely on intuition or examples to provide an ambiguous answer, as it is difficult to provide a rigorous mathematical proof.
+Take coin change. It is easy to give a counterexample that disproves the greedy-choice property, but proving the property is harder. **What conditions must a set of denominations satisfy for greedy coin change to work**? Intuition and examples may suggest an answer, but turning it into a rigorous mathematical proof is difficult.
 
 !!! quote
 
-    A paper presents an algorithm with a time complexity of $O(n^3)$ for determining whether a coin combination can use a greedy algorithm to find the optimal solution for any amount.
+    One paper gives an $O(n^3)$-time algorithm for deciding whether greedy coin change is optimal for every amount with a given set of denominations.
 
     Pearson, D. A polynomial-time algorithm for the change-making problem[J]. Operations Research Letters, 2005, 33(3): 231-234.
 
-## Steps for solving problems with greedy algorithms
+## Steps for solving a problem with a greedy algorithm
 
-The problem-solving process for greedy problems can generally be divided into the following three steps.
+Solving a problem with a greedy algorithm generally involves three steps.
 
-1. **Problem analysis**: Sort out and understand the characteristics of the problem, including state definition, optimization objectives, and constraints, etc. This step is also involved in backtracking and dynamic programming.
-2. **Determine the greedy strategy**: Determine how to make a greedy choice at each step. This strategy can reduce the scale of the problem at each step and eventually solve the entire problem.
-3. **Proof of correctness**: It is usually necessary to prove that the problem has both a greedy choice property and optimal substructure. This step may require mathematical proofs, such as induction or reductio ad absurdum.
+1. **Analyze the problem**. Identify the states, the objective to optimize, and the constraints. This step also comes up in backtracking and dynamic programming.
+2. **Choose a greedy strategy**. Decide how to make the greedy choice at each step. Each choice should reduce the size of the remaining problem until the entire problem is solved.
+3. **Prove correctness**. Typically, you need to show that the problem has the greedy-choice property and optimal substructure. This may require a mathematical proof, for example by induction or contradiction.
 
-Determining the greedy strategy is the core step in solving the problem, but it may not be easy to implement, mainly for the following reasons.
+Choosing the greedy strategy is central to solving the problem, but it can be difficult for two main reasons.
 
-- **Greedy strategies vary greatly between different problems**. For many problems, the greedy strategy is fairly straightforward, and we can come up with it through some general thinking and attempts. However, for some complex problems, the greedy strategy may be very elusive, which is a real test of individual problem-solving experience and algorithmic capability.
-- **Some greedy strategies are quite misleading**. When we confidently design a greedy strategy, write the code, and submit it for testing, it is quite possible that some test cases will not pass. This is because the designed greedy strategy is only "partially correct," as described above with the coin change example.
+- **Greedy strategies vary widely from one problem to another**. For many problems, a little thought and experimentation reveal a straightforward strategy. For more complex problems, the strategy can be hard to spot, putting your problem-solving experience and algorithm design skills to the test.
+- **Some greedy strategies are deceptive**. You may feel confident in a strategy, implement it, and submit the code only to find that it fails some test cases. Such a strategy works only some of the time. Coin change is a classic example.
 
-To ensure accuracy, we should provide rigorous mathematical proofs for the greedy strategy, **usually involving reductio ad absurdum or mathematical induction**.
+To establish correctness, we should give a rigorous mathematical proof of the greedy strategy, **typically by contradiction or induction**.
 
-However, proving correctness may not be an easy task. If we are at a loss, we usually choose to debug the code based on test cases, modifying and verifying the greedy strategy step by step.
+Finding a proof can itself be difficult. When we are stuck, we often debug the code against test cases, revising and checking the strategy one step at a time.
 
-## Typical problems solved by greedy algorithms
+## Common greedy algorithm problems
 
-Greedy algorithms are often applied to optimization problems that satisfy the properties of greedy choice and optimal substructure. Below are some typical greedy algorithm problems.
+Greedy algorithms often solve optimization problems with the greedy-choice property and optimal substructure. Here are some typical examples.
 
-- **Coin change problem**: In some coin combinations, the greedy algorithm always provides the optimal solution.
-- **Interval scheduling problem**: Suppose you have several tasks, each of which takes place over a period of time. Your goal is to complete as many tasks as possible. If you always choose the task that ends the earliest, then the greedy algorithm can achieve the optimal solution.
-- **Fractional knapsack problem**: Given a set of items and a carrying capacity, your goal is to select a set of items such that the total weight does not exceed the carrying capacity and the total value is maximized. If you always choose the item with the highest value-to-weight ratio (value / weight), the greedy algorithm can achieve the optimal solution in some cases.
-- **Stock trading problem**: Given a set of historical stock prices, you can make multiple trades, but you cannot buy again until after you have sold if you already own stocks. The goal is to achieve the maximum profit.
-- **Huffman coding**: Huffman coding is a greedy algorithm used for lossless data compression. By constructing a Huffman tree, it always merges the two nodes with the lowest frequency, resulting in a Huffman tree with the minimum weighted path length (coding length).
-- **Dijkstra's algorithm**: It is a greedy algorithm for solving the shortest path problem from a given source vertex to all other vertices.
+- **Coin change**. For certain sets of denominations, the greedy algorithm always gives an optimal solution.
+- **Interval scheduling**. Each task occupies a time interval, and you want to complete as many tasks as possible. Always choosing the available task that finishes earliest gives an optimal schedule.
+- **Fractional knapsack**. Given items and a weight limit, choose items to maximize total value without exceeding that limit. In some settings, always taking the item with the greatest value-to-weight ratio (value / weight) gives an optimal solution.
+- **Buying and selling stock**. Given a stock's historical prices, you may buy and sell multiple times. Once you buy, you must sell before buying again. The goal is to maximize profit.
+- **Huffman coding**. This greedy algorithm performs lossless data compression. To build a Huffman tree, repeatedly merge the two nodes with the lowest frequencies. The resulting tree minimizes the weighted path length (the encoded length).
+- **Dijkstra's algorithm**. In a graph with nonnegative edge weights, this greedy algorithm finds the shortest paths from a given source vertex to all other vertices.

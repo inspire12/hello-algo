@@ -6,53 +6,53 @@ Author: Peng Chen (pengchzn@gmail.com)
 
 
 class ArrayQueue:
-    """Queue class based on circular array"""
+    """Queue backed by a circular array."""
 
     def __init__(self, size: int):
-        """Constructor"""
-        self._nums: list[int] = [0] * size  # Array for storing queue elements
-        self._front: int = 0  # Front pointer, pointing to the front element
-        self._size: int = 0  # Queue length
+        """Initialize the queue."""
+        self._nums: list[int] = [0] * size  # Array that stores the queue elements
+        self._front: int = 0  # Index of the front element
+        self._size: int = 0  # Queue size
 
     def capacity(self) -> int:
-        """Get the capacity of the queue"""
+        """Get the queue capacity."""
         return len(self._nums)
 
     def size(self) -> int:
-        """Get the length of the queue"""
+        """Get the queue size."""
         return self._size
 
     def is_empty(self) -> bool:
-        """Determine if the queue is empty"""
+        """Check whether the queue is empty."""
         return self._size == 0
 
     def push(self, num: int):
-        """Enqueue"""
+        """Enqueue an element."""
         if self._size == self.capacity():
             raise IndexError("Queue is full")
-        # Calculate rear pointer, pointing to rear index + 1
-        # Use modulo operation to wrap the rear pointer from the end of the array back to the start
+        # Compute the index one slot past the rear element
+        # Use the remainder to wrap rear back to the start of the array
         rear: int = (self._front + self._size) % self.capacity()
-        # Add num to the rear
+        # Add num at the rear
         self._nums[rear] = num
         self._size += 1
 
     def pop(self) -> int:
-        """Dequeue"""
+        """Remove and return the front element."""
         num: int = self.peek()
-        # Move front pointer one position backward, returning to the head of the array if it exceeds the tail
+        # Advance the front index by one, wrapping to the start if it passes the end
         self._front = (self._front + 1) % self.capacity()
         self._size -= 1
         return num
 
     def peek(self) -> int:
-        """Access front element"""
+        """Peek at the front element."""
         if self.is_empty():
             raise IndexError("Queue is empty")
         return self._nums[self._front]
 
     def to_list(self) -> list[int]:
-        """Return array for printing"""
+        """Return a list for printing."""
         res = [0] * self.size()
         j: int = self._front
         for i in range(self.size()):
@@ -63,36 +63,36 @@ class ArrayQueue:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize queue
+    # Initialize the queue
     queue = ArrayQueue(10)
 
-    # Element enqueue
+    # Enqueue elements
     queue.push(1)
     queue.push(3)
     queue.push(2)
     queue.push(5)
     queue.push(4)
-    print("Queue queue =", queue.to_list())
+    print("queue =", queue.to_list())
 
-    # Access front element
+    # Peek at the front element
     peek: int = queue.peek()
-    print("Front element peek =", peek)
+    print("Front element (peek) =", peek)
 
-    # Element dequeue
+    # Dequeue an element
     pop: int = queue.pop()
-    print("Dequeued element pop =", pop)
-    print("Queue after dequeue =", queue.to_list())
+    print("Dequeued element (pop) =", pop)
+    print("After removal, queue =", queue.to_list())
 
-    # Get the length of the queue
+    # Get the queue size
     size: int = queue.size()
-    print("Queue length size =", size)
+    print("Queue size =", size)
 
-    # Determine if the queue is empty
+    # Check whether the queue is empty
     is_empty: bool = queue.is_empty()
-    print("Is the queue empty =", is_empty)
+    print("Queue is empty =", is_empty)
 
-    # Test circular array
+    # Test the circular array
     for i in range(10):
         queue.push(i)
         queue.pop()
-        print("In the ", i, "th round of enqueue + dequeue, queue = ", queue.to_list())
+        print("After round", i, "of enqueueing and dequeueing, queue = ", queue.to_list())

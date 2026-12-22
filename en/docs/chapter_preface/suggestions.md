@@ -1,239 +1,78 @@
-# How to read
+# How to use this book
 
 !!! tip
 
-    For the best reading experience, it is recommended that you read through this section.
+    For the best reading experience, take a few minutes to read this section in full.
 
-## Writing conventions
+## Conventions
 
-- Chapters marked with '*' after the title are optional and contain relatively challenging content. If you are short on time, it is advisable to skip them.
-- Technical terms will be in boldface (in the print and PDF versions) or underlined (in the web version), for instance, <u>array</u>. It's advisable to familiarize yourself with these for better comprehension of technical texts.
-- **Bolded text** indicates key content or summary statements, which deserve special attention.
-- Words and phrases with specific meanings are indicated with “quotation marks” to avoid ambiguity.
-- When it comes to terms that are inconsistent between programming languages, this book follows Python, for example using `None` to mean `null`.
-- This book partially ignores the comment conventions for programming languages in exchange for a more compact layout of the content. The comments primarily consist of three types: title comments, content comments, and multi-line comments.
+- Sections marked with `*` after the title are optional and cover more challenging material. If your time is limited, you can skip them on a first pass.
+- Technical terms such as <u>array</u> appear in bold in the print and PDF editions and are underlined in the web edition. Learning these terms will make the literature easier to read.
+- Key points and summary statements appear in **bold**. Give these passages particular attention.
+- Quotation marks identify words or phrases used in a particular sense to avoid ambiguity.
+- When terminology varies by language, the book follows Python's convention. For instance, we use `None` to indicate the absence of a value.
+- To keep the layout compact, we sometimes depart from a language's usual commenting conventions. The book mainly uses heading comments, explanatory comments, and multiline comments.
 
-=== "Python"
+```snippet
+comment_style
+```
 
-    ```python title=""
-    """Header comments for labeling functions, classes, test samples, etc"""
-   
-    # Comments for explaining details
-   
-    """
-    Multiline
-    comments
-    """
-    ```
+## Learning with animated illustrations
 
-=== "C++"
+Compared with text, videos and images can present more information and show its structure more clearly, making it easier to understand. **The book uses animated illustrations as its main way of presenting important or difficult ideas**, with text to explain and supplement them.
 
-    ```cpp title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
+When a passage includes an animation like the one below, **start with the illustration and use the text to fill in the details**. Read the two together.
 
-=== "Java"
+![Example of an animated illustration](../index.assets/animation.gif)
 
-    ```java title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
+## Deepening your understanding through code
 
-=== "C#"
+The code for this book is hosted in its [GitHub repository](https://github.com/krahets/hello-algo). As shown below, **the source code comes with test cases and runs with one click**.
 
-    ```csharp title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
+If you have time, **try typing out the code yourself with the examples as a guide**. If time is short, at least read through and run all the code.
 
-=== "Go"
+Writing code often teaches you more than reading it. **Learning happens when you try it yourself**.
 
-    ```go title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
+![Running a code example](../index.assets/running_code.gif)
 
-=== "Swift"
+There are three steps to getting the code running.
 
-    ```swift title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
+**Step 1: Set up a local programming environment**. Follow the [installation tutorial](../chapter_appendix/installation.md) in the appendix. If you already have an environment set up, skip this step.
 
-=== "JS"
-
-    ```javascript title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
-
-=== "C"
-
-    ```c title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-    /* Header comments for labeling functions, classes, test samples, etc */
-   
-    // Comments for explaining details.
-   
-    /**
-     * Multiline
-     * comments
-     */
-    ```
-
-=== "Zig"
-
-    ```zig title=""
-    // Header comments for labeling functions, classes, test samples, etc
-   
-    // Comments for explaining details.
-   
-    // Multiline
-    // comments
-    ```
-
-## Efficient learning via animated illustrations
-
-Compared with text, videos and pictures have a higher density of information and are more structured, making them easier to understand. In this book, **key and difficult concepts are mainly presented through animations and illustrations**, with text serving as explanations and supplements.
-
-When encountering content with animations or illustrations as shown in the figure below, **prioritize understanding the figure, with text as supplementary**, integrating both for a comprehensive understanding.
-
-![Animated illustration example](../index.assets/animation.gif)
-
-## Deepen understanding through coding practice
-
-The source code of this book is hosted on the [GitHub Repository](https://github.com/krahets/hello-algo). As shown in the figure below, **the source code comes with test examples and can be executed with just a single click**.
-
-If time permits, **it's recommended to type out the code yourself**. If pressed for time, at least read and run all the codes.
-
-Compared to just reading code, writing code often yields more learning. **Learning by doing is the real way to learn.**
-
-![Running code example](../index.assets/running_code.gif)
-
-Setting up to run the code involves three main steps.
-
-**Step 1: Install a local programming environment**. Follow the [tutorial](https://www.hello-algo.com/chapter_appendix/installation/) in the appendix for installation, or skip this step if already installed.
-
-**Step 2: Clone or download the code repository**. Visit the [GitHub Repository](https://github.com/krahets/hello-algo).
-
-If [Git](https://git-scm.com/downloads) is installed, use the following command to clone the repository:
+**Step 2: Clone or download the repository**. Go to the [GitHub repository](https://github.com/krahets/hello-algo). If you have [Git](https://git-scm.com/downloads) installed, run the following command to clone it:
 
 ```shell
 git clone https://github.com/krahets/hello-algo.git
 ```
 
-Alternatively, you can also click the "Download ZIP" button at the location shown in the figure below to directly download the code as a compressed ZIP file. Then, you can simply extract it locally.
+You can also click “Download ZIP” at the location shown below to download the code as an archive, then extract it locally.
 
-![Cloning repository and downloading code](suggestions.assets/download_code.png)
+![Cloning the repository or downloading the code](suggestions.assets/download_code.png)
 
-**Step 3: Run the source code**. As shown in the figure below, for the code block labeled with the file name at the top, we can find the corresponding source code file in the `codes` folder of the repository. These files can be executed with a single click, which will help you save unnecessary debugging time and allow you to focus on learning.
+**Step 3: Run the source code**. When a code block has a file name at the top, look for the matching source file in the repository's `codes` folder, as shown below. You can run the file with one click, saving setup and debugging time so you can focus on the material.
 
-![Code block and corresponding source code file](suggestions.assets/code_md_to_repo.png)
+![Code block and its source file](suggestions.assets/code_md_to_repo.svg)
 
-## Learning together in discussion
+In addition to running code locally, **you can watch Python code run step by step in the web edition**, powered by [Python Tutor](https://pythontutor.com/). Click “Visualize execution” below a code block to expand the view and follow the algorithm as it runs. Click “View full screen” for a larger view.
 
-While reading this book, please don't skip over the points that you didn't learn. **Feel free to post your questions in the comment section**. We will be happy to answer them and can usually respond within two days.
+![Visualizing Python code execution](suggestions.assets/pythontutor_example.png)
 
-As illustrated in the figure below, each chapter features a comment section at the bottom. I encourage you to pay attention to these comments. They not only expose you to others' encountered problems, aiding in identifying knowledge gaps and sparking deeper contemplation, but also invite you to generously contribute by answering fellow readers' inquiries, sharing insights, and fostering mutual improvement.
+## Learning together through questions and discussion
 
-![Comment section example](../index.assets/comment.gif)
+When you encounter an idea you haven't understood, take the time to work through it. **You're welcome to ask questions in the comments**. My fellow contributors and I will do our best to help, usually within two days.
 
-## Algorithm learning path
+As shown below, each chapter of the web edition has a comment section at the bottom. I encourage you to spend time there. Seeing what other readers ask can reveal gaps in your understanding and spark deeper questions. I also hope you'll answer questions and share your insights to help others make progress.
 
-Overall, the journey of mastering data structures and algorithms can be divided into three stages:
+![Example of the comment section](../index.assets/comment.gif)
 
-1. **Stage 1: Introduction to algorithms**. We need to familiarize ourselves with the characteristics and usage of various data structures and learn about the principles, processes, uses, and efficiency of different algorithms.
-2. **Stage 2: Practicing algorithm problems**. It is recommended to start from popular problems, such as [Sword for Offer](https://leetcode.cn/studyplan/coding-interviews/) and [LeetCode Hot 100](https://leetcode.cn/studyplan/top-100- liked/), and accumulate at least 100 questions to familiarize yourself with mainstream algorithmic problems. Forgetfulness can be a challenge when you start practicing, but rest assured that this is normal. We can follow the "Ebbinghaus Forgetting Curve" to review the questions, and usually after 3~5 rounds of repetitions, we will be able to memorize them.
-3. **Stage 3: Building the knowledge system**. In terms of learning, we can read algorithm column articles, solution frameworks, and algorithm textbooks to continuously enrich the knowledge system. In terms of practicing, we can try advanced strategies, such as categorizing by topic, multiple solutions for a single problem,  and one solution for multiple problems, etc. Insights on these strategies can be found in various communities.
+## A learning path for algorithms
 
-As shown in the figure below, this book mainly covers “Stage 1,” aiming to help you more efficiently embark on Stages 2 and 3.
+Broadly speaking, learning data structures and algorithms has three stages.
 
-![Algorithm learning path](suggestions.assets/learning_route.png)
+1. **Stage 1: Learn the basics**. Get to know the features and uses of different data structures. Learn how algorithms work, what steps they take, where they are useful, and how efficient they are.
+2. **Stage 2: Practice solving problems**. Start with popular problems and work through at least 100 to get familiar with the main types. Forgetting things on your first pass is a common and entirely normal challenge. Use the Ebbinghaus forgetting curve to guide your review. After three to five rounds of repetition, a problem will usually stick. See this [GitHub repository](https://github.com/krahets/LeetCode-Book) for recommended problems and practice plans.
+3. **Stage 3: Connect the concepts**. Read algorithm articles, problem-solving frameworks, and textbooks to extend and organize your knowledge. In practice sessions, try working by topic, solving one problem several ways, or using one approach for several problems. Online communities have accounts of how others have used these strategies.
+
+As the figure shows, this book mainly covers stage 1. Its goal is to prepare you to learn more efficiently in stages 2 and 3.
+
+![A learning path for algorithms](suggestions.assets/learning_route.svg)

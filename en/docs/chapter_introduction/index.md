@@ -1,9 +1,9 @@
-# Encounter with algorithms
+# Introduction to algorithms
 
-![Encounter with algorithms](../assets/covers/chapter_introduction.jpg)
+![Getting to know algorithms](../assets/covers/chapter_introduction.jpg)
 
 !!! abstract
 
-    A graceful maiden dances, intertwined with the data, her skirt swaying to the melody of algorithms.
-   
-    She invites you to a dance, follow her steps, and enter the world of algorithms full of logic and beauty.
+    A young woman dances among strands of data, her skirt swirling to the rhythm of algorithms.
+    
+    She invites you to dance. Follow her steps into a world of logic and beauty.

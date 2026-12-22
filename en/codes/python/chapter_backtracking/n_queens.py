@@ -14,35 +14,35 @@ def backtrack(
     diags1: list[bool],
     diags2: list[bool],
 ):
-    """Backtracking algorithm: n queens"""
-    # When all rows are placed, record the solution
+    """Backtracking: n-queens"""
+    # Record the solution once every row has a queen
     if row == n:
         res.append([list(row) for row in state])
         return
-    # Traverse all columns
+    # Try each column
     for col in range(n):
-        # Calculate the main and minor diagonals corresponding to the cell
+        # Find the two diagonals through this square
         diag1 = row - col + n - 1
         diag2 = row + col
-        # Pruning: do not allow queens on the column, main diagonal, or minor diagonal of the cell
+        # Prune if the column or either diagonal already has a queen
         if not cols[col] and not diags1[diag1] and not diags2[diag2]:
-            # Attempt: place the queen in the cell
+            # Try placing a queen on this square
             state[row][col] = "Q"
             cols[col] = diags1[diag1] = diags2[diag2] = True
-            # Place the next row
+            # Place a queen in the next row
             backtrack(row + 1, n, state, res, cols, diags1, diags2)
-            # Retract: restore the cell to an empty spot
+            # Backtrack: clear this square
             state[row][col] = "#"
             cols[col] = diags1[diag1] = diags2[diag2] = False
 
 
 def n_queens(n: int) -> list[list[list[str]]]:
-    """Solve n queens"""
-    # Initialize an n*n size chessboard, where 'Q' represents the queen and '#' represents an empty spot
+    """Solve the n-queens problem"""
+    # Set up an n-by-n board with 'Q' for a queen and '#' for an empty square
     state = [["#" for _ in range(n)] for _ in range(n)]
-    cols = [False] * n  # Record columns with queens
-    diags1 = [False] * (2 * n - 1)  # Record main diagonals with queens
-    diags2 = [False] * (2 * n - 1)  # Record minor diagonals with queens
+    cols = [False] * n  # Track occupied columns
+    diags1 = [False] * (2 * n - 1)  # Track occupied main diagonals
+    diags2 = [False] * (2 * n - 1)  # Track occupied secondary diagonals
     res = []
     backtrack(0, n, state, res, cols, diags1, diags2)
 
@@ -54,8 +54,8 @@ if __name__ == "__main__":
     n = 4
     res = n_queens(n)
 
-    print(f"Input chessboard dimensions as {n}")
-    print(f"The total number of queen placement solutions is {len(res)}")
+    print(f"Board side length: {n}")
+    print(f"Found {len(res)} queen arrangements")
     for state in res:
         print("--------------------")
         for row in state:

@@ -1,129 +1,129 @@
 # Binary search tree
 
-As shown in the figure below, a <u>binary search tree</u> satisfies the following conditions.
+As the figure below shows, a <u>binary search tree</u> satisfies the following conditions.
 
-1. For the root node, the value of all nodes in the left subtree $<$ the value of the root node $<$ the value of all nodes in the right subtree.
-2. The left and right subtrees of any node are also binary search trees, i.e., they satisfy condition `1.` as well.
+1. At the root, every value in the left subtree $<$ the root value $<$ every value in the right subtree.
+2. The left and right subtrees of every node are themselves binary search trees, so they too satisfy condition `1.`.
 
-![Binary search tree](binary_search_tree.assets/binary_search_tree.png)
+![Binary search tree](binary_search_tree.assets/binary_search_tree.svg)
 
-## Operations on a binary search tree
+## Binary search tree operations
 
-We encapsulate the binary search tree as a class `BinarySearchTree` and declare a member variable `root` pointing to the tree's root node.
+We implement the tree as a `BinarySearchTree` class with a member variable `root` that points to the root.
 
-### Searching for a node
+### Search for a node
 
-Given a target node value `num`, one can search according to the properties of the binary search tree. As shown in the figure below, we declare a node `cur`, start from the binary tree's root node `root`, and loop to compare the size between the node value `cur.val` and `num`.
+Given a target value `num`, we can use the search tree property to find it. As shown below, start a node reference `cur` at the root `root` and repeatedly compare the current value `cur.val` with `num`.
 
-- If `cur.val < num`, it means the target node is in `cur`'s right subtree, thus execute `cur = cur.right`.
-- If `cur.val > num`, it means the target node is in `cur`'s left subtree, thus execute `cur = cur.left`.
-- If `cur.val = num`, it means the target node is found, exit the loop, and return the node.
+- If `cur.val < num`, the target belongs in the right subtree of `cur`, so set `cur = cur.right`.
+- If `cur.val > num`, the target belongs in the left subtree of `cur`, so set `cur = cur.left`.
+- If `cur.val = num`, we have found the target. Exit the loop and return the node.
 
 === "<1>"
-    ![Example of searching for a node in a binary search tree](binary_search_tree.assets/bst_search_step1.png)
+    ![Searching for a node in a binary search tree](binary_search_tree.assets/bst_search_step1.svg)
 
 === "<2>"
-    ![bst_search_step2](binary_search_tree.assets/bst_search_step2.png)
+    ![bst_search_step2](binary_search_tree.assets/bst_search_step2.svg)
 
 === "<3>"
-    ![bst_search_step3](binary_search_tree.assets/bst_search_step3.png)
+    ![bst_search_step3](binary_search_tree.assets/bst_search_step3.svg)
 
 === "<4>"
-    ![bst_search_step4](binary_search_tree.assets/bst_search_step4.png)
+    ![bst_search_step4](binary_search_tree.assets/bst_search_step4.svg)
 
-The search operation in a binary search tree works on the same principle as the binary search algorithm, eliminating half of the cases in each round. The number of loops is at most the height of the binary tree. When the binary tree is balanced, it uses $O(\log n)$ time. The example code is as follows:
+Searching a binary search tree uses the same principle as binary search: each round eliminates half the possibilities. The tree height bounds the number of iterations, and a balanced tree takes $O(\log n)$ time. Here is an implementation:
 
 ```src
 [file]{binary_search_tree}-[class]{binary_search_tree}-[func]{search}
 ```
 
-### Inserting a node
+### Insert a node
 
-Given an element `num` to be inserted, to maintain the property of the binary search tree "left subtree < root node < right subtree," the insertion operation proceeds as shown in the figure below.
+To insert a value `num` while preserving the ordering “left subtree < root < right subtree,” follow the steps shown below.
 
-1. **Finding insertion position**: Similar to the search operation, start from the root node, loop downwards according to the size relationship between the current node value and `num`, until the leaf node is passed (traversed to `None`), then exit the loop.
-2. **Insert the node at this position**: Initialize the node `num` and place it where `None` was.
+1. **Find the insertion position**. As in a search, start at the root and compare each node's value with `num` to decide which way to go. Stop when you pass a leaf and reach `None`.
+2. **Insert the node at that position**. Create a node with value `num` and put it in the position occupied by `None`.
 
-![Inserting a node into a binary search tree](binary_search_tree.assets/bst_insert.png)
+![Inserting a node into a binary search tree](binary_search_tree.assets/bst_insert.svg)
 
-In the code implementation, note the following two points.
+Keep two points in mind when implementing insertion.
 
-- The binary search tree does not allow duplicate nodes to exist; otherwise, its definition would be violated. Therefore, if the node to be inserted already exists in the tree, the insertion is not performed, and the node returns directly.
-- To perform the insertion operation, we need to use the node `pre` to save the node from the previous loop. This way, when traversing to `None`, we can get its parent node, thus completing the node insertion operation.
+- Duplicate values would violate our definition of a binary search tree. If the value is already in the tree, return without inserting a node.
+- Use `pre` to remember the node from the previous iteration. When you reach `None`, you will still have the parent reference you need to attach the new node.
 
 ```src
 [file]{binary_search_tree}-[class]{binary_search_tree}-[func]{insert}
 ```
 
-Similar to searching for a node, inserting a node uses $O(\log n)$ time.
+Like search, insertion takes $O(\log n)$ time.
 
-### Removing a node
+### Delete a node
 
-First, find the target node in the binary tree, then remove it. Similar to inserting a node, we need to ensure that after the removal operation is completed, the property of the binary search tree "left subtree < root node < right subtree" is still satisfied. Therefore, based on the number of child nodes of the target node, we divide it into three cases: 0, 1, and 2, and perform the corresponding node removal operations.
+First find the target in the binary tree, then delete it. As with insertion, deletion must preserve the ordering “left subtree < root < right subtree.” How we delete the target depends on whether it has zero, one, or two children.
 
-As shown in the figure below, when the degree of the node to be removed is $0$, it means the node is a leaf node and can be directly removed.
+As shown below, a node of degree $0$ is a leaf and can be deleted directly.
 
-![Removing a node in a binary search tree (degree 0)](binary_search_tree.assets/bst_remove_case1.png)
+![Deleting a node of degree 0 from a binary search tree](binary_search_tree.assets/bst_remove_case1.svg)
 
-As shown in the figure below, when the degree of the node to be removed is $1$, replacing the node to be removed with its child node is sufficient.
+As shown below, a node of degree $1$ can simply be replaced by its only child.
 
-![Removing a node in a binary search tree (degree 1)](binary_search_tree.assets/bst_remove_case2.png)
+![Deleting a node of degree 1 from a binary search tree](binary_search_tree.assets/bst_remove_case2.svg)
 
-When the degree of the node to be removed is $2$, we cannot remove it directly, but need to use a node to replace it. To maintain the property of the binary search tree "left subtree $<$ root node $<$ right subtree," **this node can be either the smallest node of the right subtree or the largest node of the left subtree**.
+We cannot simply remove a node of degree $2$. We need a replacement. To preserve the ordering “left subtree $<$ root $<$ right subtree,” **we can use either the smallest node in the right subtree or the largest node in the left subtree**.
 
-Assuming we choose the smallest node of the right subtree (the next node in in-order traversal), then the removal operation proceeds as shown in the figure below.
+Suppose we choose the smallest node in the right subtree, which comes next in inorder traversal. The figure below shows the deletion.
 
-1. Find the next node in the "in-order traversal sequence" of the node to be removed, denoted as `tmp`.
-2. Replace the value of the node to be removed with `tmp`'s value, and recursively remove the node `tmp` in the tree.
+1. Find the node immediately after the target in the inorder sequence and call it `tmp`.
+2. Use the value of `tmp` to overwrite the target's value, and recursively delete node `tmp` from the tree.
 
 === "<1>"
-    ![Removing a node in a binary search tree (degree 2)](binary_search_tree.assets/bst_remove_case3_step1.png)
+    ![Deleting a node of degree 2 from a binary search tree](binary_search_tree.assets/bst_remove_case3_step1.svg)
 
 === "<2>"
-    ![bst_remove_case3_step2](binary_search_tree.assets/bst_remove_case3_step2.png)
+    ![bst_remove_case3_step2](binary_search_tree.assets/bst_remove_case3_step2.svg)
 
 === "<3>"
-    ![bst_remove_case3_step3](binary_search_tree.assets/bst_remove_case3_step3.png)
+    ![bst_remove_case3_step3](binary_search_tree.assets/bst_remove_case3_step3.svg)
 
 === "<4>"
-    ![bst_remove_case3_step4](binary_search_tree.assets/bst_remove_case3_step4.png)
+    ![bst_remove_case3_step4](binary_search_tree.assets/bst_remove_case3_step4.svg)
 
-The operation of removing a node also uses $O(\log n)$ time, where finding the node to be removed requires $O(\log n)$ time, and obtaining the in-order traversal successor node requires $O(\log n)$ time. Example code is as follows:
+Deletion also takes $O(\log n)$ time. Finding the target takes $O(\log n)$ time, and finding its inorder successor takes $O(\log n)$ time. Here is an implementation:
 
 ```src
 [file]{binary_search_tree}-[class]{binary_search_tree}-[func]{remove}
 ```
 
-### In-order traversal is ordered
+### Inorder traversal yields sorted values
 
-As shown in the figure below, the in-order traversal of a binary tree follows the traversal order of "left $\rightarrow$ root $\rightarrow$ right," and a binary search tree satisfies the size relationship of "left child node $<$ root node $<$ right child node."
+As the figure below shows, inorder traversal visits a binary tree in the order “left $\rightarrow$ root $\rightarrow$ right,” while a binary search tree satisfies “left child $<$ root $<$ right child.”
 
-This means that when performing in-order traversal in a binary search tree, the next smallest node will always be traversed first, thus leading to an important property: **The sequence of in-order traversal in a binary search tree is ascending**.
+An inorder traversal of a binary search tree therefore always visits the next smallest node. This gives us an important property: **the inorder sequence of a binary search tree is in ascending order**.
 
-Using the ascending property of in-order traversal, obtaining ordered data in a binary search tree requires only $O(n)$ time, without the need for additional sorting operations, which is very efficient.
+This property lets us obtain sorted data from a binary search tree in just $O(n)$ time, without a separate sorting step.
 
-![In-order traversal sequence of a binary search tree](binary_search_tree.assets/bst_inorder_traversal.png)
+![Inorder sequence of a binary search tree](binary_search_tree.assets/bst_inorder_traversal.svg)
 
 ## Efficiency of binary search trees
 
-Given a set of data, we consider using an array or a binary search tree for storage. Observing the table below, the operations on a binary search tree all have logarithmic time complexity, which is stable and efficient. Arrays are more efficient than binary search trees only in scenarios involving frequent additions and infrequent searches or removals.
+Suppose we want to store a collection of values in either an array or a binary search tree. In the table below, the search tree operations all take logarithmic time, giving consistent, efficient performance. An array is more efficient only when additions are frequent and searches and deletions are infrequent.
 
-<p align="center"> Table <id> &nbsp; Efficiency comparison between arrays and search trees </p>
+<p align="center"> Table <id> &nbsp; Efficiency of arrays and search trees </p>
 
-|                | Unsorted array | Binary search tree |
-| -------------- | -------------- | ------------------ |
-| Search element | $O(n)$         | $O(\log n)$        |
-| Insert element | $O(1)$         | $O(\log n)$        |
-| Remove element | $O(n)$         | $O(\log n)$        |
+|          | Unsorted array | Binary search tree  |
+| -------- | -------- | ----------- |
+| Find an element | $O(n)$   | $O(\log n)$ |
+| Insert an element | $O(1)$   | $O(\log n)$ |
+| Delete an element | $O(n)$   | $O(\log n)$ |
 
-Ideally, the binary search tree is "balanced," allowing any node can be found within $\log n$ loops.
+Ideally, a binary search tree is balanced, so we can find any node within $\log n$ iterations.
 
-However, if we continuously insert and remove nodes in a binary search tree, it may degenerate into a linked list as shown in the figure below, where the time complexity of various operations also degrades to $O(n)$.
+Repeated insertions and deletions, however, can turn a binary search tree into a linked list, as shown below. The time complexity of its operations then worsens to $O(n)$.
 
-![Degradation of a binary search tree](binary_search_tree.assets/bst_degradation.png)
+![A binary search tree degenerates into a chain](binary_search_tree.assets/bst_degradation.svg)
 
 ## Common applications of binary search trees
 
-- Used as multi-level indexes in systems to implement efficient search, insertion, and removal operations.
-- Serves as the underlying data structure for certain search algorithms.
-- Used to store data streams to maintain their ordered state.
+- Multilevel indexes that support efficient searches, insertions, and deletions.
+- The underlying data structure for certain search algorithms.
+- Storing streaming data in sorted order.

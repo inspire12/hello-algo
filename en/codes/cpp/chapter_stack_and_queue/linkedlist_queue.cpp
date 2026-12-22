@@ -6,10 +6,10 @@
 
 #include "../utils/common.hpp"
 
-/* Queue class based on linked list */
+/* Queue backed by a linked list */
 class LinkedListQueue {
   private:
-    ListNode *front, *rear; // Front node front, back node rear
+    ListNode *front, *rear; // front points to the head node and rear to the tail node
     int queSize;
 
   public:
@@ -20,30 +20,30 @@ class LinkedListQueue {
     }
 
     ~LinkedListQueue() {
-        // Traverse the linked list, remove nodes, free memory
+        // Walk the list and delete each node to free its memory
         freeMemoryLinkedList(front);
     }
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     int size() {
         return queSize;
     }
 
-    /* Determine if the queue is empty */
+    /* Check whether the queue is empty */
     bool isEmpty() {
         return queSize == 0;
     }
 
-    /* Enqueue */
+    /* Enqueue an element */
     void push(int num) {
-        // Add num behind the tail node
+        // Add a node containing num after the tail
         ListNode *node = new ListNode(num);
-        // If the queue is empty, make the head and tail nodes both point to that node
+        // If the queue is empty, point both the head and tail at the new node
         if (front == nullptr) {
             front = node;
             rear = node;
         }
-        // If the queue is not empty, add that node behind the tail node
+        // If the queue has elements, link the new node after the tail
         else {
             rear->next = node;
             rear = node;
@@ -51,26 +51,26 @@ class LinkedListQueue {
         queSize++;
     }
 
-    /* Dequeue */
+    /* Remove and return the front element */
     int pop() {
         int num = peek();
-        // Remove head node
+        // Remove the head node
         ListNode *tmp = front;
         front = front->next;
-        // Free memory
+        // Free the allocated memory
         delete tmp;
         queSize--;
         return num;
     }
 
-    /* Access front element */
+    /* Peek at the front element */
     int peek() {
         if (size() == 0)
             throw out_of_range("Queue is empty");
         return front->val;
     }
 
-    /* Convert the linked list to Vector and return */
+    /* Return the linked list elements as a vector */
     vector<int> toVector() {
         ListNode *node = front;
         vector<int> res(size());
@@ -82,38 +82,38 @@ class LinkedListQueue {
     }
 };
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Initialize queue */
+    /* Initialize the queue */
     LinkedListQueue *queue = new LinkedListQueue();
 
-    /* Element enqueue */
+    /* Enqueue elements */
     queue->push(1);
     queue->push(3);
     queue->push(2);
     queue->push(5);
     queue->push(4);
-    cout << "Queue queue = ";
+    cout << "queue = ";
     printVector(queue->toVector());
 
-    /* Access front element */
+    /* Peek at the front element */
     int peek = queue->peek();
-    cout << "Front element peek = " << peek << endl;
+    cout << "Front element (peek) = " << peek << endl;
 
-    /* Element dequeue */
+    /* Dequeue an element */
     peek = queue->pop();
-    cout << "Element dequeued = " << peek << ", after dequeuing";
+    cout << "Dequeued element (pop) = " << peek << ", queue after removal = ";
     printVector(queue->toVector());
 
-    /* Get the length of the queue */
+    /* Get the queue size */
     int size = queue->size();
-    cout << "Length of the queue size = " << size << endl;
+    cout << "Queue size = " << size << endl;
 
-    /* Determine if the queue is empty */
+    /* Check whether the queue is empty */
     bool empty = queue->isEmpty();
-    cout << "Is the queue empty = " << empty << endl;
+    cout << "Queue is empty = " << empty << endl;
 
-    // Free memory
+    // Free the allocated memory
     delete queue;
 
     return 0;

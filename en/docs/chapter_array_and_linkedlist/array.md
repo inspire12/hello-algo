@@ -1,196 +1,90 @@
-# Array
+# Arrays
 
-An <u>array</u> is a linear data structure that operates as a lineup of similar items, stored together in a computer's memory in contiguous spaces. It's like a sequence that maintains organized storage. Each item in this lineup has its unique 'spot' known as an <u>index</u>. Please refer to the figure below to observe how arrays work and grasp these key terms.
+An <u>array</u> is a linear data structure that stores elements of the same type in contiguous memory. An element's position in the array is its <u>index</u>. The figure below shows how the elements are indexed and stored.
 
-![Array definition and storage method](array.assets/array_definition.png)
+![An array and its memory layout](array.assets/array_definition.svg)
 
-## Common operations on arrays
+## Common array operations
 
-### Initializing arrays
+### Initializing an array
 
-Arrays can be initialized in two ways depending on the needs: either without initial values or with specified initial values. When initial values are not specified, most programming languages will set the array elements to $0$:
+Depending on what we need, we can create an array with or without specifying initial values. When no initial values are supplied, most programming languages initialize the elements to $0$:
 
-=== "Python"
+```snippet
+init_array
+```
 
-    ```python title="array.py"
-    # Initialize array
-    arr: list[int] = [0] * 5  # [ 0, 0, 0, 0, 0 ]
-    nums: list[int] = [1, 3, 2, 5, 4]
-    ```
+??? pythontutor "Visualize execution"
 
-=== "C++"
+    @tutor init_array_tutor
 
-    ```cpp title="array.cpp"
-    /* Initialize array */
-    // Stored on stack
-    int arr[5];
-    int nums[5] = { 1, 3, 2, 5, 4 };
-    // Stored on heap (manual memory release needed)
-    int* arr1 = new int[5];
-    int* nums1 = new int[5] { 1, 3, 2, 5, 4 };
-    ```
+### Accessing an element
 
-=== "Java"
+Because array elements occupy contiguous memory, their addresses are easy to calculate. Given the base address of the array (the address of its first element) and the index of an element, we can use the formula below to calculate that element's address and access it directly.
 
-    ```java title="array.java"
-    /* Initialize array */
-    int[] arr = new int[5]; // { 0, 0, 0, 0, 0 }
-    int[] nums = { 1, 3, 2, 5, 4 };
-    ```
+![Calculating the memory address of an array element](array.assets/array_memory_location_calculation.svg)
 
-=== "C#"
+In the figure, the first element has index $0$. That may seem surprising if counting from $1$ feels more natural. The address formula explains why: **an index is essentially an offset from the base address, measured in elements**. The first element's offset is $0$, so its index is naturally $0$.
 
-    ```csharp title="array.cs"
-    /* Initialize array */
-    int[] arr = new int[5]; // [ 0, 0, 0, 0, 0 ]
-    int[] nums = [1, 3, 2, 5, 4];
-    ```
-
-=== "Go"
-
-    ```go title="array.go"
-    /* Initialize array */
-    var arr [5]int
-    // In Go, specifying the length ([5]int) denotes an array, while not specifying it ([]int) denotes a slice.
-    // Since Go's arrays are designed to have compile-time fixed length, only constants can be used to specify the length.
-    // For convenience in implementing the extend() method, the Slice will be considered as an Array here.
-    nums := []int{1, 3, 2, 5, 4}
-    ```
-
-=== "Swift"
-
-    ```swift title="array.swift"
-    /* Initialize array */
-    let arr = Array(repeating: 0, count: 5) // [0, 0, 0, 0, 0]
-    let nums = [1, 3, 2, 5, 4]
-    ```
-
-=== "JS"
-
-    ```javascript title="array.js"
-    /* Initialize array */
-    var arr = new Array(5).fill(0);
-    var nums = [1, 3, 2, 5, 4];
-    ```
-
-=== "TS"
-
-    ```typescript title="array.ts"
-    /* Initialize array */
-    let arr: number[] = new Array(5).fill(0);
-    let nums: number[] = [1, 3, 2, 5, 4];
-    ```
-
-=== "Dart"
-
-    ```dart title="array.dart"
-    /* Initialize array */
-    List<int> arr = List.filled(5, 0); // [0, 0, 0, 0, 0]
-    List<int> nums = [1, 3, 2, 5, 4];
-    ```
-
-=== "Rust"
-
-    ```rust title="array.rs"
-    /* Initialize array */
-    let arr: [i32; 5] = [0; 5]; // [0, 0, 0, 0, 0]
-    let slice: &[i32] = &[0; 5];
-    // In Rust, specifying the length ([i32; 5]) denotes an array, while not specifying it (&[i32]) denotes a slice.
-    // Since Rust's arrays are designed to have compile-time fixed length, only constants can be used to specify the length.
-    // Vectors are generally used as dynamic arrays in Rust.
-    // For convenience in implementing the extend() method, the vector will be considered as an array here.
-    let nums: Vec<i32> = vec![1, 3, 2, 5, 4];
-    ```
-
-=== "C"
-
-    ```c title="array.c"
-    /* Initialize array */
-    int arr[5] = { 0 }; // { 0, 0, 0, 0, 0 }
-    int nums[5] = { 1, 3, 2, 5, 4 };
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title="array.kt"
-
-    ```
-
-=== "Zig"
-
-    ```zig title="array.zig"
-    // Initialize array
-    var arr = [_]i32{0} ** 5; // { 0, 0, 0, 0, 0 }
-    var nums = [_]i32{ 1, 3, 2, 5, 4 };
-    ```
-
-### Accessing elements
-
-Elements in an array are stored in contiguous memory spaces, making it simpler to compute each element's memory address. The formula shown in the Figure below aids in determining an element's memory address, utilizing the array's memory address (specifically, the first element's address) and the element's index. This computation streamlines direct access to the desired element.
-
-![Memory address calculation for array elements](array.assets/array_memory_location_calculation.png)
-
-As observed in the figure above, array indexing conventionally begins at $0$. While this might appear counterintuitive, considering counting usually starts at $1$, within the address calculation formula, **an index is essentially an offset from the memory address**. For the first element's address, this offset is $0$, validating its index as $0$.
-
-Accessing elements in an array is highly efficient, allowing us to randomly access any element in $O(1)$ time.
+Array access is efficient. We can access any element at random in $O(1)$ time.
 
 ```src
 [file]{array}-[class]{}-[func]{random_access}
 ```
 
-### Inserting elements
+### Inserting an element
 
-Array elements are tightly packed in memory, with no space available to accommodate additional data between them. As illustrated in the figure below, inserting an element in the middle of an array requires shifting all subsequent elements back by one position to create room for the new element.
+Array elements sit right next to one another in memory, with no room between them for additional data. To insert an element in the middle, shift the elements from the insertion point onward one position to the right, then write the new element at the desired index, as shown below.
 
-![Array element insertion example](array.assets/array_insert_element.png)
+![Inserting an element into an array](array.assets/array_insert_element.svg)
 
-It's important to note that due to the fixed length of an array, inserting an element will unavoidably result in the loss of the last element in the array. Solutions to address this issue will be explored in the "List" chapter.
+Because the array has a fixed length, inserting an element this way necessarily “loses” the element previously in its last slot. We will discuss a solution in the section on lists.
 
 ```src
 [file]{array}-[class]{}-[func]{insert}
 ```
 
-### Deleting elements
+### Removing an element
 
-Similarly, as depicted in the figure below, to delete an element at index $i$, all elements following index $i$ must be moved forward by one position.
+Similarly, to remove the element at index $i$, shift every element after $i$ one position to the left, as shown below.
 
-![Array element deletion example](array.assets/array_remove_element.png)
+![Removing an element from an array](array.assets/array_remove_element.svg)
 
-Please note that after deletion, the former last element becomes "meaningless," hence requiring no specific modification.
+After removal, the value left in the last slot is no longer meaningful, so there is no need to change it explicitly.
 
 ```src
 [file]{array}-[class]{}-[func]{remove}
 ```
 
-In summary, the insertion and deletion operations in arrays present the following disadvantages:
+Insertion and removal in an array have the following drawbacks.
 
-- **High time complexity**: Both insertion and deletion in an array have an average time complexity of $O(n)$, where $n$ is the length of the array.
-- **Loss of elements**: Due to the fixed length of arrays, elements that exceed the array's capacity are lost during insertion.
-- **Waste of memory**: Initializing a longer array and utilizing only the front part results in "meaningless" end elements during insertion, leading to some wasted memory space.
+- **High time complexity.** Insertion and removal both take $O(n)$ time on average, where $n$ is the array length.
+- **Loss of elements.** Because an array's length is fixed, insertion loses any element shifted beyond its bounds.
+- **Wasted memory.** We can allocate a longer array and use only its first few slots. Then any trailing values lost during insertion are insignificant, but the unused slots waste memory.
 
-### Traversing arrays
+### Traversing an array
 
-In most programming languages, we can traverse an array either by using indices or by directly iterating over each element:
+Most programming languages let us traverse an array by index or iterate directly over its elements:
 
 ```src
 [file]{array}-[class]{}-[func]{traverse}
 ```
 
-### Finding elements
+### Finding an element
 
-Locating a specific element within an array involves iterating through the array, checking each element to determine if it matches the desired value.
+To find a given element, traverse the array and compare each value to the target. When a value matches, report its index.
 
-Because arrays are linear data structures, this operation is commonly referred to as "linear search."
+Because an array is a linear data structure, this search is called a linear search.
 
 ```src
 [file]{array}-[class]{}-[func]{find}
 ```
 
-### Expanding arrays
+### Growing an array
 
-In complex system environments, ensuring the availability of memory space after an array for safe capacity extension becomes challenging. Consequently, in most programming languages, **the length of an array is immutable**.
+In a complex system, a program can rarely guarantee that the memory immediately after an array is available, so it cannot safely extend the array in place. In most programming languages, **an array has a fixed length**.
 
-To expand an array,  it's necessary to create a larger array and then copy the elements from the original array. This operation has a time complexity of $O(n)$ and can be time-consuming for large arrays. The code are as follows:
+To grow an array, create a larger one and copy the original elements into it in order. This takes $O(n)$ time and can be slow for very large arrays. Here is the code:
 
 ```src
 [file]{array}-[class]{}-[func]{extend}
@@ -198,24 +92,24 @@ To expand an array,  it's necessary to create a larger array and then copy the e
 
 ## Advantages and limitations of arrays
 
-Arrays are stored in contiguous memory spaces and consist of elements of the same type. This approach provides substantial prior information that systems can leverage to optimize the efficiency of data structure operations.
+An array's elements occupy contiguous memory and have the same type. Knowing these properties in advance lets the system optimize operations on the data.
 
-- **High space efficiency**: Arrays allocate a contiguous block of memory for data, eliminating the need for additional structural overhead.
-- **Support for random access**: Arrays allow $O(1)$ time access to any element.
-- **Cache locality**: When accessing array elements, the computer not only loads them but also caches the surrounding data, utilizing high-speed cache to enchance subsequent operation speeds.
+- **Space efficiency.** An array allocates a contiguous block of memory for its data, without extra structural overhead.
+- **Random access.** An array provides access to any element in $O(1)$ time.
+- **Cache locality.** When the computer accesses an array element, it also caches nearby data. Later operations on those elements can run faster by using the cache.
 
-However, continuous space storage is a double-edged sword, with the following limitations:
+Contiguous storage also has limitations.
 
-- **Low efficiency in insertion and deletion**: As arrays accumulate many elements, inserting or deleting elements requires shifting a large number of elements.
-- **Fixed length**: The length of an array is fixed after initialization. Expanding an array requires copying all data to a new array, incurring significant costs.
-- **Space wastage**: If the allocated array size exceeds the what is necessary, the extra space is wasted.
+- **Costly insertion and removal.** When an array holds many elements, inserting or removing one can require shifting many others.
+- **Fixed length.** An array's length is fixed at initialization. Growing it requires copying all its data into a new array, which is expensive.
+- **Wasted space.** If an array is larger than needed, the extra space goes unused.
 
-## Typical applications of arrays
+## Common uses of arrays
 
-Arrays are fundamental and widely used data structures. They find frequent application in various algorithms and serve in the implementation of complex data structures.
+Arrays are a fundamental, widely used data structure. Many algorithms operate on them, and many more complex data structures are built from them.
 
-- **Random access**: Arrays are ideal for storing data when random sampling is required. By generating a random sequence based on indices, we can achieve random sampling efficiently.
-- **Sorting and searching**: Arrays are the most commonly used data structure for sorting and searching algorithms.  Techniques like quick sort, merge sort, binary search, etc., are primarily operate on arrays.
-- **Lookup tables**: Arrays serve as efficient lookup tables for quick element or relationship retrieval. For instance, mapping characters to ASCII codes becomes seamless by using the ASCII code values as indices and storing corresponding elements in the array.
-- **Machine learning**: Within the domain of neural networks, arrays play a pivotal role in executing crucial linear algebra operations involving vectors, matrices, and tensors. Arrays serve as the primary and most extensively used data structure in neural network programming.
-- **Data structure implementation**:  Arrays serve as the building blocks for implementing various data structures like stacks, queues, hash tables, heaps, graphs, etc. For instance, the adjacency matrix representation of a graph is essentially a two-dimensional array.
+- **Random access.** To draw random samples, store the data in an array and generate a sequence of random indices to select the samples.
+- **Sorting and searching.** Arrays are the most common data structure for sorting and searching. Quicksort, merge sort, and binary search, for example, operate primarily on arrays.
+- **Lookup tables.** An array can serve as a lookup table when we need to find an element or its associated value quickly. For example, to map characters to ASCII codes, use the character's ASCII value as the index and store the associated element at that position.
+- **Machine learning.** Neural networks rely heavily on linear algebra operations involving vectors, matrices, and tensors, all of which are represented as arrays. Arrays are the most widely used data structure in neural network programming.
+- **Implementing data structures.** Arrays can implement stacks, queues, hash tables, heaps, graphs, and more. For example, the adjacency matrix of a graph is a two-dimensional array.

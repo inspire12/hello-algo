@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Searching is an adventure into the unknown; where we may need to traverse every corner of a mysterious space, or perhaps we’ll quickly locate our target.
+    A search is a journey into the unknown. We may have to explore every corner of an unfamiliar place, or we may spot our target right away.
     
-    On this journey of discovery, each exploration may end up with an unexpected answer.
+    Each step of the journey could bring an unexpected answer.

@@ -6,36 +6,36 @@
 
 #include "../utils/common.hpp"
 
-/* Driver Code */
+/* Driver code */
 int main() {
-    /* Initialize stack */
+    /* Initialize the stack */
     stack<int> stack;
 
-    /* Element push */
+    /* Push elements onto the stack */
     stack.push(1);
     stack.push(3);
     stack.push(2);
     stack.push(5);
     stack.push(4);
-    cout << "Stack stack = ";
+    cout << "stack = ";
     printStack(stack);
 
-    /* Access stack top element */
+    /* Peek at the top element */
     int top = stack.top();
-    cout << "Top element of the stack top = " << top << endl;
+    cout << "Top element (top) = " << top << endl;
 
-    /* Element pop */
-    stack.pop(); // No return value
-    cout << "Element popped from the stack = " << top << ", after popping";
+    /* Pop the top element */
+    stack.pop(); // Returns no value
+    cout << "Popped element (pop) = " << top << ", stack after the pop = ";
     printStack(stack);
 
-    /* Get the length of the stack */
+    /* Get the stack size */
     int size = stack.size();
-    cout << "Length of the stack size = " << size << endl;
+    cout << "Stack size = " << size << endl;
 
-    /* Determine if it's empty */
+    /* Check whether the stack is empty */
     bool empty = stack.empty();
-    cout << "Is the stack empty = " << empty << endl;
+    cout << "Stack is empty = " << empty << endl;
 
     return 0;
 }

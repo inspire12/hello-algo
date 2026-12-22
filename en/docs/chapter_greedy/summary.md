@@ -1,12 +1,14 @@
 # Summary
 
-- Greedy algorithms are often used to solve optimization problems, where the principle is to make locally optimal decisions at each decision stage in order to achieve a globally optimal solution.
-- Greedy algorithms iteratively make one greedy choice after another, transforming the problem into a smaller sub-problem with each round, until the problem is resolved.
-- Greedy algorithms are not only simple to implement but also have high problem-solving efficiency. Compared to dynamic programming, greedy algorithms generally have a lower time complexity.
-- In the problem of coin change, greedy algorithms can guarantee the optimal solution for certain combinations of coins; for others, however, the greedy algorithm might find a very poor solution.
-- Problems suitable for greedy algorithm solutions possess two main properties: greedy-choice property and optimal substructure. The greedy-choice property represents the effectiveness of the greedy strategy.
-- For some complex problems, proving the greedy-choice property is not straightforward. Contrarily, proving the invalidity is often easier, such as with the coin change problem.
-- Solving greedy problems mainly consists of three steps: problem analysis, determining the greedy strategy, and proving correctness. Among these, determining the greedy strategy is the key step, while proving correctness often poses the challenge.
-- The fractional knapsack problem builds on the 0-1 knapsack problem by allowing the selection of a part of the items, hence it can be solved using a greedy algorithm. The correctness of the greedy strategy can be proved by contradiction.
-- The maximum capacity problem can be solved using the exhaustive method, with a time complexity of $O(n^2)$. By designing a greedy strategy, each round moves inwardly shortening the board, optimizing the time complexity to $O(n)$.
-- In the problem of maximum product after cutting, we deduce two greedy strategies: integers $\geq 4$ should continue to be cut, with the optimal cutting factor being $3$. The code includes power operations, and the time complexity depends on the method of implementing power operations, generally being $O(1)$ or $O(\log n)$.
+### Key points
+
+- Greedy algorithms typically solve optimization problems by making a locally optimal choice at each decision point in the hope of reaching a global optimum.
+- A greedy algorithm makes one choice after another. Each choice reduces the problem to a smaller subproblem, and the process continues until the problem is solved.
+- Greedy algorithms are easy to implement and efficient. They usually have lower time complexity than dynamic programming.
+- For some sets of coin denominations, greedy coin change is guaranteed to find an optimal solution. For other sets, it can give a very poor solution.
+- Problems suited to greedy algorithms have two properties: the greedy-choice property and optimal substructure. The greedy-choice property is what makes the greedy strategy valid.
+- For some complex problems, the greedy-choice property is difficult to prove. It can be easier to disprove, as the coin change example shows.
+- Solving a greedy problem involves three main steps: analyze the problem, choose a greedy strategy, and prove correctness. Choosing the strategy is the central step, and proving correctness is often the hardest part.
+- Fractional knapsack extends 0-1 knapsack by allowing a fraction of an item to be taken. This makes a greedy solution possible. Its correctness can be proved by contradiction.
+- An exhaustive search for maximum capacity takes $O(n^2)$ time. Moving the pointer at the shorter board inward at each step gives a greedy strategy that reduces the time to $O(n)$.
+- For the maximum product after cutting, we derived two greedy rules: keep splitting integers $\geq 4$, and favor factors of $3$. The code uses exponentiation, so its time complexity depends on the implementation of that operation, usually $O(1)$ or $O(\log n)$.

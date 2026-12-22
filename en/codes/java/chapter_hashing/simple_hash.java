@@ -7,7 +7,7 @@
 package chapter_hashing;
 
 public class simple_hash {
-    /* Additive hash */
+    /* Additive hashing */
     static int addHash(String key) {
         long hash = 0;
         final int MODULUS = 1000000007;
@@ -17,7 +17,7 @@ public class simple_hash {
         return (int) hash;
     }
 
-    /* Multiplicative hash */
+    /* Multiplicative hashing */
     static int mulHash(String key) {
         long hash = 0;
         final int MODULUS = 1000000007;
@@ -27,7 +27,7 @@ public class simple_hash {
         return (int) hash;
     }
 
-    /* XOR hash */
+    /* XOR hashing */
     static int xorHash(String key) {
         int hash = 0;
         final int MODULUS = 1000000007;
@@ -37,7 +37,7 @@ public class simple_hash {
         return hash & MODULUS;
     }
 
-    /* Rotational hash */
+    /* Rotation hashing */
     static int rotHash(String key) {
         long hash = 0;
         final int MODULUS = 1000000007;
@@ -48,18 +48,18 @@ public class simple_hash {
     }
 
     public static void main(String[] args) {
-        String key = "Hello algorithm";
+        String key = "Hello 算法";
 
         int hash = addHash(key);
-        System.out.println("Additive hash value is " + hash);
+        System.out.println("Additive hash value: " + hash);
 
         hash = mulHash(key);
-        System.out.println("Multiplicative hash value is " + hash);
+        System.out.println("Multiplicative hash value: " + hash);
 
         hash = xorHash(key);
-        System.out.println("XOR hash value is " + hash);
+        System.out.println("XOR hash value: " + hash);
 
         hash = rotHash(key);
-        System.out.println("Rotational hash value is " + hash);
+        System.out.println("Rotation hash value: " + hash);
     }
 }

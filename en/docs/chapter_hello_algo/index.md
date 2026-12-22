@@ -3,28 +3,28 @@ comments: true
 icon: material/rocket-launch-outline
 ---
 
-# Before starting
+# Foreword
 
-A few years ago, I shared the "Sword for Offer" problem solutions on LeetCode, receiving encouragement and support from many readers. During interactions with readers, the most common question I encountered was "how to get started with algorithms." Gradually, I developed a keen interest in this question.
+A few years ago, I shared solutions to the “Coding Interviews” problem series on LeetCode. Readers offered a great deal of encouragement and support. One question came up more than any other in our conversations: “How do I get started with algorithms?” In time, that question began to fascinate me.
 
-Directly solving problems seems to be the most popular method — it's simple, direct, and effective. However, problem-solving is like playing Minesweeper: those with strong self-study skills can navigate the pitfalls one by one, while those lacking a solid foundation may find themselves repeatedly stumbling and retreating in frustration. Reading through textbooks is also a common practice, but for job seekers, writing graduation thesis, submitting resumes, preparing for written tests and interviews have already consumed most of their energy, and reading thick books often becomes a daunting challenge.
+Diving straight into practice problems seems to be the most popular approach. It's simple, direct, and effective. But working through problems can feel like playing Minesweeper. Confident independent learners manage to clear the mines one at a time. Those with less of a foundation may hit one mine after another and gradually lose heart. Reading a textbook from cover to cover is another common approach. For someone looking for a first job, though, a thesis, job applications, written tests, and interviews already take up most of their energy. Getting through a hefty textbook can feel like a daunting task.
 
-If you're facing similar troubles, then this book is lucky to have found you. This book is my answer to the question. While it may not be the best solution, it is at least a positive attempt. Although this book is not enough to get you an offer directly, it will guide you to explore the "knowledge map" of data structures and algorithms, help you understand the shapes, sizes, and locations of different "mines", and enable you to master various "mine clearance methods". With these skills, I believe you can solve problems and read literature more comfortably, gradually building a knowledge system.
+If that sounds familiar, I'm glad this book found you. It's my answer to that question. Even if it isn't the optimal solution, it is at least a step toward one. The book alone won't land you a job offer, but it will guide you through a map of data structures and algorithms. You'll learn to recognize the shapes and sizes of the “mines,” see where they tend to lie, and practice ways to clear them. With those skills, I believe you'll find it easier to tackle problems, read the literature, and gradually build a connected understanding of the subject.
 
-I deeply agree with Professor Feynman's statement: "Knowledge isn't free. You have to pay attention." In this sense, this book is not entirely "free." In order to live up to your precious "attention" for this book, I will do my best and devote my greatest "attention" to write this book.
+I agree wholeheartedly with Professor Feynman's remark: “Knowledge isn't free. You have to pay attention.” In that sense, this book isn't entirely free. To do justice to the attention you're investing in it, I will give writing it all the attention I can.
 
-Aware of my limitations, I recognize that despite the content of this book being refined over time, errors surely remain. I sincerely welcome critiques and corrections from both teachers and students.
+I know the limits of my own knowledge. Although the book has been revised and refined, I am sure many errors remain. I welcome corrections and criticism from teachers and students alike.
 
-![Hello Algo](../assets/covers/chapter_hello_algo.jpg){ class="cover-image" }
+![Hello Algorithms](../assets/covers/chapter_hello_algo.jpg){ class="cover-image" }
 
 <div style="text-align: center;">
-    <h2 style="margin-top: 0.8em; margin-bottom: 0.8em;">Hello, Algo!</h2>
+    <h2 style="margin-top: 0.8em; margin-bottom: 0.8em;">Hello, algorithms!</h2>
 </div>
 
-The advent of computers has brought significant changes to the world. With their high-speed computing power and excellent programmability, they have become the ideal medium for executing algorithms and processing data. Whether it's the realistic graphics of video games, the intelligent decisions in autonomous driving, the brilliant Go games of AlphaGo, or the natural interactions of ChatGPT, these applications are all exquisite demonstrations of algorithms at work on computers.
+Computers have transformed the world. Their speed and programmability make them ideal for running algorithms and processing data. The lifelike graphics in video games, the decisions made by self-driving cars, AlphaGo's remarkable moves, and the ease of conversing with ChatGPT all show what algorithms can do on a computer.
 
-In fact, before the advent of computers, algorithms and data structures already existed in every corner of the world. Early algorithms were relatively simple, such as ancient counting methods and tool-making procedures. As civilization progressed, algorithms became more refined and complex. From the exquisite craftsmanship of artisans, to industrial products that liberate productive forces, to the scientific laws governing the universe, almost every ordinary or astonishing thing has behind it the ingenious thought of algorithms.
+Algorithms and data structures were already part of life long before computers. Early algorithms were relatively simple: a method for counting or a sequence of steps for making a tool. As civilizations advanced, algorithms grew more intricate. From the ingenuity of traditional crafts to industrial products that free people from labor, and even the scientific laws that describe the universe, subtle algorithmic ideas underlie much of what we find both ordinary and astonishing.
 
-Similarly, data structures are everywhere: from social networks to subway lines, many systems can be modeled as "graphs"; from a country to a family, the main forms of social organization exhibit characteristics of "trees"; winter clothes are like a "stack", where the first item worn is the last to be taken off; a badminton shuttle tube resembles a "queue", with one end for insertion and the other for retrieval; a dictionary is like a "hash table", enabling quick search for target entries.
+Data structures are just as pervasive. A social network or a subway system can be modeled as a graph. Organizations ranging from a nation to a family have features of trees. Layers of winter clothing behave like a stack: the first layer you put on is the last one you can take off. A tube of shuttlecocks works like a queue, with an item inserted at one end and removed at the other. A dictionary resembles a hash table in the way it lets you look up an entry quickly.
 
-This book aims to help readers understand the core concepts of algorithms and data structures through clear, easy-to-understand animated illustrations and runnable code examples, and to be able to implement them through programming. On this basis, this book strives to reveal the vivid manifestations of algorithms in the complex world, showcasing the beauty of algorithms. I hope this book can help you!
+Through clear animations, diagrams, and runnable examples, this book aims to help you understand the core ideas of algorithms and data structures and implement them in code. From there, we'll explore how algorithms come to life in a complex world and discover their beauty. I hope the book serves you well!

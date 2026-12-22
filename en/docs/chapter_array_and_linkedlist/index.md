@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    The world of data structures resembles a sturdy brick wall.
+    Imagine the world of data structures as a solid brick wall.
 
-    In arrays, envision bricks snugly aligned, each resting seamlessly beside the next, creating a unified formation. Meanwhile, in linked lists, these bricks disperse freely, embraced by vines gracefully knitting connections between them.
+    The bricks of an array lie in neat rows, each pressed against the next. The bricks of a linked list are scattered, joined by vines that wind freely through the gaps.

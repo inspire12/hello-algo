@@ -1,47 +1,33 @@
-# Contributing
+# Contributing to the book
 
-Due to the limited abilities of the author, some omissions and errors are inevitable in this book. Please understand. If you discover any typos, broken links, missing content, textual ambiguities, unclear explanations, or unreasonable text structures, please assist us in making corrections to provide readers with better quality learning resources.
+Even with my best efforts, this book has its share of errors and omissions. Thank you for bearing with me. If you spot a typo, a broken link, missing material, ambiguous wording, an unclear explanation, or a passage that is hard to follow because of how it is organized, please help us fix it so readers can learn more easily.
 
-The GitHub IDs of all [contributors](https://github.com/krahets/hello-algo/graphs/contributors) will be displayed on the repository, web, and PDF versions of the homepage of this book to thank them for their selfless contributions to the open-source community.
+To thank everyone who contributes their time to the open-source community, we list the GitHub username of every [contributor](https://github.com/krahets/hello-algo/graphs/contributors) on the repository home page, the website’s home page, and the opening page of the PDF.
 
-!!! success "The charm of open source"
+!!! success "The appeal of open source"
 
-    The interval between two printings of a paper book is often long, making content updates very inconvenient.
+    Print books often go a long time between printings, which makes them difficult to update.
     
-    In this open-source book, however, the content update cycle is shortened to just a few days or even hours.
+    With this open-source book, an update can reach readers in days or even hours.
 
-### Content fine-tuning
+### Making small edits
 
-As shown in the figure below, there is an "edit icon" in the upper right corner of each page. You can follow these steps to modify text or code.
+Each page has an edit icon in the upper-right corner, as shown below. To edit text or code, follow these steps.
 
-1. Click the "edit icon". If prompted to "fork this repository", please agree to do so.
-2. Modify the Markdown source file content, check the accuracy of the content, and try to keep the formatting consistent.
-3. Fill in the modification description at the bottom of the page, then click the "Propose file change" button. After the page redirects, click the "Create pull request" button to initiate the pull request.
+1. Click the edit icon. If GitHub prompts you to fork the repository, accept the prompt.
+2. Edit the Markdown source file, check your changes for accuracy, and try to keep the formatting consistent.
+3. At the bottom of the page, describe your changes and click “Propose file change.” On the next page, click “Create pull request” to open a pull request.
 
-![Edit page button](contribution.assets/edit_markdown.png)
+![Edit button in the upper-right corner of the page](contribution.assets/edit_markdown.png)
 
-Figures cannot be directly modified and require the creation of a new [Issue](https://github.com/krahets/hello-algo/issues) or a comment to describe the problem. We will redraw and replace the figures as soon as possible.
+Images cannot be edited directly. Open an [issue](https://github.com/krahets/hello-algo/issues) or leave a comment describing the problem, and we will redraw and replace the image as soon as we can.
 
-### Content creation
+### Contributing new material
 
-If you are interested in participating in this open-source project, including translating code into other programming languages or expanding article content, then the following Pull Request workflow needs to be implemented.
+To contribute to this open-source project, for example by translating code into another programming language or expanding a section of the book, follow these steps to submit a pull request.
 
-1. Log in to GitHub and Fork the [code repository](https://github.com/krahets/hello-algo) of this book to your personal account.
-2. Go to your Forked repository web page and use the `git clone` command to clone the repository to your local machine.
-3. Create content locally and perform complete tests to verify the correctness of the code.
-4. Commit the changes made locally, then push them to the remote repository.
-5. Refresh the repository webpage and click the "Create pull request" button to initiate the pull request.
-
-### Docker deployment
-
-In the `hello-algo` root directory, execute the following Docker script to access the project at `http://localhost:8000`:
-
-```shell
-docker-compose up -d
-```
-
-Use the following command to remove the deployment:
-
-```shell
-docker-compose down
-```
+1. Sign in to GitHub and fork the book’s [repository](https://github.com/krahets/hello-algo) to your personal account.
+2. Go to your fork on GitHub and use `git clone` to clone it to your computer.
+3. Create the new material locally and test the code thoroughly to verify that it works correctly.
+4. Commit your changes locally, then push them to your remote repository.
+5. Refresh the repository page and click “Create pull request” to open a pull request.

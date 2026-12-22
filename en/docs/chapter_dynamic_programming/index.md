@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Streams merge into rivers, and rivers merge into the sea.
+    Streams flow into rivers, and rivers flow into the sea.
     
-    Dynamic programming weaves smaller problems’ solutions into larger ones, guiding us step by step toward the far shore—where the ultimate answer awaits.
+    Dynamic programming brings the solutions to small problems together, carrying us step by step toward the answer to a larger one.

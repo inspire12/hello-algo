@@ -8,32 +8,32 @@ from collections import deque
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize queue
-    # In Python, we generally consider the deque class as a queue
-    # Although queue.Queue() is a pure queue class, it's not very user-friendly
+    # Initialize the queue
+    # In Python, the double-ended queue class deque is commonly used as a FIFO queue
+    # queue.Queue() creates a dedicated queue, but it is less convenient here
     que: deque[int] = deque()
 
-    # Element enqueue
+    # Enqueue elements
     que.append(1)
     que.append(3)
     que.append(2)
     que.append(5)
     que.append(4)
-    print("Queue que =", que)
+    print("que =", que)
 
-    # Access front element
+    # Peek at the front element
     front: int = que[0]
-    print("Front element front =", front)
+    print("Front element (front) =", front)
 
-    # Element dequeue
+    # Dequeue an element
     pop: int = que.popleft()
-    print("Dequeued element pop =", pop)
-    print("Queue after dequeue =", que)
+    print("Dequeued element (pop) =", pop)
+    print("After removal, que =", que)
 
-    # Get the length of the queue
+    # Get the queue size
     size: int = len(que)
-    print("Queue length size =", size)
+    print("Queue size =", size)
 
-    # Determine if the queue is empty
+    # Check whether the queue is empty
     is_empty: bool = len(que) == 0
-    print("Is the queue empty =", is_empty)
+    print("Queue is empty =", is_empty)

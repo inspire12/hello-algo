@@ -8,11 +8,11 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* Double-ended queue class based on circular array */
+/* Deque backed by a circular array */
 class ArrayDeque {
-    private int[] nums; // Array used to store elements of the double-ended queue
-    private int front; // Front pointer, pointing to the front element
-    private int queSize; // Length of the double-ended queue
+    private int[] nums; // Array that stores the deque elements
+    private int front; // Index of the front element
+    private int queSize; // Deque size
 
     /* Constructor */
     public ArrayDeque(int capacity) {
@@ -20,91 +20,91 @@ class ArrayDeque {
         front = queSize = 0;
     }
 
-    /* Get the capacity of the double-ended queue */
+    /* Get the deque capacity */
     public int capacity() {
         return nums.length;
     }
 
-    /* Get the length of the double-ended queue */
+    /* Get the deque size */
     public int size() {
         return queSize;
     }
 
-    /* Determine if the double-ended queue is empty */
+    /* Check whether the deque is empty */
     public boolean isEmpty() {
         return queSize == 0;
     }
 
-    /* Calculate circular array index */
+    /* Compute the circular array index */
     private int index(int i) {
-        // Implement circular array by modulo operation
-        // When i exceeds the tail of the array, return to the head
-        // When i exceeds the head of the array, return to the tail
+        // Use the remainder to wrap indices around the array
+        // When i goes past the end, wrap it back to the start
+        // When i goes before the start, wrap it around to the end
         return (i + capacity()) % capacity();
     }
 
-    /* Front enqueue */
+    /* Add an element at the front */
     public void pushFirst(int num) {
         if (queSize == capacity()) {
-            System.out.println("Double-ended queue is full");
+            System.out.println("Deque is full");
             return;
         }
-        // Move the front pointer one position to the left
-        // Implement front crossing the head of the array to return to the tail by modulo operation
+        // Move the front index one slot to the left
+        // Use the remainder to wrap front to the end if it goes before the start
         front = index(front - 1);
-        // Add num to the front
+        // Add num at the front
         nums[front] = num;
         queSize++;
     }
 
-    /* Rear enqueue */
+    /* Add an element at the rear */
     public void pushLast(int num) {
         if (queSize == capacity()) {
-            System.out.println("Double-ended queue is full");
+            System.out.println("Deque is full");
             return;
         }
-        // Calculate rear pointer, pointing to rear index + 1
+        // Compute the index one slot past the rear element
         int rear = index(front + queSize);
-        // Add num to the rear
+        // Add num at the rear
         nums[rear] = num;
         queSize++;
     }
 
-    /* Front dequeue */
+    /* Remove and return the front element */
     public int popFirst() {
         int num = peekFirst();
-        // Move front pointer one position backward
+        // Advance the front index by one
         front = index(front + 1);
         queSize--;
         return num;
     }
 
-    /* Rear dequeue */
+    /* Remove and return the rear element */
     public int popLast() {
         int num = peekLast();
         queSize--;
         return num;
     }
 
-    /* Access front element */
+    /* Peek at the front element */
     public int peekFirst() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return nums[front];
     }
 
-    /* Access rear element */
+    /* Peek at the rear element */
     public int peekLast() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
-        // Calculate rear element index
+        // Compute the index of the rear element
         int last = index(front + queSize - 1);
         return nums[last];
     }
 
-    /* Return array for printing */
+    /* Return an array for printing */
     public int[] toArray() {
-        // Only convert elements within valid length range
+        // Copy only the elements currently in the deque
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[index(j)];
@@ -115,37 +115,37 @@ class ArrayDeque {
 
 public class array_deque {
     public static void main(String[] args) {
-        /* Initialize double-ended queue */
+        /* Initialize the deque */
         ArrayDeque deque = new ArrayDeque(10);
         deque.pushLast(3);
         deque.pushLast(2);
         deque.pushLast(5);
-        System.out.println("Double-ended queue deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("deque = " + Arrays.toString(deque.toArray()));
 
-        /* Access element */
+        /* Peek at the front and rear elements */
         int peekFirst = deque.peekFirst();
-        System.out.println("Front element peekFirst = " + peekFirst);
+        System.out.println("Front element (peekFirst) = " + peekFirst);
         int peekLast = deque.peekLast();
-        System.out.println("Back element peekLast = " + peekLast);
+        System.out.println("Rear element (peekLast) = " + peekLast);
 
-        /* Element enqueue */
+        /* Add elements to the deque */
         deque.pushLast(4);
-        System.out.println("Element 4 enqueued at the tail, deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("After adding 4 at the rear, deque = " + Arrays.toString(deque.toArray()));
         deque.pushFirst(1);
-        System.out.println("Element 1 enqueued at the head, deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("After adding 1 at the front, deque = " + Arrays.toString(deque.toArray()));
 
-        /* Element dequeue */
+        /* Remove elements from both ends */
         int popLast = deque.popLast();
-        System.out.println("Deque tail element = " + popLast + ", after dequeuing from the tail" + Arrays.toString(deque.toArray()));
+        System.out.println("Removed from the rear = " + popLast + ", deque after removal = " + Arrays.toString(deque.toArray()));
         int popFirst = deque.popFirst();
-        System.out.println("Deque front element = " + popFirst + ", after dequeuing from the front" + Arrays.toString(deque.toArray()));
+        System.out.println("Removed from the front = " + popFirst + ", deque after removal = " + Arrays.toString(deque.toArray()));
 
-        /* Get the length of the double-ended queue */
+        /* Get the deque size */
         int size = deque.size();
-        System.out.println("Length of the double-ended queue size = " + size);
+        System.out.println("Deque size = " + size);
 
-        /* Determine if the double-ended queue is empty */
+        /* Check whether the deque is empty */
         boolean isEmpty = deque.isEmpty();
-        System.out.println("Is the double-ended queue empty = " + isEmpty);
+        System.out.println("Deque is empty = " + isEmpty);
     }
 }

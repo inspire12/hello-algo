@@ -12,39 +12,39 @@ from modules import print_dict
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize hash table
+    # Initialize the hash table
     hmap = dict[int, str]()
 
-    # Add operation
-    # Add key-value pair (key, value) to the hash table
-    hmap[12836] = "Ha"
-    hmap[15937] = "Luo"
-    hmap[16750] = "Suan"
-    hmap[13276] = "Fa"
-    hmap[10583] = "Ya"
-    print("\nAfter adding, the hash table is\nKey -> Value")
+    # Insert a key-value pair
+    # Insert the pair (key, value) into the hash table
+    hmap[12836] = "Xiao Ha"
+    hmap[15937] = "Xiao Luo"
+    hmap[16750] = "Xiao Suan"
+    hmap[13276] = "Xiao Fa"
+    hmap[10583] = "Xiao Ya"
+    print("\nHash table after insertion:\nKey -> Value")
     print_dict(hmap)
 
-    # Query operation
-    # Enter key to the hash table, get value
+    # Look up a value
+    # Look up key in the hash table to get value
     name: str = hmap[15937]
-    print("\nEnter student ID 15937, found name " + name)
+    print("\nName for student ID 15937: " + name)
 
-    # Remove operation
-    # Remove key-value pair (key, value) from the hash table
+    # Remove a key-value pair
+    # Remove the pair (key, value) from the hash table
     hmap.pop(10583)
-    print("\nAfter removing 10583, the hash table is\nKey -> Value")
+    print("\nHash table after removing 10583:\nKey -> Value")
     print_dict(hmap)
 
-    # Traverse hash table
-    print("\nTraverse key-value pairs Key->Value")
+    # Iterate over the hash table
+    print("\nIterate over key-value pairs (Key->Value)")
     for key, value in hmap.items():
         print(key, "->", value)
 
-    print("\nIndividually traverse keys Key")
+    print("\nIterate over keys only")
     for key in hmap.keys():
         print(key)
 
-    print("\nIndividually traverse values Value")
+    print("\nIterate over values only")
     for val in hmap.values():
         print(val)

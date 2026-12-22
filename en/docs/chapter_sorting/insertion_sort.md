@@ -1,46 +1,46 @@
 # Insertion sort
 
-<u>Insertion sort</u> is a simple sorting algorithm that works very much like the process of manually sorting a deck of cards.
+<u>Insertion sort</u> is a simple algorithm that works much like arranging a hand of playing cards.
 
-Specifically, we select a base element from the unsorted interval, compare it with the elements in the sorted interval to its left, and insert the element into the correct position.
+Choose an element from the unsorted range, compare it with elements in the sorted range to its left one at a time, and insert it at the correct position.
 
-The figure below illustrates how an element is inserted into the array. Assuming the base element is `base`, we need to shift all elements from the target index up to `base` one position to the right, then assign `base` to the target index.
+The figure below shows how to insert an element into an array. Call the element `base`. Shift all elements from the target index up to, but excluding, `base` one position to the right. Then write `base` at the target index.
 
-![Single insertion operation](insertion_sort.assets/insertion_operation.png)
+![A single insertion](insertion_sort.assets/insertion_operation.svg)
 
-## Algorithm process
+## How the algorithm works
 
-The overall process of insertion sort is shown in the figure below.
+The figure below shows the full insertion sort procedure.
 
-1. Consider the first element of the array as sorted.
-2. Select the second element as `base`, insert it into its correct position, **leaving the first two elements sorted**.
-3. Select the third element as `base`, insert it into its correct position, **leaving the first three elements sorted**.
-4. Continuing in this manner, in the final iteration, the last element is taken as `base`, and after inserting it into the correct position, **all elements are sorted**.
+1. Initially, the first element of the array is already sorted.
+2. Choose the second element as `base` and insert it at the correct position. **The first two elements are now sorted**.
+3. Choose the third element as `base` and insert it at the correct position. **The first three elements are now sorted**.
+4. Continue in the same way. In the final pass, choose the last element as `base` and insert it at the correct position. **All elements are now sorted**.
 
-![Insertion sort process](insertion_sort.assets/insertion_sort_overview.png)
+![Insertion sort procedure](insertion_sort.assets/insertion_sort_overview.svg)
 
-Example code is as follows:
+Here is an implementation:
 
 ```src
 [file]{insertion_sort}-[class]{}-[func]{insertion_sort}
 ```
 
-## Algorithm characteristics
+## Algorithm properties
 
-- **Time complexity is $O(n^2)$, adaptive sorting**: In the worst case, each insertion operation requires $n - 1$, $n-2$, ..., $2$, $1$ loops, summing up to $(n - 1) n / 2$, thus the time complexity is $O(n^2)$. In the case of ordered data, the insertion operation will terminate early. When the input array is completely ordered, insertion sort achieves the best time complexity of $O(n)$.
-- **Space complexity is $O(1)$, in-place sorting**: Pointers $i$ and $j$ use a constant amount of extra space.
-- **Stable sorting**: During the insertion operation, we insert elements to the right of equal elements, not changing their order.
+- **Time complexity: $O(n^2)$, adaptive**. In the worst case, the insertions require $n - 1$, $n-2$, $\dots$, $2$, and $1$ iterations, respectively, adding up to $(n - 1) n / 2$. The time complexity is therefore $O(n^2)$. On ordered data, the insertion loop stops early. A fully sorted array achieves the best-case time complexity of $O(n)$.
+- **Space complexity: $O(1)$, in-place**. The two indices $i$ and $j$ use a constant amount of extra space.
+- **Stable**. Each insertion places the new element to the right of any equal elements, preserving their relative order.
 
 ## Advantages of insertion sort
 
-The time complexity of insertion sort is $O(n^2)$, while the time complexity of quicksort, which we will study next, is $O(n \log n)$. Although insertion sort has a higher time complexity, **it is usually faster in small input sizes**.
+Insertion sort has time complexity $O(n^2)$, whereas quicksort, which we will study shortly, has time complexity $O(n \log n)$. Despite its higher time complexity, **insertion sort is usually faster on small inputs**.
 
-This conclusion is similar to that for linear and binary search. Algorithms like quicksort that have a time complexity of $O(n \log n)$ and are based on the divide-and-conquer strategy often involve more unit operations. For small input sizes, the numerical values of $n^2$ and $n \log n$ are close, and complexity does not dominate, with the number of unit operations per round playing a decisive role.
+This is similar to the trade-off between linear and binary search. Algorithms such as quicksort achieve $O(n \log n)$ time using divide and conquer, which often involves more elementary operations per round. For small inputs, the values of $n^2$ and $n \log n$ are close. The number of operations per round then matters more than the asymptotic growth rate.
 
-In fact, many programming languages (such as Java) use insertion sort within their built-in sorting functions. The general approach is: for long arrays, use sorting algorithms based on divide-and-conquer strategies, such as quicksort; for short arrays, use insertion sort directly.
+In fact, the built-in sorts in many languages, including Java, use insertion sort. The general idea is to use a divide-and-conquer sort such as quicksort for long arrays and insertion sort directly for short arrays.
 
-Although bubble sort, selection sort, and insertion sort all have a time complexity of $O(n^2)$, in practice, **insertion sort is commonly used than bubble sort and selection sort**, mainly for the following reasons.
+Bubble sort, selection sort, and insertion sort all have time complexity $O(n^2)$. In practice, however, **insertion sort is used far more often than either bubble sort or selection sort**, mainly for the following reasons.
 
-- Bubble sort is based on element swapping, which requires the use of a temporary variable, involving 3 unit operations; insertion sort is based on element assignment, requiring only 1 unit operation. Therefore, **the computational overhead of bubble sort is generally higher than that of insertion sort**.
-- The time complexity of selection sort is always $O(n^2)$. **Given a set of partially ordered data, insertion sort is usually more efficient than selection sort**.
-- Selection sort is unstable and cannot be applied to multi-level sorting.
+- Bubble sort moves elements by swapping them. A swap with a temporary variable takes three elementary operations. Insertion sort shifts an element with a single assignment. As a result, **bubble sort usually requires more work than insertion sort**.
+- Selection sort takes $O(n^2)$ time in all cases. **On partially sorted data, insertion sort is usually more efficient than selection sort**.
+- Selection sort is unstable, so it cannot be used for successive sorts by different keys that must preserve earlier ordering.

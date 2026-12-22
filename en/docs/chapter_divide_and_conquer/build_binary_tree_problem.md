@@ -1,99 +1,99 @@
-# Building a binary tree problem
+# Reconstructing a binary tree
 
 !!! question
 
-    Given the pre-order traversal `preorder` sequence and the in-order traversal `inorder` sequence of a binary tree, construct the binary tree and return its root node. Assume there are no duplicate node values in the binary tree (as shown in the figure below).
+    Given a binary tree’s preorder traversal `preorder` and inorder traversal `inorder`, reconstruct the tree and return its root. Assume all nodes have distinct values, as in the figure below.
 
-![Example data for building a binary tree](build_binary_tree_problem.assets/build_tree_example.png)
+![Example data for reconstructing a binary tree](build_binary_tree_problem.assets/build_tree_example.svg)
 
-### Determining if it is a divide-and-conquer problem
+### Does the problem suit divide and conquer?
 
-The original problem of building a binary tree from the `preorder` and the `inorder` sequences is a typical divide-and-conquer problem.
+Reconstructing a binary tree from `preorder` and `inorder` is a classic divide-and-conquer problem.
 
-- **The problem can be decomposed**: From the perspective of divide-and-conquer, we can divide the original problem into two subproblems—building the left subtree and building the right subtree—plus one operation of initializing the root node. For each subtree (subproblem), we continue applying the same approach, partitioning it into smaller subtrees (subproblems), until reaching the smallest subproblem (an empty subtree).
-- **The subproblems are independent**: The left and right subtrees do not overlap. When building the left subtree, we only need the segments of the in-order and pre-order traversals that correspond to the left subtree. The same approach applies to the right subtree.
-- **Solutions to subproblems can be combined**: Once we have constructed the left and right subtrees (the subproblem solutions), we can attach them to the root node to obtain the solution to the original problem.
+- **The problem can be divided**. Initialize the root and split the remaining work into two subproblems: building the left and right subtrees. Apply the same split recursively to each subtree until the subproblem is an empty subtree.
+- **The subproblems are independent**. The left and right subtrees share no nodes. Building the left subtree requires only its segments of the inorder and preorder traversals. The same holds for the right subtree.
+- **The subproblem solutions can be combined**. Once we have built the left and right subtrees, attach them to the root to obtain the solution to the original problem.
 
-### How to divide the subtrees
+### Separating the subtrees
 
-Based on the above analysis, this problem can be solved using divide-and-conquer. **However, how do we use the pre-order traversal `preorder` sequence and the in-order traversal `inorder` sequence to divide the left and right subtrees?**
+We know that divide and conquer applies, but **how can we identify the left and right subtrees in the preorder traversal `preorder` and inorder traversal `inorder`**?
 
-By definition, both the `preorder` and `inorder` sequences can be divided into three parts:
+By definition, both `preorder` and `inorder` consist of three parts.
 
-- Pre-order traversal: `[ Root | Left Subtree | Right Subtree ]`. For example, in the figure, the tree corresponds to `[ 3 | 9 | 2 1 7 ]`.
-- In-order traversal: `[ Left Subtree | Root | Right Subtree ]`. For example, in the figure, the tree corresponds to `[ 9 | 3 | 1 2 7 ]`.
+- Preorder: `[ root | left subtree | right subtree ]`. For the tree above, this gives `[ 3 | 9 | 2 1 7 ]`.
+- Inorder: `[ left subtree | root | right subtree ]`. For the tree above, this gives `[ 9 | 3 | 1 2 7 ]`.
 
-Using the data from the preceding figure, we can follow the steps shown in the next figure to obtain the division results:
+Using the data above, follow the steps in the next figure to split the traversals.
 
-1. The first element 3 in the pre-order traversal is the value of the root node.
-2. Find the index of the root node 3 in the `inorder` sequence, and use this index to split `inorder` into `[ 9 | 3 ｜ 1 2 7 ]`.
-3. According to the split of the `inorder` sequence, it is straightforward to determine that the left and right subtrees contain 1 and 3 nodes, respectively, so we can split the `preorder` sequence into `[ 3 | 9 | 2 1 7 ]` accordingly.
+1. The first element of the preorder traversal, 3, is the root value.
+2. Find the index of root 3 in `inorder`. Use this index to split `inorder` into `[ 9 | 3 | 1 2 7 ]`.
+3. The split in `inorder` tells us that the left subtree has one node and the right subtree has three. We can therefore split `preorder` into `[ 3 | 9 | 2 1 7 ]`.
 
-![Dividing the subtrees in pre-order and in-order traversals](build_binary_tree_problem.assets/build_tree_preorder_inorder_division.png)
+![Separating subtrees in preorder and inorder traversals](build_binary_tree_problem.assets/build_tree_preorder_inorder_division.svg)
 
-### Describing subtree ranges based on variables
+### Representing subtree ranges with variables
 
-Based on the above division method, **we have now obtained the index ranges of the root, left subtree, and right subtree in the `preorder` and `inorder` sequences**. To describe these index ranges, we use several pointer variables.
+The split gives us **the index ranges for the root and both subtrees in `preorder` and `inorder`**. A few index variables are enough to describe those ranges.
 
-- Let the index of the current tree's root node in the `preorder` sequence be denoted as $i$.
-- Let the index of the current tree's root node in the `inorder` sequence be denoted as $m$.
-- Let the index range of the current tree in the `inorder` sequence be denoted as $[l, r]$.
+- Let $i$ be the index of the current tree’s root in `preorder`.
+- Let $m$ be the index of the current tree’s root in `inorder`.
+- Let $[l, r]$ be the index range of the current tree in `inorder`.
 
-As shown in the table below, these variables represent the root node’s index in the `preorder` sequence and the index ranges of the subtrees in the `inorder` sequence.
+As the table shows, these variables identify the root’s index in `preorder` and each subtree’s index range in `inorder`.
 
-<p align="center"> Table <id> &nbsp; Indexes of the root node and subtrees in pre-order and in-order traversals </p>
+<p align="center"> Table <id> &nbsp; Root and subtree indices in preorder and inorder traversals </p>
 
-|               | Root node index in `preorder` | Subtree index range in `inorder`    |
-| ------------- | ----------------------------- | ----------------------------------- |
-| Current tree  | $i$                           | $[l, r]$                            |
-| Left subtree  | $i + 1$                       | $[l, m-1]$                          |
-| Right subtree | $i + 1 + (m - l)$             | $[m+1, r]$                          |
+|        | Root index in `preorder` | Subtree index range in `inorder` |
+| ------ | ---------------------------- | ----------------------------- |
+| Current tree | $i$                          | $[l, r]$                      |
+| Left subtree | $i + 1$                      | $[l, m-1]$                    |
+| Right subtree | $i + 1 + (m - l)$            | $[m+1, r]$                    |
 
-Please note that $(m-l)$ in the right subtree root index represents "the number of nodes in the left subtree." It may help to consult the figure below for a clearer understanding.
+In the index for the root of the right subtree, $(m-l)$ is the number of nodes in the left subtree. The figure illustrates this offset.
 
-![Indexes of the root node and left and right subtrees](build_binary_tree_problem.assets/build_tree_division_pointers.png)
+![Index ranges for the root and its left and right subtrees](build_binary_tree_problem.assets/build_tree_division_pointers.svg)
 
-### Code implementation
+### Implementation
 
-To improve the efficiency of querying $m$, we use a hash table `hmap` to store the mapping from elements in the `inorder` sequence to their indexes:
+To look up $m$ efficiently, use a hash table `hmap` that maps each element of `inorder` to its index:
 
 ```src
 [file]{build_tree}-[class]{}-[func]{build_tree}
 ```
 
-The figure below shows the recursive process of building the binary tree. Each node is created during the "descending" phase of the recursion, and each edge (reference) is formed during the "ascending" phase.
+The figure shows how recursion builds the binary tree. Each node is created as its call descends, and each edge (reference) is established as a call returns.
 
 === "<1>"
-    ![Recursive process of building a binary tree](build_binary_tree_problem.assets/built_tree_step1.png)
+    ![Recursive construction of a binary tree](build_binary_tree_problem.assets/built_tree_step1.svg)
 
 === "<2>"
-    ![built_tree_step2](build_binary_tree_problem.assets/built_tree_step2.png)
+    ![built_tree_step2](build_binary_tree_problem.assets/built_tree_step2.svg)
 
 === "<3>"
-    ![built_tree_step3](build_binary_tree_problem.assets/built_tree_step3.png)
+    ![built_tree_step3](build_binary_tree_problem.assets/built_tree_step3.svg)
 
 === "<4>"
-    ![built_tree_step4](build_binary_tree_problem.assets/built_tree_step4.png)
+    ![built_tree_step4](build_binary_tree_problem.assets/built_tree_step4.svg)
 
 === "<5>"
-    ![built_tree_step5](build_binary_tree_problem.assets/built_tree_step5.png)
+    ![built_tree_step5](build_binary_tree_problem.assets/built_tree_step5.svg)
 
 === "<6>"
-    ![built_tree_step6](build_binary_tree_problem.assets/built_tree_step6.png)
+    ![built_tree_step6](build_binary_tree_problem.assets/built_tree_step6.svg)
 
 === "<7>"
-    ![built_tree_step7](build_binary_tree_problem.assets/built_tree_step7.png)
+    ![built_tree_step7](build_binary_tree_problem.assets/built_tree_step7.svg)
 
 === "<8>"
-    ![built_tree_step8](build_binary_tree_problem.assets/built_tree_step8.png)
+    ![built_tree_step8](build_binary_tree_problem.assets/built_tree_step8.svg)
 
 === "<9>"
-    ![built_tree_step9](build_binary_tree_problem.assets/built_tree_step9.png)
+    ![built_tree_step9](build_binary_tree_problem.assets/built_tree_step9.svg)
 
-Each recursive function's division of the `preorder` and `inorder` sequences is illustrated in the figure below.
+The figure below shows how each recursive call splits the preorder traversal `preorder` and the inorder traversal `inorder`.
 
-![Division in each recursive function](build_binary_tree_problem.assets/built_tree_overall.png)
+![How each recursive call splits its input](build_binary_tree_problem.assets/built_tree_overall.svg)
 
-Assuming the binary tree has $n$ nodes, initializing each node (calling the recursive function `dfs()`) takes $O(1)$ time. **Therefore, the overall time complexity is $O(n)$**.
+Let $n$ be the number of nodes. Initializing one node in a call to `dfs()` takes $O(1)$ time. **The overall time complexity is therefore $O(n)$**.
 
-Because the hash table stores the mapping from `inorder` elements to their indexes, it requires $O(n)$ space. In the worst case, if the binary tree degenerates into a linked list, the recursive depth can reach $n$, consuming $O(n)$ stack space. **Hence, the overall space complexity is $O(n)$**.
+The hash table maps values in `inorder` to indices and takes $O(n)$ space. In the worst case, the binary tree degenerates into a linked list. The recursion depth reaches $n$, requiring $O(n)$ space for stack frames. **The overall space complexity is therefore $O(n)$**.

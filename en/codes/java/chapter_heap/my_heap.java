@@ -11,32 +11,32 @@ import java.util.*;
 
 /* Max-heap */
 class MaxHeap {
-    // Use list instead of array to avoid the need for resizing
+    // Use a list instead of an array so it can grow as needed
     private List<Integer> maxHeap;
 
-    /* Constructor, build heap based on input list */
+    /* Constructor: build a heap from the input list */
     public MaxHeap(List<Integer> nums) {
-        // Add all list elements into the heap
+        // Copy the list elements into the heap in their original order
         maxHeap = new ArrayList<>(nums);
-        // Heapify all nodes except leaves
+        // Heapify all non-leaf nodes
         for (int i = parent(size() - 1); i >= 0; i--) {
             siftDown(i);
         }
     }
 
-    /* Get index of left child node */
+    /* Get the left child index */
     private int left(int i) {
         return 2 * i + 1;
     }
 
-    /* Get index of right child node */
+    /* Get the right child index */
     private int right(int i) {
         return 2 * i + 2;
     }
 
-    /* Get index of parent node */
+    /* Get the parent index */
     private int parent(int i) {
-        return (i - 1) / 2; // Integer division down
+        return (i - 1) / 2; // Floor division
     }
 
     /* Swap elements */
@@ -46,79 +46,79 @@ class MaxHeap {
         maxHeap.set(j, tmp);
     }
 
-    /* Get heap size */
+    /* Get the heap size */
     public int size() {
         return maxHeap.size();
     }
 
-    /* Determine if heap is empty */
+    /* Check whether the heap is empty */
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    /* Access heap top element */
+    /* Peek at the root */
     public int peek() {
         return maxHeap.get(0);
     }
 
-    /* Push the element into heap */
+    /* Push an element onto the heap */
     public void push(int val) {
-        // Add node
+        // Add a node
         maxHeap.add(val);
-        // Heapify from bottom to top
+        // Sift up
         siftUp(size() - 1);
     }
 
-    /* Start heapifying node i, from bottom to top */
+    /* Sift up from node i */
     private void siftUp(int i) {
         while (true) {
-            // Get parent node of node i
+            // Get the parent of node i
             int p = parent(i);
-            // When "crossing the root node" or "node does not need repair", end heapification
+            // Stop sifting at the root or when the node already satisfies the heap property
             if (p < 0 || maxHeap.get(i) <= maxHeap.get(p))
                 break;
-            // Swap two nodes
+            // Swap the two nodes
             swap(i, p);
-            // Loop upwards heapification
+            // Continue sifting up
             i = p;
         }
     }
 
-    /* Element exits heap */
+    /* Pop an element from the heap */
     public int pop() {
-        // Empty handling
+        // Handle an empty heap
         if (isEmpty())
             throw new IndexOutOfBoundsException();
-        // Swap the root node with the rightmost leaf node (swap the first element with the last element)
+        // Swap the root and the rightmost leaf (the first and last elements)
         swap(0, size() - 1);
-        // Remove node
+        // Remove the node
         int val = maxHeap.remove(size() - 1);
-        // Heapify from top to bottom
+        // Sift down
         siftDown(0);
-        // Return heap top element
+        // Return the root element
         return val;
     }
 
-    /* Start heapifying node i, from top to bottom */
+    /* Sift down from node i */
     private void siftDown(int i) {
         while (true) {
-            // Determine the largest node among i, l, r, noted as ma
+            // Store the index of the largest of nodes i, l, and r in ma
             int l = left(i), r = right(i), ma = i;
             if (l < size() && maxHeap.get(l) > maxHeap.get(ma))
                 ma = l;
             if (r < size() && maxHeap.get(r) > maxHeap.get(ma))
                 ma = r;
-            // If node i is the largest or indices l, r are out of bounds, no further heapification needed, break
+            // Stop if i is already largest or both child indices l and r are out of bounds
             if (ma == i)
                 break;
-            // Swap two nodes
+            // Swap the two nodes
             swap(i, ma);
-            // Loop downwards heapification
+            // Continue sifting down
             i = ma;
         }
     }
 
-    /* Print heap (binary tree) */
+    /* Print the heap as a binary tree */
     public void print() {
         Queue<Integer> queue = new PriorityQueue<>((a, b) -> { return b - a; });
         queue.addAll(maxHeap);
@@ -128,32 +128,32 @@ class MaxHeap {
 
 public class my_heap {
     public static void main(String[] args) {
-        /* Initialize max-heap */
+        /* Initialize a max-heap */
         MaxHeap maxHeap = new MaxHeap(Arrays.asList(9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2));
-        System.out.println("\nEnter list and build heap");
+        System.out.println("\nHeap built from the input list:");
         maxHeap.print();
 
-        /* Access heap top element */
+        /* Get the root element */
         int peek = maxHeap.peek();
-        System.out.format("\nTop element of the heap is %d\n", peek);
+        System.out.format("\nRoot element: %d\n", peek);
 
-        /* Push the element into heap */
+        /* Push an element onto the heap */
         int val = 7;
         maxHeap.push(val);
-        System.out.format("\nAfter element %d is added to the heap\n", val);
+        System.out.format("\nHeap after pushing %d:\n", val);
         maxHeap.print();
 
-        /* Pop the element at the heap top */
+        /* Pop the root */
         peek = maxHeap.pop();
-        System.out.format("\nAfter the top element %d is removed from the heap\n", peek);
+        System.out.format("\nHeap after popping the root (%d):\n", peek);
         maxHeap.print();
 
-        /* Get heap size */
+        /* Get the heap size */
         int size = maxHeap.size();
-        System.out.format("\nNumber of elements in the heap is %d\n", size);
+        System.out.format("\nNumber of elements in the heap: %d\n", size);
 
-        /* Determine if heap is empty */
+        /* Check whether the heap is empty */
         boolean isEmpty = maxHeap.isEmpty();
-        System.out.format("\nIs the heap empty %b\n", isEmpty);
+        System.out.format("\nIs the heap empty? %b\n", isEmpty);
     }
 }

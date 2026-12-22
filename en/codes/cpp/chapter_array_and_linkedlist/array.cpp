@@ -6,57 +6,57 @@
 
 #include "../utils/common.hpp"
 
-/* Random access to elements */
+/* Access a random element */
 int randomAccess(int *nums, int size) {
-    // Randomly select a number in the range [0, size)
+    // Pick a random index in [0, size)
     int randomIndex = rand() % size;
-    // Retrieve and return a random element
+    // Get and return the element at that index
     int randomNum = nums[randomIndex];
     return randomNum;
 }
 
-/* Extend array length */
+/* Extend the array */
 int *extend(int *nums, int size, int enlarge) {
-    // Initialize an extended length array
-    int *res = new int[size + enlarge];
-    // Copy all elements from the original array to the new array
+    // Initialize an array with the new length
+    int *res = new int[size + enlarge]{};
+    // Copy all elements from the original array into the new array
     for (int i = 0; i < size; i++) {
         res[i] = nums[i];
     }
     // Free memory
     delete[] nums;
-    // Return the new array after expansion
+    // Return the new, longer array
     return res;
 }
 
-/* Insert element num at `index` */
+/* Insert num at the specified array index */
 void insert(int *nums, int size, int num, int index) {
-    // Move all elements after `index` one position backward
+    // Shift the elements from index onward one position to the right
     for (int i = size - 1; i > index; i--) {
         nums[i] = nums[i - 1];
     }
-    // Assign num to the element at index
+    // Store num at the specified index
     nums[index] = num;
 }
 
-/* Remove the element at `index` */
+/* Remove the element at the specified index */
 void remove(int *nums, int size, int index) {
-    // Move all elements after `index` one position forward
+    // Shift all elements after index one position to the left
     for (int i = index; i < size - 1; i++) {
         nums[i] = nums[i + 1];
     }
 }
 
-/* Traverse array */
+/* Traverse the array */
 void traverse(int *nums, int size) {
     int count = 0;
-    // Traverse array by index
+    // Traverse the array by index
     for (int i = 0; i < size; i++) {
         count += nums[i];
     }
 }
 
-/* Search for a specified element in the array */
+/* Find a given element in the array */
 int find(int *nums, int size, int target) {
     for (int i = 0; i < size; i++) {
         if (nums[i] == target)
@@ -67,9 +67,9 @@ int find(int *nums, int size, int target) {
 
 /* Driver Code */
 int main() {
-    /* Initialize an array */
+    /* Initialize the array */
     int size = 5;
-    int *arr = new int[size];
+    int *arr = new int[size]{};
     cout << "Array arr = ";
     printArray(arr, size);
 
@@ -79,31 +79,31 @@ int main() {
 
     /* Random access */
     int randomNum = randomAccess(nums, size);
-    cout << "Get a random element from nums = " << randomNum << endl;
+    cout << "Random element from nums: " << randomNum << endl;
 
-    /* Length extension */
+    /* Extend the array */
     int enlarge = 3;
     nums = extend(nums, size, enlarge);
     size += enlarge;
-    cout << "Extend the array length to 8, resulting in nums = ";
+    cout << "After extending the array to length 8, nums = ";
     printArray(nums, size);
 
-    /* Insert element */
+    /* Insert an element */
     insert(nums, size, 6, 3);
-    cout << "Insert the number 6 at index 3, resulting in nums = ";
+    cout << "After inserting 6 at index 3, nums = ";
     printArray(nums, size);
 
-    /* Remove element */
+    /* Remove an element */
     remove(nums, size, 2);
-    cout << "Remove the element at index 2, resulting in nums = ";
+    cout << "After removing the element at index 2, nums = ";
     printArray(nums, size);
 
-    /* Traverse array */
+    /* Traverse the array */
     traverse(nums, size);
 
-    /* Search for elements */
+    /* Find an element */
     int index = find(nums, size, 3);
-    cout << "Find element 3 in nums, index = " << index << endl;
+    cout << "Index of 3 in nums = " << index << endl;
 
     // Free memory
     delete[] arr;

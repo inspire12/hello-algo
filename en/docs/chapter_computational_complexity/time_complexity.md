@@ -1,1112 +1,283 @@
 # Time complexity
 
-The runtime can intuitively assess the efficiency of an algorithm. How can we accurately estimate the runtime of a piece of an algorithm?
+Running time gives us a direct, precise measure of an algorithm's efficiency. How might we predict exactly how long a piece of code will take?
 
-1. **Determining the Running Platform**: This includes hardware configuration, programming language, system environment, etc., all of which can affect the efficiency of code execution.
-2. **Evaluating the Run Time for Various Computational Operations**: For instance, an addition operation `+` might take 1 ns, a multiplication operation `*` might take 10 ns, a print operation `print()` might take 5 ns, etc.
-3. **Counting All the Computational Operations in the Code**: Summing the execution times of all these operations gives the total run time.
+1. **Specify the platform**, including the hardware, programming language, and system environment. All of these affect execution speed.
+2. **Estimate the time for each kind of operation**. For example, suppose addition `+` takes 1 ns, multiplication `*` takes 10 ns, and a print operation `print()` takes 5 ns.
+3. **Count all the operations in the code** and add up their execution times to get the running time.
 
-For example, consider the following code with an input size of $n$:
+For example, the following code has input size $n$:
 
-=== "Python"
+```snippet
+run_time_estimate
+```
 
-    ```python title=""
-    # Under an operating platform
-    def algorithm(n: int):
-        a = 2      # 1 ns
-        a = a + 1  # 1 ns
-        a = a * 2  # 10 ns
-        # Cycle n times
-        for _ in range(n):  # 1 ns
-            print(0)        # 5 ns
-    ```
-
-=== "C++"
-
-    ```cpp title=""
-    // Under a particular operating platform
-    void algorithm(int n) {
-        int a = 2;  // 1 ns
-        a = a + 1;  // 1 ns
-        a = a * 2;  // 10 ns
-        // Loop n times
-        for (int i = 0; i < n; i++) {  // 1 ns , every round i++ is executed
-            cout << 0 << endl;         // 5 ns
-        }
-    }
-    ```
-
-=== "Java"
-
-    ```java title=""
-    // Under a particular operating platform
-    void algorithm(int n) {
-        int a = 2;  // 1 ns
-        a = a + 1;  // 1 ns
-        a = a * 2;  // 10 ns
-        // Loop n times
-        for (int i = 0; i < n; i++) {  // 1 ns , every round i++ is executed
-            System.out.println(0);     // 5 ns
-        }
-    }
-    ```
-
-=== "C#"
-
-    ```csharp title=""
-    // Under a particular operating platform
-    void Algorithm(int n) {
-        int a = 2;  // 1 ns
-        a = a + 1;  // 1 ns
-        a = a * 2;  // 10 ns
-        // Loop n times
-        for (int i = 0; i < n; i++) {  // 1 ns , every round i++ is executed
-            Console.WriteLine(0);      // 5 ns
-        }
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    // Under a particular operating platform
-    func algorithm(n int) {
-        a := 2     // 1 ns
-        a = a + 1  // 1 ns
-        a = a * 2  // 10 ns
-        // Loop n times
-        for i := 0; i < n; i++ {  // 1 ns
-            fmt.Println(a)        // 5 ns
-        }
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    // Under a particular operating platform
-    func algorithm(n: Int) {
-        var a = 2 // 1 ns
-        a = a + 1 // 1 ns
-        a = a * 2 // 10 ns
-        // Loop n times
-        for _ in 0 ..< n { // 1 ns
-            print(0) // 5 ns
-        }
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    // Under a particular operating platform
-    function algorithm(n) {
-        var a = 2; // 1 ns
-        a = a + 1; // 1 ns
-        a = a * 2; // 10 ns
-        // Loop n times
-        for(let i = 0; i < n; i++) { // 1 ns , every round i++ is executed
-            console.log(0); // 5 ns
-        }
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    // Under a particular operating platform
-    function algorithm(n: number): void {
-        var a: number = 2; // 1 ns
-        a = a + 1; // 1 ns
-        a = a * 2; // 10 ns
-        // Loop n times
-        for(let i = 0; i < n; i++) { // 1 ns , every round i++ is executed
-            console.log(0); // 5 ns
-        }
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    // Under a particular operating platform
-    void algorithm(int n) {
-      int a = 2; // 1 ns
-      a = a + 1; // 1 ns
-      a = a * 2; // 10 ns
-      // Loop n times
-      for (int i = 0; i < n; i++) { // 1 ns , every round i++ is executed
-        print(0); // 5 ns
-      }
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    // Under a particular operating platform
-    fn algorithm(n: i32) {
-        let mut a = 2;      // 1 ns
-        a = a + 1;          // 1 ns
-        a = a * 2;          // 10 ns
-        // Loop n times
-        for _ in 0..n {     // 1 ns for each round i++
-            println!("{}", 0);  // 5 ns
-        }
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    // Under a particular operating platform
-    void algorithm(int n) {
-        int a = 2;  // 1 ns
-        a = a + 1;  // 1 ns
-        a = a * 2;  // 10 ns
-        // Loop n times
-        for (int i = 0; i < n; i++) {   // 1 ns , every round i++ is executed
-            printf("%d", 0);            // 5 ns
-        }
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-
-    ```
-
-=== "Zig"
-
-    ```zig title=""
-    // Under a particular operating platform
-    fn algorithm(n: usize) void {
-        var a: i32 = 2; // 1 ns
-        a += 1; // 1 ns
-        a *= 2; // 10 ns
-        // Loop n times
-        for (0..n) |_| { // 1 ns
-            std.debug.print("{}\n", .{0}); // 5 ns
-        }
-    }
-    ```
-
-Using the above method, the run time of the algorithm can be calculated as $(6n + 12)$ ns:
+Using the method above, we get a running time of $(6n + 12)$ ns:
 
 $$
 1 + 1 + 10 + (1 + 5) \times n = 6n + 12
 $$
 
-However, in practice, **counting the run time of an algorithm is neither practical nor reasonable**. First, we don't want to tie the estimated time to the running platform, as algorithms need to run on various platforms. Second, it's challenging to know the run time for each type of operation, making the estimation process difficult.
+In practice, **working out running time this way is neither desirable nor realistic**. First, we want our estimate to apply across platforms, since an algorithm may run on many different machines. Second, finding the execution time of each operation is difficult, which makes the estimate hard to produce.
 
-## Assessing time growth trend
+## How running time grows
 
-Time complexity analysis does not count the algorithm's run time, **but rather the growth trend of the run time as the data volume increases**.
+Time complexity analysis looks beyond an algorithm's elapsed time to **how that time grows as the input gets larger**.
 
-Let's understand this concept of "time growth trend" with an example. Assume the input data size is $n$, and consider three algorithms `A`, `B`, and `C`:
+To make this idea concrete, consider three algorithms, `A`, `B`, and `C`, each with input size $n$:
 
-=== "Python"
+```snippet
+growth_trend
+```
 
-    ```python title=""
-    # Time complexity of algorithm A: constant order
-    def algorithm_A(n: int):
-        print(0)
-    # Time complexity of algorithm B: linear order
-    def algorithm_B(n: int):
-        for _ in range(n):
-            print(0)
-    # Time complexity of algorithm C: constant order
-    def algorithm_C(n: int):
-        for _ in range(1000000):
-            print(0)
-    ```
+The figure below illustrates the time complexity of these three functions.
 
-=== "C++"
+- Algorithm `A` performs only $1$ print operation. Its running time stays the same as $n$ increases. We say it runs in constant time.
+- Algorithm `B` repeats the print operation $n$ times. Its running time grows linearly with $n$, so we say it runs in linear time.
+- Algorithm `C` repeats its print operation $1000000$ times. Although it takes a long time, that time is independent of input size $n$. Thus `C` has the same time complexity as `A`: constant time.
 
-    ```cpp title=""
-    // Time complexity of algorithm A: constant order
-    void algorithm_A(int n) {
-        cout << 0 << endl;
-    }
-    // Time complexity of algorithm B: linear order
-    void algorithm_B(int n) {
-        for (int i = 0; i < n; i++) {
-            cout << 0 << endl;
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    void algorithm_C(int n) {
-        for (int i = 0; i < 1000000; i++) {
-            cout << 0 << endl;
-        }
-    }
-    ```
+![Running time growth for algorithms A, B, and C](time_complexity.assets/time_complexity_simple_example.svg)
 
-=== "Java"
+How does time complexity analysis compare with calculating running time directly?
 
-    ```java title=""
-    // Time complexity of algorithm A: constant order
-    void algorithm_A(int n) {
-        System.out.println(0);
-    }
-    // Time complexity of algorithm B: linear order
-    void algorithm_B(int n) {
-        for (int i = 0; i < n; i++) {
-            System.out.println(0);
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    void algorithm_C(int n) {
-        for (int i = 0; i < 1000000; i++) {
-            System.out.println(0);
-        }
-    }
-    ```
+- **Time complexity is an effective measure of efficiency**. For example, the running time of algorithm `B` grows linearly. When $n > 1$ it is slower than `A`, and when $n > 1000000$ it is slower than `C`. For sufficiently large $n$, a constant-time algorithm will outperform a linear-time algorithm. This is what a growth trend tells us.
+- **Time complexity is easier to estimate**. Neither the platform nor the type of elementary operation changes the growth trend here. We can assign each operation the same unit of time and simply count operations instead of timing them individually. This makes estimation much easier.
+- **Time complexity has limitations**. Algorithms `A` and `C` have the same time complexity but very different running times. Similarly, although `B` has higher time complexity than `C`, for small $n$, algorithm `B` clearly outperforms `C`. Time complexity alone often cannot rank algorithms in cases like these. Even with these limitations, complexity analysis remains the most effective and widely used way to assess algorithm efficiency.
 
-=== "C#"
+## Asymptotic upper bound of a function
 
-    ```csharp title=""
-    // Time complexity of algorithm A: constant order
-    void AlgorithmA(int n) {
-        Console.WriteLine(0);
-    }
-    // Time complexity of algorithm B: linear order
-    void AlgorithmB(int n) {
-        for (int i = 0; i < n; i++) {
-            Console.WriteLine(0);
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    void AlgorithmC(int n) {
-        for (int i = 0; i < 1000000; i++) {
-            Console.WriteLine(0);
-        }
-    }
-    ```
+Consider the following function with input size $n$:
 
-=== "Go"
+```snippet
+asymptotic_upper_bound
+```
 
-    ```go title=""
-    // Time complexity of algorithm A: constant order
-    func algorithm_A(n int) {
-        fmt.Println(0)
-    }
-    // Time complexity of algorithm B: linear order
-    func algorithm_B(n int) {
-        for i := 0; i < n; i++ {
-            fmt.Println(0)
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    func algorithm_C(n int) {
-        for i := 0; i < 1000000; i++ {
-            fmt.Println(0)
-        }
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    // Time complexity of algorithm A: constant order
-    func algorithmA(n: Int) {
-        print(0)
-    }
-
-    // Time complexity of algorithm B: linear order
-    func algorithmB(n: Int) {
-        for _ in 0 ..< n {
-            print(0)
-        }
-    }
-
-    // Time complexity of algorithm C: constant order
-    func algorithmC(n: Int) {
-        for _ in 0 ..< 1_000_000 {
-            print(0)
-        }
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    // Time complexity of algorithm A: constant order
-    function algorithm_A(n) {
-        console.log(0);
-    }
-    // Time complexity of algorithm B: linear order
-    function algorithm_B(n) {
-        for (let i = 0; i < n; i++) {
-            console.log(0);
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    function algorithm_C(n) {
-        for (let i = 0; i < 1000000; i++) {
-            console.log(0);
-        }
-    }
-
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    // Time complexity of algorithm A: constant order
-    function algorithm_A(n: number): void {
-        console.log(0);
-    }
-    // Time complexity of algorithm B: linear order
-    function algorithm_B(n: number): void {
-        for (let i = 0; i < n; i++) {
-            console.log(0);
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    function algorithm_C(n: number): void {
-        for (let i = 0; i < 1000000; i++) {
-            console.log(0);
-        }
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    // Time complexity of algorithm A: constant order
-    void algorithmA(int n) {
-      print(0);
-    }
-    // Time complexity of algorithm B: linear order
-    void algorithmB(int n) {
-      for (int i = 0; i < n; i++) {
-        print(0);
-      }
-    }
-    // Time complexity of algorithm C: constant order
-    void algorithmC(int n) {
-      for (int i = 0; i < 1000000; i++) {
-        print(0);
-      }
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    // Time complexity of algorithm A: constant order
-    fn algorithm_A(n: i32) {
-        println!("{}", 0);
-    }
-    // Time complexity of algorithm B: linear order
-    fn algorithm_B(n: i32) {
-        for _ in 0..n {
-            println!("{}", 0);
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    fn algorithm_C(n: i32) {
-        for _ in 0..1000000 {
-            println!("{}", 0);
-        }
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    // Time complexity of algorithm A: constant order
-    void algorithm_A(int n) {
-        printf("%d", 0);
-    }
-    // Time complexity of algorithm B: linear order
-    void algorithm_B(int n) {
-        for (int i = 0; i < n; i++) {
-            printf("%d", 0);
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    void algorithm_C(int n) {
-        for (int i = 0; i < 1000000; i++) {
-            printf("%d", 0);
-        }
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-
-    ```
-
-=== "Zig"
-
-    ```zig title=""
-    // Time complexity of algorithm A: constant order
-    fn algorithm_A(n: usize) void {
-        _ = n;
-        std.debug.print("{}\n", .{0});
-    }
-    // Time complexity of algorithm B: linear order
-    fn algorithm_B(n: i32) void {
-        for (0..n) |_| {
-            std.debug.print("{}\n", .{0});
-        }
-    }
-    // Time complexity of algorithm C: constant order
-    fn algorithm_C(n: i32) void {
-        _ = n;
-        for (0..1000000) |_| {
-            std.debug.print("{}\n", .{0});
-        }
-    }
-    ```
-
-The figure below shows the time complexities of these three algorithms.
-
-- Algorithm `A` has just one print operation, and its run time does not grow with $n$. Its time complexity is considered "constant order."
-- Algorithm `B` involves a print operation looping $n$ times, and its run time grows linearly with $n$. Its time complexity is "linear order."
-- Algorithm `C` has a print operation looping 1,000,000 times. Although it takes a long time, it is independent of the input data size $n$. Therefore, the time complexity of `C` is the same as `A`, which is "constant order."
-
-![Time growth trend of algorithms a, b, and c](time_complexity.assets/time_complexity_simple_example.png)
-
-Compared to directly counting the run time of an algorithm, what are the characteristics of time complexity analysis?
-
-- **Time complexity effectively assesses algorithm efficiency**. For instance, algorithm `B` has linearly growing run time, which is slower than algorithm `A` when $n > 1$ and slower than `C` when $n > 1,000,000$. In fact, as long as the input data size $n$ is sufficiently large, a "constant order" complexity algorithm will always be better than a "linear order" one, demonstrating the essence of time growth trend.
-- **Time complexity analysis is more straightforward**. Obviously, the running platform and the types of computational operations are irrelevant to the trend of run time growth. Therefore, in time complexity analysis, we can simply treat the execution time of all computational operations as the same "unit time," simplifying the "computational operation run time count" to a "computational operation count." This significantly reduces the complexity of estimation.
-- **Time complexity has its limitations**. For example, although algorithms `A` and `C` have the same time complexity, their actual run times can be quite different. Similarly, even though algorithm `B` has a higher time complexity than `C`, it is clearly superior when the input data size $n$ is small. In these cases, it's difficult to judge the efficiency of algorithms based solely on time complexity. Nonetheless, despite these issues, complexity analysis remains the most effective and commonly used method for evaluating algorithm efficiency.
-
-## Asymptotic upper bound
-
-Consider a function with an input size of $n$:
-
-=== "Python"
-
-    ```python title=""
-    def algorithm(n: int):
-        a = 1      # +1
-        a = a + 1  # +1
-        a = a * 2  # +1
-        # Cycle n times
-        for i in range(n):  # +1
-            print(0)        # +1
-    ```
-
-=== "C++"
-
-    ```cpp title=""
-    void algorithm(int n) {
-        int a = 1;  // +1
-        a = a + 1;  // +1
-        a = a * 2;  // +1
-        // Loop n times
-        for (int i = 0; i < n; i++) { // +1 (execute i ++ every round)
-            cout << 0 << endl;    // +1
-        }
-    }
-    ```
-
-=== "Java"
-
-    ```java title=""
-    void algorithm(int n) {
-        int a = 1;  // +1
-        a = a + 1;  // +1
-        a = a * 2;  // +1
-        // Loop n times
-        for (int i = 0; i < n; i++) { // +1 (execute i ++ every round)
-            System.out.println(0);    // +1
-        }
-    }
-    ```
-
-=== "C#"
-
-    ```csharp title=""
-    void Algorithm(int n) {
-        int a = 1;  // +1
-        a = a + 1;  // +1
-        a = a * 2;  // +1
-        // Loop n times
-        for (int i = 0; i < n; i++) {   // +1 (execute i ++ every round)
-            Console.WriteLine(0);   // +1
-        }
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    func algorithm(n int) {
-        a := 1      // +1
-        a = a + 1   // +1
-        a = a * 2   // +1
-        // Loop n times
-        for i := 0; i < n; i++ {   // +1
-            fmt.Println(a)         // +1
-        }
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    func algorithm(n: Int) {
-        var a = 1 // +1
-        a = a + 1 // +1
-        a = a * 2 // +1
-        // Loop n times
-        for _ in 0 ..< n { // +1
-            print(0) // +1
-        }
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    function algorithm(n) {
-        var a = 1; // +1
-        a += 1; // +1
-        a *= 2; // +1
-        // Loop n times
-        for(let i = 0; i < n; i++){ // +1 (execute i ++ every round)
-            console.log(0); // +1
-        }
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    function algorithm(n: number): void{
-        var a: number = 1; // +1
-        a += 1; // +1
-        a *= 2; // +1
-        // Loop n times
-        for(let i = 0; i < n; i++){ // +1 (execute i ++ every round)
-            console.log(0); // +1
-        }
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    void algorithm(int n) {
-      int a = 1; // +1
-      a = a + 1; // +1
-      a = a * 2; // +1
-      // Loop n times
-      for (int i = 0; i < n; i++) { // +1 (execute i ++ every round)
-        print(0); // +1
-      }
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    fn algorithm(n: i32) {
-        let mut a = 1;   // +1
-        a = a + 1;      // +1
-        a = a * 2;      // +1
-
-        // Loop n times
-        for _ in 0..n { // +1 (execute i ++ every round)
-            println!("{}", 0); // +1
-        }
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    void algorithm(int n) {
-        int a = 1;  // +1
-        a = a + 1;  // +1
-        a = a * 2;  // +1
-        // Loop n times
-        for (int i = 0; i < n; i++) {   // +1 (execute i ++ every round)
-            printf("%d", 0);            // +1
-        }
-    } 
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-
-    ```
-
-=== "Zig"
-
-    ```zig title=""
-    fn algorithm(n: usize) void {
-        var a: i32 = 1; // +1
-        a += 1; // +1
-        a *= 2; // +1
-        // Loop n times
-        for (0..n) |_| { // +1 (execute i ++ every round)
-            std.debug.print("{}\n", .{0}); // +1
-        }
-    }
-    ```
-
-Given a function that represents the number of operations of an algorithm as a function of the input size $n$, denoted as $T(n)$, consider the following example:
+Let $T(n)$ denote the number of operations as a function of input size $n$. For the function above, the count is:
 
 $$
 T(n) = 3 + 2n
 $$
 
-Since $T(n)$ is a linear function, its growth trend is linear, and therefore, its time complexity is of linear order, denoted as $O(n)$. This mathematical notation, known as <u>big-O notation</u>, represents the <u>asymptotic upper bound</u> of the function $T(n)$.
+The function $T(n)$ is linear, so running time grows linearly and the time complexity is linear.
 
-In essence, time complexity analysis is about finding the asymptotic upper bound of the "number of operations $T(n)$". It has a precise mathematical definition.
+Linear time complexity is written $O(n)$. This is an example of <u>big-$O$ notation</u>: the $O$ denotes an <u>asymptotic upper bound</u> on $T(n)$.
 
-!!! note "Asymptotic Upper Bound"
+Analyzing time complexity amounts to finding an asymptotic upper bound on the operation count $T(n)$. This has a precise mathematical definition.
 
-    If there exist positive real numbers $c$ and $n_0$ such that for all $n > n_0$, $T(n) \leq c \cdot f(n)$, then $f(n)$ is considered an asymptotic upper bound of $T(n)$, denoted as $T(n) = O(f(n))$.
+!!! note "Asymptotic upper bound of a function"
 
-As shown in the figure below, calculating the asymptotic upper bound involves finding a function $f(n)$ such that, as $n$ approaches infinity, $T(n)$ and $f(n)$ have the same growth order, differing only by a constant factor $c$.
+    If there exist a positive real number $c$ and a real number $n_0$ such that $T(n) \leq c \cdot f(n)$ for every $n > n_0$, then $f(n)$ is an asymptotic upper bound on $T(n)$. We write $T(n) = O(f(n))$.
 
-![Asymptotic upper bound of a function](time_complexity.assets/asymptotic_upper_bound.png)
+As the figure shows, we look for a function $f(n)$ such that, as $n$ tends to infinity, $T(n)$ and $f(n)$ have the same order of growth, up to a constant factor $c$.
 
-## Calculation method
+![Asymptotic upper bound of a function](time_complexity.assets/asymptotic_upper_bound.svg)
 
-While the concept of asymptotic upper bound might seem mathematically dense, you don't need to fully grasp it right away. Let's first understand the method of calculation, which can be practiced and comprehended over time.
+## Estimating time complexity
 
-Once $f(n)$ is determined, we obtain the time complexity $O(f(n))$. But how do we determine the asymptotic upper bound $f(n)$? This process generally involves two steps: counting the number of operations and determining the asymptotic upper bound.
+An asymptotic upper bound may feel abstract at first. Start with the estimation procedure. Its mathematical meaning will become clearer with practice.
 
-### Step 1: counting the number of operations
+By definition, once we have identified $f(n)$, we can write the time complexity as $O(f(n))$. How do we find the upper bound $f(n)$? First count the operations, then determine their asymptotic upper bound.
 
-This step involves going through the code line by line. However, due to the presence of the constant $c$ in $c \cdot f(n)$, **all coefficients and constant terms in $T(n)$ can be ignored**. This principle allows for simplification techniques in counting operations.
+### Step 1: Count the operations
 
-1. **Ignore constant terms in $T(n)$**, as they do not affect the time complexity being independent of $n$.
-2. **Omit all coefficients**. For example, looping $2n$, $5n + 1$ times, etc., can be simplified to $n$ times since the coefficient before $n$ does not impact the time complexity.
-3. **Use multiplication for nested loops**. The total number of operations equals the product of the number of operations in each loop, applying the simplification techniques from points 1 and 2 for each loop level.
+We can go through the code line by line, from top to bottom. Since the constant $c$ in $c \cdot f(n)$ can be arbitrarily large, **we can ignore constant factors and constant terms in the operation count $T(n)$**. This gives us a few shortcuts.
 
-Given a function, we can use these techniques to count operations:
+1. **Ignore the constant terms in $T(n)$**. They are independent of $n$, so they do not affect time complexity.
+2. **Drop constant factors**. For example, for a loop running $2n$ or $5n + 1$ times, we can simplify the count to $n$. The coefficient of $n$ does not change the time complexity.
+3. **Multiply counts for nested loops**. The total number of operations is the product of the outer and inner loop counts. Apply shortcuts `1.` and `2.` to each loop separately.
 
-=== "Python"
+Let's use these shortcuts to count operations in a function:
 
-    ```python title=""
-    def algorithm(n: int):
-        a = 1      # +0 (trick 1)
-        a = a + n  # +0 (trick 1)
-        # +n (technique 2)
-        for i in range(5 * n + 1):
-            print(0)
-        # +n*n (technique 3)
-        for i in range(2 * n):
-            for j in range(n + 1):
-                print(0)
-    ```
+```snippet
+count_operations
+```
 
-=== "C++"
-
-    ```cpp title=""
-    void algorithm(int n) {
-        int a = 1;  // +0 (trick 1)
-        a = a + n;  // +0 (trick 1)
-        // +n (technique 2)
-        for (int i = 0; i < 5 * n + 1; i++) {
-            cout << 0 << endl;
-        }
-        // +n*n (technique 3)
-        for (int i = 0; i < 2 * n; i++) {
-            for (int j = 0; j < n + 1; j++) {
-                cout << 0 << endl;
-            }
-        }
-    }
-    ```
-
-=== "Java"
-
-    ```java title=""
-    void algorithm(int n) {
-        int a = 1;  // +0 (trick 1)
-        a = a + n;  // +0 (trick 1)
-        // +n (technique 2)
-        for (int i = 0; i < 5 * n + 1; i++) {
-            System.out.println(0);
-        }
-        // +n*n (technique 3)
-        for (int i = 0; i < 2 * n; i++) {
-            for (int j = 0; j < n + 1; j++) {
-                System.out.println(0);
-            }
-        }
-    }
-    ```
-
-=== "C#"
-
-    ```csharp title=""
-    void Algorithm(int n) {
-        int a = 1;  // +0 (trick 1)
-        a = a + n;  // +0 (trick 1)
-        // +n (technique 2)
-        for (int i = 0; i < 5 * n + 1; i++) {
-            Console.WriteLine(0);
-        }
-        // +n*n (technique 3)
-        for (int i = 0; i < 2 * n; i++) {
-            for (int j = 0; j < n + 1; j++) {
-                Console.WriteLine(0);
-            }
-        }
-    }
-    ```
-
-=== "Go"
-
-    ```go title=""
-    func algorithm(n int) {
-        a := 1     // +0 (trick 1)
-        a = a + n  // +0 (trick 1)
-        // +n (technique 2)
-        for i := 0; i < 5 * n + 1; i++ {
-            fmt.Println(0)
-        }
-        // +n*n (technique 3)
-        for i := 0; i < 2 * n; i++ {
-            for j := 0; j < n + 1; j++ {
-                fmt.Println(0)
-            }
-        }
-    }
-    ```
-
-=== "Swift"
-
-    ```swift title=""
-    func algorithm(n: Int) {
-        var a = 1 // +0 (trick 1)
-        a = a + n // +0 (trick 1)
-        // +n (technique 2)
-        for _ in 0 ..< (5 * n + 1) {
-            print(0)
-        }
-        // +n*n (technique 3)
-        for _ in 0 ..< (2 * n) {
-            for _ in 0 ..< (n + 1) {
-                print(0)
-            }
-        }
-    }
-    ```
-
-=== "JS"
-
-    ```javascript title=""
-    function algorithm(n) {
-        let a = 1;  // +0 (trick 1)
-        a = a + n;  // +0 (trick 1)
-        // +n (technique 2)
-        for (let i = 0; i < 5 * n + 1; i++) {
-            console.log(0);
-        }
-        // +n*n (technique 3)
-        for (let i = 0; i < 2 * n; i++) {
-            for (let j = 0; j < n + 1; j++) {
-                console.log(0);
-            }
-        }
-    }
-    ```
-
-=== "TS"
-
-    ```typescript title=""
-    function algorithm(n: number): void {
-        let a = 1;  // +0 (trick 1)
-        a = a + n;  // +0 (trick 1)
-        // +n (technique 2)
-        for (let i = 0; i < 5 * n + 1; i++) {
-            console.log(0);
-        }
-        // +n*n (technique 3)
-        for (let i = 0; i < 2 * n; i++) {
-            for (let j = 0; j < n + 1; j++) {
-                console.log(0);
-            }
-        }
-    }
-    ```
-
-=== "Dart"
-
-    ```dart title=""
-    void algorithm(int n) {
-      int a = 1; // +0 (trick 1)
-      a = a + n; // +0 (trick 1)
-      // +n (technique 2)
-      for (int i = 0; i < 5 * n + 1; i++) {
-        print(0);
-      }
-      // +n*n (technique 3)
-      for (int i = 0; i < 2 * n; i++) {
-        for (int j = 0; j < n + 1; j++) {
-          print(0);
-        }
-      }
-    }
-    ```
-
-=== "Rust"
-
-    ```rust title=""
-    fn algorithm(n: i32) {
-        let mut a = 1;     // +0 (trick 1)
-        a = a + n;        // +0 (trick 1)
-
-        // +n (technique 2)
-        for i in 0..(5 * n + 1) {
-            println!("{}", 0);
-        }
-
-        // +n*n (technique 3)
-        for i in 0..(2 * n) {
-            for j in 0..(n + 1) {
-                println!("{}", 0);
-            }
-        }
-    }
-    ```
-
-=== "C"
-
-    ```c title=""
-    void algorithm(int n) {
-        int a = 1;  // +0 (trick 1)
-        a = a + n;  // +0 (trick 1)
-        // +n (technique 2)
-        for (int i = 0; i < 5 * n + 1; i++) {
-            printf("%d", 0);
-        }
-        // +n*n (technique 3)
-        for (int i = 0; i < 2 * n; i++) {
-            for (int j = 0; j < n + 1; j++) {
-                printf("%d", 0);
-            }
-        }
-    }
-    ```
-
-=== "Kotlin"
-
-    ```kotlin title=""
-
-    ```
-
-=== "Zig"
-
-    ```zig title=""
-    fn algorithm(n: usize) void {
-        var a: i32 = 1;     // +0 (trick 1)
-        a = a + @as(i32, @intCast(n));        // +0 (trick 1)
-
-        // +n (technique 2)
-        for(0..(5 * n + 1)) |_| {
-            std.debug.print("{}\n", .{0});
-        }
-
-        // +n*n (technique 3)
-        for(0..(2 * n)) |_| {
-            for(0..(n + 1)) |_| {
-                std.debug.print("{}\n", .{0});
-            }
-        }
-    }
-    ```
-
-The formula below shows the counting results before and after simplification, both leading to a time complexity of $O(n^2)$:
+The formulas below give the full count and the simplified count. Both yield the same time complexity, $O(n^2)$.
 
 $$
 \begin{aligned}
-T(n) & = 2n(n + 1) + (5n + 1) + 2 & \text{Complete Count (-.-|||)} \newline
+T(n) & = 2n(n + 1) + (5n + 1) + 2 & \text{Full count (-.-|||)} \newline
 & = 2n^2 + 7n + 3 \newline
-T(n) & = n^2 + n & \text{Simplified Count (o.O)}
+T(n) & = n^2 + n & \text{Shortcut count (o.O)}
 \end{aligned}
 $$
 
-### Step 2: determining the asymptotic upper bound
+### Step 2: Determine the asymptotic upper bound
 
-**The time complexity is determined by the highest order term in $T(n)$**. This is because, as $n$ approaches infinity, the highest order term dominates, rendering the influence of other terms negligible.
+**The highest-order term in $T(n)$ determines the time complexity**. As $n$ tends to infinity, this term dominates and we can disregard the others.
 
-The following table illustrates examples of different operation counts and their corresponding time complexities. Some exaggerated values are used to emphasize that coefficients cannot alter the order of growth. When $n$ becomes very large, these constants become insignificant.
+The table gives some examples. A few coefficients are deliberately exaggerated to show that even a huge coefficient cannot change the order of growth. As $n$ tends to infinity, those constants cease to matter.
 
-<p align="center"> Table: Time complexity for different operation counts </p>
+<p align="center"> Table <id> &nbsp; Operation counts and their time complexities </p>
 
-| Operation Count $T(n)$ | Time Complexity $O(f(n))$ |
-| ---------------------- | ------------------------- |
-| $100000$               | $O(1)$                    |
-| $3n + 2$               | $O(n)$                    |
-| $2n^2 + 3n + 2$        | $O(n^2)$                  |
-| $n^3 + 10000n^2$       | $O(n^3)$                  |
-| $2^n + 10000n^{10000}$ | $O(2^n)$                  |
+| Operation count $T(n)$        | Time complexity $O(f(n))$ |
+| ---------------------- | -------------------- |
+| $100000$               | $O(1)$               |
+| $3n + 2$               | $O(n)$               |
+| $2n^2 + 3n + 2$        | $O(n^2)$             |
+| $n^3 + 10000n^2$       | $O(n^3)$             |
+| $2^n + 10000n^{10000}$ | $O(2^n)$             |
 
-## Common types of time complexity
+## Common growth rates
 
-Let's consider the input data size as $n$. The common types of time complexities are shown in the figure below, arranged from lowest to highest:
+For input size $n$, the figure below shows common time complexities in increasing order.
 
 $$
 \begin{aligned}
 & O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2) < O(2^n) < O(n!) \newline
-& \text{Constant} < \text{Log} < \text{Linear} < \text{Linear-Log} < \text{Quadratic} < \text{Exp} < \text{Factorial}
+& \text{constant} < \text{logarithmic} < \text{linear} < \text{linearithmic} < \text{quadratic} < \text{exponential} < \text{factorial}
 \end{aligned}
 $$
 
-![Common types of time complexity](time_complexity.assets/time_complexity_common_types.png)
+![Common time complexities](time_complexity.assets/time_complexity_common_types.svg)
 
-### Constant order $O(1)$
+### Constant time $O(1)$
 
-Constant order means the number of operations is independent of the input data size $n$. In the following function, although the number of operations `size` might be large, the time complexity remains $O(1)$ as it's unrelated to $n$:
+In constant time, the operation count is independent of input size $n$. It stays the same as $n$ changes.
+
+In the following function, the operation count `size` may be large, but it is independent of the input size $n$. The time complexity is therefore still $O(1)$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{constant}
 ```
 
-### Linear order $O(n)$
+### Linear time $O(n)$
 
-Linear order indicates the number of operations grows linearly with the input data size $n$. Linear order commonly appears in single-loop structures:
+In linear time, the operation count grows linearly with input size $n$. This often happens in a single loop:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{linear}
 ```
 
-Operations like array traversal and linked list traversal have a time complexity of $O(n)$, where $n$ is the length of the array or list:
+Traversing an array or a linked list takes $O(n)$ time, where $n$ is the length of the array or list:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{array_traversal}
 ```
 
-It's important to note that **the input data size $n$ should be determined based on the type of input data**. For example, in the first example, $n$ represents the input data size, while in the second example, the length of the array $n$ is the data size.
+Notice that **the meaning of input size $n$ depends on the type of input**. In the first example, the variable $n$ itself gives the size. In the second, the size is the array length $n$.
 
-### Quadratic order $O(n^2)$
+### Quadratic time $O(n^2)$
 
-Quadratic order means the number of operations grows quadratically with the input data size $n$. Quadratic order typically appears in nested loops, where both the outer and inner loops have a time complexity of $O(n)$, resulting in an overall complexity of $O(n^2)$:
+In quadratic time, the operation count grows with the square of the input size $n$. This often happens in nested loops. Here the outer loop runs $O(n)$ times, as does the inner loop on each pass, giving an overall time complexity of $O(n^2)$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{quadratic}
 ```
 
-The figure below compares constant order, linear order, and quadratic order time complexities.
+The figure compares constant, linear, and quadratic time.
 
-![Constant, linear, and quadratic order time complexities](time_complexity.assets/time_complexity_constant_linear_quadratic.png)
+![Constant, linear, and quadratic time complexity](time_complexity.assets/time_complexity_constant_linear_quadratic.svg)
 
-For instance, in bubble sort, the outer loop runs $n - 1$ times, and the inner loop runs $n-1$, $n-2$, ..., $2$, $1$ times, averaging $n / 2$ times, resulting in a time complexity of $O((n - 1) n / 2) = O(n^2)$:
+In bubble sort, for example, the outer loop runs $n - 1$ times. The inner loop runs $n-1$, $n-2$, $\dots$, $2$, and $1$ times on successive passes, averaging $n / 2$ iterations. The time complexity is therefore $O((n - 1) n / 2) = O(n^2)$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{bubble_sort}
 ```
 
-### Exponential order $O(2^n)$
+### Exponential time $O(2^n)$
 
-Biological "cell division" is a classic example of exponential order growth: starting with one cell, it becomes two after one division, four after two divisions, and so on, resulting in $2^n$ cells after $n$ divisions.
+Cell division is a familiar example of exponential growth. Start with $1$ cell. After one round of division there are $2$ cells, after two rounds there are $4$, and after $n$ rounds there are $2^n$.
 
-The figure below and code simulate the cell division process, with a time complexity of $O(2^n)$:
+The figure and code below simulate cell division in $O(2^n)$ time. The input $n$ is the number of rounds of division. The return value `count` is the total number of individual divisions.
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{exponential}
 ```
 
-![Exponential order time complexity](time_complexity.assets/time_complexity_exponential.png)
+![Exponential time complexity](time_complexity.assets/time_complexity_exponential.svg)
 
-In practice, exponential order often appears in recursive functions. For example, in the code below, it recursively splits into two halves, stopping after $n$ divisions:
+Exponential time often arises in recursive algorithms. For example, the following function branches in two at each recursive step, stopping after $n$ levels:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{exp_recur}
 ```
 
-Exponential order growth is extremely rapid and is commonly seen in exhaustive search methods (brute force, backtracking, etc.). For large-scale problems, exponential order is unacceptable, often requiring dynamic programming or greedy algorithms as solutions.
+Exponential growth is very fast. It is common in exhaustive methods such as brute-force search and backtracking. For large inputs, exponential time is prohibitive. Such problems usually call for an approach such as dynamic programming or a greedy algorithm.
 
-### Logarithmic order $O(\log n)$
+### Logarithmic time $O(\log n)$
 
-In contrast to exponential order, logarithmic order reflects situations where "the size is halved each round." Given an input data size $n$, since the size is halved each round, the number of iterations is $\log_2 n$, the inverse function of $2^n$.
+Logarithmic growth is the reverse side of exponential growth. Suppose the input size is $n$ and each iteration halves what remains. The number of iterations is $\log_2 n$, the inverse function of $2^n$.
 
-The figure below and code simulate the "halving each round" process, with a time complexity of $O(\log_2 n)$, commonly abbreviated as $O(\log n)$:
+The figure and code below illustrate repeated halving. The time complexity is $O(\log_2 n)$, usually written $O(\log n)$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{logarithmic}
 ```
 
-![Logarithmic order time complexity](time_complexity.assets/time_complexity_logarithmic.png)
+![Logarithmic time complexity](time_complexity.assets/time_complexity_logarithmic.svg)
 
-Like exponential order, logarithmic order also frequently appears in recursive functions. The code below forms a recursive tree of height $\log_2 n$:
+Like exponential time, logarithmic time often occurs in recursive functions. The following code produces a recursion tree of height $\log_2 n$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{log_recur}
 ```
 
-Logarithmic order is typical in algorithms based on the divide-and-conquer strategy, embodying the "split into many" and "simplify complex problems" approach. It's slow-growing and is the most ideal time complexity after constant order.
+Logarithmic time is common in divide-and-conquer algorithms that split problems into smaller, simpler pieces. It grows slowly and is an attractive time complexity, second only to constant time among the common growth rates.
 
-!!! tip "What is the base of $O(\log n)$?"
+!!! tip "What is the base of the logarithm in $O(\log n)$?"
 
-    Technically, "splitting into $m$" corresponds to a time complexity of $O(\log_m n)$. Using the logarithm base change formula, we can equate different logarithmic complexities:
+    More precisely, dividing the size by $m$ at each step gives time complexity $O(\log_m n)$. The change-of-base formula shows why using a different base gives the same time complexity:
 
     $$
     O(\log_m n) = O(\log_k n / \log_k m) = O(\log_k n)
     $$
 
-    This means the base $m$ can be changed without affecting the complexity. Therefore, we often omit the base $m$ and simply denote logarithmic order as $O(\log n)$.
+    In other words, we can change the base $m$ without affecting complexity. We usually omit the base $m$ and write logarithmic time as $O(\log n)$.
 
-### Linear-logarithmic order $O(n \log n)$
+### Linearithmic time $O(n \log n)$
 
-Linear-logarithmic order often appears in nested loops, with the complexities of the two loops being $O(\log n)$ and $O(n)$ respectively. The related code is as follows:
+Linearithmic time often arises in nested loops where the two loop counts have orders $O(\log n)$ and $O(n)$. Here is the corresponding code:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{linear_log_recur}
 ```
 
-The figure below demonstrates how linear-logarithmic order is generated. Each level of a binary tree has $n$ operations, and the tree has $\log_2 n + 1$ levels, resulting in a time complexity of $O(n \log n)$.
+The figure shows another way linearithmic time arises. Each level of the binary tree accounts for $n$ operations, and the tree has $\log_2 n + 1$ levels. This gives a time complexity of $O(n \log n)$.
 
-![Linear-logarithmic order time complexity](time_complexity.assets/time_complexity_logarithmic_linear.png)
+![Linearithmic time complexity](time_complexity.assets/time_complexity_logarithmic_linear.svg)
 
-Mainstream sorting algorithms typically have a time complexity of $O(n \log n)$, such as quicksort, mergesort, and heapsort.
+Widely used sorting algorithms such as quicksort, merge sort, and heapsort typically take $O(n \log n)$ time.
 
-### Factorial order $O(n!)$
+### Factorial time $O(n!)$
 
-Factorial order corresponds to the mathematical problem of "full permutation." Given $n$ distinct elements, the total number of possible permutations is:
+Factorial growth arises when we enumerate permutations. Given $n$ distinct elements, the number of possible orderings is:
 
 $$
 n! = n \times (n - 1) \times (n - 2) \times \dots \times 2 \times 1
 $$
 
-Factorials are typically implemented using recursion. As shown in the code and the figure below, the first level splits into $n$ branches, the second level into $n - 1$ branches, and so on, stopping after the $n$th level:
+This count is usually computed recursively. In the figure and code below, there are $n$ choices at the first level, then $n - 1$ branches from each choice at the second, and so on. Branching stops at level $n$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{factorial_recur}
 ```
 
-![Factorial order time complexity](time_complexity.assets/time_complexity_factorial.png)
+![Factorial time complexity](time_complexity.assets/time_complexity_factorial.svg)
 
-Note that factorial order grows even faster than exponential order; it's unacceptable for larger $n$ values.
+Since $n! > 2^n$ for every $n \geq 4$, factorial growth is even faster than exponential growth and is also prohibitive for large $n$.
 
-## Worst, best, and average time complexities
+## Worst-case, best-case, and average-case time complexity
 
-**The time efficiency of an algorithm is often not fixed but depends on the distribution of the input data**. Assume we have an array `nums` of length $n$, consisting of numbers from $1$ to $n$, each appearing only once, but in a randomly shuffled order. The task is to return the index of the element $1$. We can draw the following conclusions:
+**An algorithm's time efficiency often depends on the distribution of its inputs**. Suppose we are given an array `nums` of length $n$. The array `nums` contains each number from $1$ through $n$ exactly once, in random order. Our task is to return the index of $1$. Consider these cases.
 
-- When `nums = [?, ?, ..., 1]`, that is, when the last element is $1$, it requires a complete traversal of the array, **achieving the worst-case time complexity of $O(n)$**.
-- When `nums = [1, ?, ?, ...]`, that is, when the first element is $1$, no matter the length of the array, no further traversal is needed, **achieving the best-case time complexity of $\Omega(1)$**.
+- When `nums = [?, ?, ..., 1]`, the last element is $1$ and we must traverse the whole array. **The worst-case time complexity is $O(n)$**.
+- When `nums = [1, ?, ?, ...]`, the first element is $1$. We can stop immediately, regardless of the array length. **The best-case time complexity is $\Omega(1)$**.
 
-The "worst-case time complexity" corresponds to the asymptotic upper bound, denoted by the big $O$ notation. Correspondingly, the "best-case time complexity" corresponds to the asymptotic lower bound, denoted by $\Omega$:
+Worst-case time complexity corresponds here to an asymptotic upper bound, expressed in big-$O$ notation. Correspondingly, the best case gives an asymptotic lower bound, expressed in $\Omega$ notation:
 
 ```src
 [file]{worst_best_time_complexity}-[class]{}-[func]{find_one}
 ```
 
-It's important to note that the best-case time complexity is rarely used in practice, as it is usually only achievable under very low probabilities and might be misleading. **The worst-case time complexity is more practical as it provides a safety value for efficiency**, allowing us to confidently use the algorithm.
+We rarely use best-case time complexity in practice. The best case usually has a very low probability, so it can give a misleading impression. **Worst-case time complexity is more useful because it gives us a bound we can count on** when choosing an algorithm.
 
-From the above example, it's clear that both the worst-case and best-case time complexities only occur under "special data distributions," which may have a small probability of occurrence and may not accurately reflect the algorithm's run efficiency. In contrast, **the average time complexity can reflect the algorithm's efficiency under random input data**, denoted by the $\Theta$ notation.
+In the example above, only particular input arrangements yield the best and worst cases. These arrangements may be unlikely, so neither case necessarily represents the algorithm's usual efficiency. **Average-case time complexity describes efficiency on random inputs**. Here we express it in $\Theta$ notation.
 
-For some algorithms, we can simply estimate the average case under a random data distribution. For example, in the aforementioned example, since the input array is shuffled, the probability of element $1$ appearing at any index is equal. Therefore, the average number of loops for the algorithm is half the length of the array $n / 2$, giving an average time complexity of $\Theta(n / 2) = \Theta(n)$.
+For some algorithms, the average case under a random input distribution is easy to estimate. In the shuffled array above, $1$ is equally likely to appear at any index. The loop therefore runs about half the array length, $n / 2$, on average, giving an average-case time complexity of $\Theta(n / 2) = \Theta(n)$.
 
-However, calculating the average time complexity for more complex algorithms can be quite difficult, as it's challenging to analyze the overall mathematical expectation under the data distribution. In such cases, we usually use the worst-case time complexity as the standard for judging the efficiency of the algorithm.
+For more complex algorithms, finding the average time complexity is often difficult because the overall mathematical expectation under the input distribution is hard to calculate. In such cases we usually evaluate the algorithm by its worst-case time complexity.
 
-!!! question "Why is the $\Theta$ symbol rarely seen?"
+!!! question "Why do we so rarely see $\Theta$ notation?"
 
-    Possibly because the $O$ notation is more commonly spoken, it is often used to represent the average time complexity. However, strictly speaking, this practice is not accurate. In this book and other materials, if you encounter statements like "average time complexity $O(n)$", please understand it directly as $\Theta(n)$.
+    Perhaps because big-$O$ is so easy to say, we often use it when discussing average-case time complexity. Strictly speaking, this usage lacks precision. In this book and other material, read a statement such as “average time complexity $O(n)$” as $\Theta(n)$ in this context.

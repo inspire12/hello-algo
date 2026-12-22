@@ -8,35 +8,35 @@
 
 /* Bubble sort */
 void bubbleSort(vector<int> &nums) {
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is [0, i]
     for (int i = nums.size() - 1; i > 0; i--) {
-        // Inner loop: swap the largest element in the unsorted range [0, i] to the right end of the range
+        // Inner loop: swap the largest element in [0, i] to the right end of the range
         for (int j = 0; j < i; j++) {
             if (nums[j] > nums[j + 1]) {
                 // Swap nums[j] and nums[j + 1]
-                // Here, the std
+                // Use the std::swap() function
                 swap(nums[j], nums[j + 1]);
             }
         }
     }
 }
 
-/* Bubble sort (optimized with flag)*/
+/* Bubble sort with an early-exit flag*/
 void bubbleSortWithFlag(vector<int> &nums) {
-    // Outer loop: unsorted range is [0, i]
+    // Outer loop: the unsorted range is [0, i]
     for (int i = nums.size() - 1; i > 0; i--) {
-        bool flag = false; // Initialize flag
-        // Inner loop: swap the largest element in the unsorted range [0, i] to the right end of the range
+        bool flag = false; // Initialize the flag
+        // Inner loop: swap the largest element in [0, i] to the right end of the range
         for (int j = 0; j < i; j++) {
             if (nums[j] > nums[j + 1]) {
                 // Swap nums[j] and nums[j + 1]
-                // Here, the std
+                // Use the std::swap() function
                 swap(nums[j], nums[j + 1]);
-                flag = true; // Record swapped elements
+                flag = true; // Record that a swap occurred
             }
         }
         if (!flag)
-            break; // If no elements were swapped in this round of "bubbling", exit
+            break; // Stop if this pass made no swaps
     }
 }
 

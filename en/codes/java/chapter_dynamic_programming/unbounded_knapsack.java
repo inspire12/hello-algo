@@ -7,19 +7,19 @@
 package chapter_dynamic_programming;
 
 public class unbounded_knapsack {
-    /* Complete knapsack: Dynamic programming */
+    /* Unbounded knapsack with dynamic programming */
     static int unboundedKnapsackDP(int[] wgt, int[] val, int cap) {
         int n = wgt.length;
-        // Initialize dp table
+        // Initialize the dp table
         int[][] dp = new int[n + 1][cap + 1];
         // State transition
         for (int i = 1; i <= n; i++) {
             for (int c = 1; c <= cap; c++) {
                 if (wgt[i - 1] > c) {
-                    // If exceeding the knapsack capacity, do not choose item i
+                    // Skip item i if its weight exceeds the capacity
                     dp[i][c] = dp[i - 1][c];
                 } else {
-                    // The greater value between not choosing and choosing item i
+                    // Take the larger value from skipping or taking item i
                     dp[i][c] = Math.max(dp[i - 1][c], dp[i][c - wgt[i - 1]] + val[i - 1]);
                 }
             }
@@ -27,19 +27,19 @@ public class unbounded_knapsack {
         return dp[n][cap];
     }
 
-    /* Complete knapsack: Space-optimized dynamic programming */
+    /* Unbounded knapsack with space-optimized dynamic programming */
     static int unboundedKnapsackDPComp(int[] wgt, int[] val, int cap) {
         int n = wgt.length;
-        // Initialize dp table
+        // Initialize the dp table
         int[] dp = new int[cap + 1];
         // State transition
         for (int i = 1; i <= n; i++) {
             for (int c = 1; c <= cap; c++) {
                 if (wgt[i - 1] > c) {
-                    // If exceeding the knapsack capacity, do not choose item i
+                    // Skip item i if its weight exceeds the capacity
                     dp[c] = dp[c];
                 } else {
-                    // The greater value between not choosing and choosing item i
+                    // Take the larger value from skipping or taking item i
                     dp[c] = Math.max(dp[c], dp[c - wgt[i - 1]] + val[i - 1]);
                 }
             }
@@ -54,10 +54,10 @@ public class unbounded_knapsack {
 
         // Dynamic programming
         int res = unboundedKnapsackDP(wgt, val, cap);
-        System.out.println("The maximum value within the bag capacity is " + res);
+        System.out.println("Maximum total item value within the weight limit: " + res);
 
         // Space-optimized dynamic programming
         res = unboundedKnapsackDPComp(wgt, val, cap);
-        System.out.println("The maximum value within the bag capacity is " + res);
+        System.out.println("Maximum total item value within the weight limit: " + res);
     }
 }

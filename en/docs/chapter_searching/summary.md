@@ -1,8 +1,10 @@
 # Summary
 
-- Binary search depends on the order of data and performs the search by iteratively halving the search interval. It requires the input data to be sorted and is only applicable to arrays or array-based data structures.
-- Brute force search may be required to locate an entry in an unordered dataset. Different search algorithms can be applied based on the data structure: Linear search is suitable for arrays and linked lists, while breadth-first search (BFS) and depth-first search (DFS) are suitable for graphs and trees. These algorithms are highly versatile, requiring no preprocessing of data, but they have a higher time complexity of $O(n)$.
-- Hash search, tree search, and binary search are efficient search methods that can quickly locate target elements within specific data structures. These algorithms are highly efficient, with time complexities reaching $O(\log n)$ or even $O(1)$, but they usually require extra space to accommodate additional data structures.
-- In practice, we need to analyze factors such as data volume, search performance requirements, data query and update frequencies, etc., to choose an appropriate search method.
-- Linear search is ideal for small or frequently updated (volatile) data. Binary search works well for large and sorted data. Hash search is suitable for data that requires high query efficiency and does not need range queries. Tree search is best suited for large dynamic data that require maintaining order and need to support range queries.
-- Replacing linear search with hash search is a common strategy to optimize runtime performance, reducing the time complexity from $O(n)$ to $O(1)$.
+### Key takeaways
+
+- Binary search uses the sorted order of the data to halve the search interval at each iteration. It requires sorted input and works only on arrays or array-based data structures.
+- Brute-force search locates data by traversing a data structure. Linear search works on arrays and linked lists. Breadth-first and depth-first search work on graphs and trees. These algorithms are broadly applicable and need no preprocessing, but their $O(n)$ time complexity is relatively high.
+- Hash lookup, tree search, and binary search can quickly locate a target in a suitable data structure. Their time complexity can be as low as $O(\log n)$ or even $O(1)$, though they generally rely on auxiliary data structures.
+- In practice, choose a search method based on the size of the dataset, the search performance you need, and how often you query and update the data.
+- Linear search suits small or frequently updated datasets. Binary search works well on large, sorted datasets. Hash lookup suits workloads that require fast lookups and no range queries. Tree search suits large, changing datasets that must remain ordered and support range queries.
+- Replacing a linear search with a hash lookup is a common way to speed up an algorithm. It can reduce the time complexity of a lookup from $O(n)$ to $O(1)$.

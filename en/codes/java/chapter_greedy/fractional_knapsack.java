@@ -21,26 +21,26 @@ class Item {
 }
 
 public class fractional_knapsack {
-    /* Fractional knapsack: Greedy */
+    /* Greedy fractional knapsack */
     static double fractionalKnapsack(int[] wgt, int[] val, int cap) {
-        // Create an item list, containing two properties: weight, value
+        // Create a list of items, each with a weight and a value
         Item[] items = new Item[wgt.length];
         for (int i = 0; i < wgt.length; i++) {
             items[i] = new Item(wgt[i], val[i]);
         }
-        // Sort by unit value item.v / item.w from high to low
+        // Sort by value per unit of weight, item.v / item.w, in descending order
         Arrays.sort(items, Comparator.comparingDouble(item -> -((double) item.v / item.w)));
-        // Loop for greedy selection
+        // Make greedy choices in a loop
         double res = 0;
         for (Item item : items) {
             if (item.w <= cap) {
-                // If the remaining capacity is sufficient, put the entire item into the knapsack
+                // If the whole item fits, put it in the knapsack
                 res += item.v;
                 cap -= item.w;
             } else {
-                // If the remaining capacity is insufficient, put part of the item into the knapsack
+                // If the whole item does not fit, take a fraction of it
                 res += (double) item.v / item.w * cap;
-                // No remaining capacity left, thus break the loop
+                // The knapsack is full, so exit the loop
                 break;
             }
         }
@@ -54,6 +54,6 @@ public class fractional_knapsack {
 
         // Greedy algorithm
         double res = fractionalKnapsack(wgt, val, cap);
-        System.out.println("The maximum value within the bag capacity is " + res);
+        System.out.println("The maximum total value within the weight limit is " + res);
     }
 }

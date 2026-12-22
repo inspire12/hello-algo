@@ -1,97 +1,97 @@
-# Tower of Hanoi Problem
+# The Tower of Hanoi
 
-In both merge sort and binary tree construction, we break the original problem into two subproblems, each half the size of the original problem. However, for the Tower of Hanoi, we adopt a different decomposition strategy.
+In merge sort and binary tree construction, we divided the original problem into two subproblems half its size. The Tower of Hanoi uses a different way to divide the problem.
 
 !!! question
 
-    We are given three pillars, denoted as `A`, `B`, and `C`. Initially, pillar `A` has $n$ discs, arranged from top to bottom in ascending size. Our task is to move these $n$ discs to pillar `C`, maintaining their original order (as shown in the figure below). The following rules apply during the movement:
+    Consider three pegs labeled `A`, `B`, and `C`. Initially, peg `A` holds $n$ disks, arranged from smallest on top to largest on the bottom. Move all $n$ disks to peg `C` in their original order, as shown below. Each move must follow these rules.
     
-    1. A disc can be removed only from the top of a pillar and must be placed on the top of another pillar.
-    2. Only one disc can be moved at a time.
-    3. A smaller disc must always be on top of a larger disc.
+    1. Take a disk only from the top of one peg and place it on top of another.
+    2. Move only one disk at a time.
+    3. A smaller disk must always sit above a larger one on the same peg.
 
-![Example of the Tower of Hanoi](hanota_problem.assets/hanota_example.png)
+![Tower of Hanoi example](hanota_problem.assets/hanota_example.svg)
 
-**We denote the Tower of Hanoi problem of size $i$ as $f(i)$**. For example, $f(3)$ represents moving $3$ discs from pillar `A` to pillar `C`.
+**Let $f(i)$ denote the Tower of Hanoi problem of size $i$**. For example, $f(3)$ denotes the problem of moving $3$ disks from `A` to `C`.
 
-### Consider the base cases
+### The base cases
 
-As shown in the figure below, for the problem $f(1)$—which has only one disc—we can directly move it from `A` to `C`.
-
-=== "<1>"
-    ![Solution for a problem of size 1](hanota_problem.assets/hanota_f1_step1.png)
-
-=== "<2>"
-    ![hanota_f1_step2](hanota_problem.assets/hanota_f1_step2.png)
-
-For $f(2)$—which has two discs—**we rely on pillar `B` to help keep the smaller disc above the larger disc**, as illustrated in the following figure:
-
-1. First, move the smaller disc from `A` to `B`.
-2. Then move the larger disc from `A` to `C`.
-3. Finally, move the smaller disc from `B` to `C`.
+For $f(1)$, there is just one disk. Move it directly from `A` to `C`, as shown below.
 
 === "<1>"
-    ![Solution for a problem of size 2](hanota_problem.assets/hanota_f2_step1.png)
+    ![Solution for one disk](hanota_problem.assets/hanota_f1_step1.svg)
 
 === "<2>"
-    ![hanota_f2_step2](hanota_problem.assets/hanota_f2_step2.png)
+    ![hanota_f1_step2](hanota_problem.assets/hanota_f1_step2.svg)
+
+For $f(2)$, there are two disks, as shown below. **Because the smaller disk must stay above the larger one, we need peg `B` to complete the transfer**.
+
+1. First, move the smaller disk on top from `A` to `B`.
+2. Next, move the larger disk from `A` to `C`.
+3. Finally, move the smaller disk from `B` to `C`.
+
+=== "<1>"
+    ![Solution for two disks](hanota_problem.assets/hanota_f2_step1.svg)
+
+=== "<2>"
+    ![hanota_f2_step2](hanota_problem.assets/hanota_f2_step2.svg)
 
 === "<3>"
-    ![hanota_f2_step3](hanota_problem.assets/hanota_f2_step3.png)
+    ![hanota_f2_step3](hanota_problem.assets/hanota_f2_step3.svg)
 
 === "<4>"
-    ![hanota_f2_step4](hanota_problem.assets/hanota_f2_step4.png)
+    ![hanota_f2_step4](hanota_problem.assets/hanota_f2_step4.svg)
 
-The process of solving $f(2)$ can be summarized as: **moving two discs from `A` to `C` with the help of `B`**. Here, `C` is called the target pillar, and `B` is called the buffer pillar.
+We can summarize $f(2)$ as follows: **move two disks from `A` to `C` using `B`**. Peg `C` is the destination, and peg `B` is the auxiliary peg.
 
-### Decomposition of subproblems
+### Dividing the problem
 
-For the problem $f(3)$—that is, when there are three discs—the situation becomes slightly more complicated.
+For $f(3)$, with three disks, the situation is a little more involved.
 
-Since we already know the solutions to $f(1)$ and $f(2)$, we can adopt a divide-and-conquer perspective and **treat the top two discs on `A` as a single unit**, performing the steps shown in the figure below. This allows the three discs to be successfully moved from `A` to `C`.
+We already know how to solve $f(1)$ and $f(2)$. Using divide and conquer, **treat the two disks on top of `A` as a unit** and follow the steps below. This moves all three disks from `A` to `C`.
 
-1. Let `B` be the target pillar and `C` the buffer pillar, then move the two discs from `A` to `B`.
-2. Move the remaining disc from `A` directly to `C`.
-3. Let `C` be the target pillar and `A` the buffer pillar, then move the two discs from `B` to `C`.
+1. Use `B` as the destination and `C` as the auxiliary peg to move two disks from `A` to `B`.
+2. One disk remains on `A`. Move it directly from `A` to `C`.
+3. Use `C` as the destination and `A` as the auxiliary peg to move two disks from `B` to `C`.
 
 === "<1>"
-    ![Solution for a problem of size 3](hanota_problem.assets/hanota_f3_step1.png)
+    ![Solution for three disks](hanota_problem.assets/hanota_f3_step1.svg)
 
 === "<2>"
-    ![hanota_f3_step2](hanota_problem.assets/hanota_f3_step2.png)
+    ![hanota_f3_step2](hanota_problem.assets/hanota_f3_step2.svg)
 
 === "<3>"
-    ![hanota_f3_step3](hanota_problem.assets/hanota_f3_step3.png)
+    ![hanota_f3_step3](hanota_problem.assets/hanota_f3_step3.svg)
 
 === "<4>"
-    ![hanota_f3_step4](hanota_problem.assets/hanota_f3_step4.png)
+    ![hanota_f3_step4](hanota_problem.assets/hanota_f3_step4.svg)
 
-Essentially, **we decompose $f(3)$ into two $f(2)$ subproblems and one $f(1)$ subproblem**. By solving these three subproblems in sequence, the original problem is solved, indicating that the subproblems are independent and their solutions can be merged.
+In effect, **we have split $f(3)$ into two instances of $f(2)$ and one instance of $f(1)$**. Solving the three subproblems in order solves the original problem. Thus, the subproblems can be solved independently and their solutions combined.
 
-From this, we can summarize the divide-and-conquer strategy for the Tower of Hanoi, illustrated in the figure below. We divide the original problem $f(n)$ into two subproblems $f(n-1)$ and one subproblem $f(1)$, and solve these three subproblems in the following order:
+This gives us the divide-and-conquer strategy shown below: split $f(n)$ into two instances of $f(n-1)$ and one instance of $f(1)$, then solve the three subproblems in this order.
 
-1. Move $n-1$ discs from `A` to `B`, using `C` as a buffer. 
-2. Move the remaining disc directly from `A` to `C`.
-3. Move $n-1$ discs from `B` to `C`, using `A` as a buffer. 
+1. Move $n-1$ disks from `A` to `B` using `C`.
+2. Move the remaining $1$ disk directly from `A` to `C`.
+3. Move $n-1$ disks from `B` to `C` using `A`.
 
-For each $f(n-1)$ subproblem, **we can apply the same recursive partition** until we reach the smallest subproblem $f(1)$. Because $f(1)$ is already known to require just a single move, it is trivial to solve.
+Both instances of $f(n-1)$ **can be divided recursively in the same way** until we reach the smallest subproblem, $f(1)$. We already know how to solve $f(1)$: it takes just one move.
 
-![Divide-and-conquer strategy for solving the Tower of Hanoi](hanota_problem.assets/hanota_divide_and_conquer.png)
+![A divide-and-conquer strategy for the Tower of Hanoi](hanota_problem.assets/hanota_divide_and_conquer.svg)
 
-### Code implementation
+### Implementation
 
-In the code, we define a recursive function `dfs(i, src, buf, tar)` which moves the top $i$ discs from pillar `src` to pillar `tar`, using pillar `buf` as a buffer:
+The recursive function `dfs(i, src, buf, tar)` moves the top $i$ disks from peg `src` to the destination `tar` using auxiliary peg `buf`:
 
 ```src
 [file]{hanota}-[class]{}-[func]{solve_hanota}
 ```
 
-As shown in the figure below, the Tower of Hanoi problem can be visualized as a recursive tree of height $n$. Each node represents a subproblem, corresponding to a call to `dfs()`, **Hence, the time complexity is $O(2^n)$, and the space complexity is $O(n)$.**
+The figure shows the Tower of Hanoi recursion tree, which has height $n$. Each node represents a subproblem and corresponds to a call to `dfs()`. **The time complexity is therefore $O(2^n)$ and the space complexity is $O(n)$**.
 
-![Recursive tree of the Tower of Hanoi](hanota_problem.assets/hanota_recursive_tree.png)
+![Recursion tree for the Tower of Hanoi](hanota_problem.assets/hanota_recursive_tree.svg)
 
 !!! quote
 
-    The Tower of Hanoi originates from an ancient legend. In a temple in ancient India, monks had three tall diamond pillars and $64$ differently sized golden discs. They believed that when the last disc was correctly placed, the world would end.
+    The Tower of Hanoi comes from an old legend. In a temple in ancient India, monks had three tall diamond pegs and $64$ gold disks of different sizes. They kept moving the disks, believing the world would end the moment they placed the last disk correctly.
 
-    However, even if the monks moved one disc every second, it would take about $2^{64} \approx 1.84×10^{19}$ —approximately 585 billion years—far exceeding current estimates of the age of the universe. Thus, if the legend is true, we probably do not need to worry about the world ending.
+    Even at one move per second, the monks would need about $2^{64} \approx 1.84×10^{19}$ seconds to finish. That works out to roughly 585 billion years ($5850$ × 10⁸ years), far longer than the estimated age of the universe. Even if the legend is true, we need hardly worry about the end of the world.

@@ -1,8 +1,10 @@
 # Summary
 
-- The main audience of this book is beginners in algorithm. If you already have some basic knowledge, this book can help you systematically review your algorithm knowledge, and the source code in this book can also be used as a "Coding Toolkit".
-- The book consists of three main sections, Complexity Analysis, Data Structures, and Algorithms, covering most of the topics in the field.
-- For newcomers to algorithms, it is crucial to read an introductory book in the beginning stages to avoid many detours or common pitfalls.
-- Animations and figures within the book are usually used to introduce key points and difficult knowledge. These should be given more attention when reading the book.
-- Practice is the best way to learn programming. It is highly recommended that you run the source code and type in the code yourself.
-- Each chapter in the web version of this book features a discussion section, and you are welcome to share your questions and insights at any time.
+### Key points
+
+- This book is primarily for readers new to algorithms. If you already have some experience, it can help you review the subject systematically. Its source code can also serve as a toolkit for practice problems.
+- The book has three main parts: complexity analysis, data structures, and algorithms. Together they cover most of the topics in the field.
+- For a beginner, reading an introductory book early on can save many unnecessary detours.
+- The book's animated illustrations usually present important or difficult concepts. Give them extra attention as you read.
+- Practice is the best way to learn programming. I strongly encourage you to run the source code and write it out yourself.
+- Every chapter of the web edition has a comment section. You're welcome to share questions and insights at any time.

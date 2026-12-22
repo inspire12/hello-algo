@@ -8,35 +8,35 @@ from collections import deque
 
 """Driver Code"""
 if __name__ == "__main__":
-    # Initialize double-ended queue
+    # Initialize the deque
     deq: deque[int] = deque()
 
-    # Element enqueue
-    deq.append(2)  # Add to rear
+    # Add elements to the deque
+    deq.append(2)  # Add at the rear
     deq.append(5)
     deq.append(4)
-    deq.appendleft(3)  # Add to front
+    deq.appendleft(3)  # Add at the front
     deq.appendleft(1)
-    print("Double-ended queue deque =", deq)
+    print("deque =", deq)
 
-    # Access element
+    # Peek at the front and rear elements
     front: int = deq[0]  # Front element
-    print("Front element front =", front)
+    print("Front element (front) =", front)
     rear: int = deq[-1]  # Rear element
-    print("Rear element rear =", rear)
+    print("Rear element (rear) =", rear)
 
-    # Element dequeue
-    pop_front: int = deq.popleft()  # Front element dequeue
-    print("Front dequeued element  pop_front =", pop_front)
-    print("Deque after front dequeue =", deq)
-    pop_rear: int = deq.pop()  # Rear element dequeue
-    print("Rear dequeued element  pop_rear =", pop_rear)
-    print("Deque after rear dequeue =", deq)
+    # Remove elements from both ends
+    pop_front: int = deq.popleft()  # Remove and return the front element
+    print("Removed from the front (pop_front) =", pop_front)
+    print("After removing the front element, deque =", deq)
+    pop_rear: int = deq.pop()  # Remove and return the rear element
+    print("Removed from the rear (pop_rear) =", pop_rear)
+    print("After removing the rear element, deque =", deq)
 
-    # Get the length of the double-ended queue
+    # Get the deque size
     size: int = len(deq)
-    print("Double-ended queue length size =", size)
+    print("Deque size =", size)
 
-    # Determine if the double-ended queue is empty
+    # Check whether the deque is empty
     is_empty: bool = len(deq) == 0
-    print("Is the double-ended queue empty =", is_empty)
+    print("Deque is empty =", is_empty)

@@ -1,9 +1,9 @@
-# Tree
+# Trees
 
-![Tree](../assets/covers/chapter_tree.jpg)
+![Trees](../assets/covers/chapter_tree.jpg)
 
 !!! abstract
 
-    The towering tree exudes a vibrant essence, boasting profound roots and abundant foliage, yet its branches are sparsely scattered, creating an ethereal aura.
+    A towering tree teems with life, its roots deep, its foliage dense, its branches spreading.
     
-    It shows us the vivid form of divide-and-conquer in data.
+    Its branching form shows how data can be divided and conquered.

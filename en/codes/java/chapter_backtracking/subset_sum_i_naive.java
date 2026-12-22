@@ -9,33 +9,33 @@ package chapter_backtracking;
 import java.util.*;
 
 public class subset_sum_i_naive {
-    /* Backtracking algorithm: Subset Sum I */
+    /* Backtracking: subset sum I */
     static void backtrack(List<Integer> state, int target, int total, int[] choices, List<List<Integer>> res) {
-        // When the subset sum equals target, record the solution
+        // Record a solution when the subset sums to target
         if (total == target) {
             res.add(new ArrayList<>(state));
             return;
         }
-        // Traverse all choices
+        // Try each choice
         for (int i = 0; i < choices.length; i++) {
-            // Pruning: if the subset sum exceeds target, skip that choice
+            // Prune: skip choices that would take the subset sum over target
             if (total + choices[i] > target) {
                 continue;
             }
-            // Attempt: make a choice, update elements and total
+            // Make a choice and update the running sum total
             state.add(choices[i]);
-            // Proceed to the next round of selection
+            // Make the next choice
             backtrack(state, target, total + choices[i], choices, res);
-            // Retract: undo the choice, restore to the previous state
+            // Backtrack: undo the choice to restore the previous state
             state.remove(state.size() - 1);
         }
     }
 
-    /* Solve Subset Sum I (including duplicate subsets) */
+    /* Solve subset sum I (including duplicate subsets) */
     static List<List<Integer>> subsetSumINaive(int[] nums, int target) {
-        List<Integer> state = new ArrayList<>(); // State (subset)
+        List<Integer> state = new ArrayList<>(); // State (current subset)
         int total = 0; // Subset sum
-        List<List<Integer>> res = new ArrayList<>(); // Result list (subset list)
+        List<List<Integer>> res = new ArrayList<>(); // Results (list of subsets)
         backtrack(state, target, total, nums, res);
         return res;
     }
@@ -47,7 +47,7 @@ public class subset_sum_i_naive {
         List<List<Integer>> res = subsetSumINaive(nums, target);
 
         System.out.println("Input array nums = " + Arrays.toString(nums) + ", target = " + target);
-        System.out.println("All subsets summing to " + target + " res = " + res);
-        System.out.println("The result of this method includes duplicate sets");
+        System.out.println("Subsets that sum to " + target + " (res) = " + res);
+        System.out.println("This method returns duplicate subsets");
     }
 }

@@ -1,9 +1,9 @@
-# Hash table
+# Hash tables
 
 ![Hash table](../assets/covers/chapter_hashing.jpg)
 
 !!! abstract
 
-    In the world of computing, a hash table is akin to an intelligent librarian.
+    In the world of computing, a hash table is like a librarian who knows the collection well.
     
-    It understands how to compute index numbers, enabling swift retrieval of the desired book.
+    The librarian can work out a book’s call number and quickly find the book.

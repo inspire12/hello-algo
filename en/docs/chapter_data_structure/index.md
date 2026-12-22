@@ -4,6 +4,6 @@
 
 !!! abstract
 
-    Data structures serve as a robust and diverse framework.
-
-    They offer a blueprint for the orderly organization of data, upon which algorithms come to life.
+    Think of data structures as sturdy frameworks that come in many shapes.
+    
+    They provide a blueprint for organizing data, giving algorithms a foundation on which to come to life.

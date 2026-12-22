@@ -9,31 +9,31 @@ package chapter_backtracking;
 import java.util.*;
 
 public class permutations_i {
-    /* Backtracking algorithm: Permutation I */
+    /* Backtracking: permutations I */
     public static void backtrack(List<Integer> state, int[] choices, boolean[] selected, List<List<Integer>> res) {
-        // When the state length equals the number of elements, record the solution
+        // Record a solution when the state contains all the elements
         if (state.size() == choices.length) {
             res.add(new ArrayList<Integer>(state));
             return;
         }
-        // Traverse all choices
+        // Try each choice
         for (int i = 0; i < choices.length; i++) {
             int choice = choices[i];
-            // Pruning: do not allow repeated selection of elements
+            // Prune: skip elements already in use
             if (!selected[i]) {
-                // Attempt: make a choice, update the state
+                // Make a choice and update the state
                 selected[i] = true;
                 state.add(choice);
-                // Proceed to the next round of selection
+                // Make the next choice
                 backtrack(state, choices, selected, res);
-                // Retract: undo the choice, restore to the previous state
+                // Backtrack: undo the choice to restore the previous state
                 selected[i] = false;
                 state.remove(state.size() - 1);
             }
         }
     }
 
-    /* Permutation I */
+    /* Permutations I */
     static List<List<Integer>> permutationsI(int[] nums) {
         List<List<Integer>> res = new ArrayList<List<Integer>>();
         backtrack(new ArrayList<Integer>(), nums, new boolean[nums.length], res);
